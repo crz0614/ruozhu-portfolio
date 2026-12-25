@@ -139,8 +139,38 @@
 
   const INCLUSION_EN = ["including", "included", "includes", "include"];
 
-  const EXCLUSION_ZH = ["不在范围内", "不包含", "不含", "除外"];
+  const EXCLUSION_ZH = [
+    "不在本次范围内",
+    "不在本次范围",
+    "不在此范围内",
+    "不在此范围",
+    "不在范围内",
+    "不在范围",
+    "不包括在内",
+    "不包括",
+    "不包含",
+    "不含",
+    "除外",
+    "排除在外",
+  ];
   const INCLUSION_ZH = ["包含"];
+  const AMOUNT_PATTERN = "(?:\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)";
+  const FEATURE_PATTERNS = [
+    "mobile apps",
+    "mobile app",
+    "android app",
+    "ios app",
+    "admin panel",
+    "admin dashboard",
+    "customer portal",
+    "dashboard",
+    "portal",
+    "webhook",
+    "webhooks",
+    "authentication",
+    "notifications",
+    "notification",
+  ];
 
   const STOPWORDS = new Set([
     "a", "an", "the", "and", "or", "to", "of", "for", "in", "on", "by", "with",
@@ -175,7 +205,7 @@
     usd: "USD", dollar: "USD", dollars: "USD", 美元: "USD",
     cny: "CNY", rmb: "CNY", 人民币: "CNY", 人民幣: "CNY", 元: "CNY",
     eur: "EUR", euro: "EUR", euros: "EUR", 欧元: "EUR",
-    gbp: "GBP",
+    gbp: "GBP", pound: "GBP", pounds: "GBP",
     count: "count", 个: "count", 個: "count",
   };
 
@@ -401,11 +431,23 @@
       });
     }
 
-    collectMatches(masked, /\$\s*(\d{1,3}(?:,\d{3})*(?:\.\d+)?|\d+(?:\.\d+)?)/g).forEach(function (match) {
+    collectMatches(masked, new RegExp("\\$\\s*(" + AMOUNT_PATTERN + ")", "g")).forEach(function (match) {
       add(match[0], match.index, Number(match[1].replace(/,/g, "")), "USD", "currency");
     });
 
-    collectMatches(masked, /\b(\d{1,3}(?:,\d{3})*(?:\.\d+)?|\d+(?:\.\d+)?)\s*(USD|EUR|GBP|CNY|RMB|dollars?|euros?)\b/gi).forEach(function (match) {
+    collectMatches(masked, new RegExp("€\\s*(" + AMOUNT_PATTERN + ")", "g")).forEach(function (match) {
+      add(match[0], match.index, Number(match[1].replace(/,/g, "")), "EUR", "currency");
+    });
+
+    collectMatches(masked, new RegExp("£\\s*(" + AMOUNT_PATTERN + ")", "g")).forEach(function (match) {
+      add(match[0], match.index, Number(match[1].replace(/,/g, "")), "GBP", "currency");
+    });
+
+    collectMatches(masked, new RegExp("\\b(USD|EUR|GBP|CNY|RMB)\\s*(" + AMOUNT_PATTERN + ")\\b", "gi")).forEach(function (match) {
+      add(match[0], match.index, Number(match[2].replace(/,/g, "")), match[1], "currency");
+    });
+
+    collectMatches(masked, new RegExp("\\b(" + AMOUNT_PATTERN + ")\\s*(USD|EUR|GBP|CNY|RMB|dollars?|euros?|pounds?)\\b", "gi")).forEach(function (match) {
       add(match[0], match.index, Number(match[1].replace(/,/g, "")), match[2], "currency");
     });
 
@@ -686,6 +728,14 @@
           "Explicit exclusion: \"" + term.raw + "\"",
           item.sourceLines,
           { itemNumber: item.number, term: term.raw }
+        ));
+      });
+      item.dates.filter(function (entry) { return entry.ambiguous; }).forEach(function (entry) {
+        flags.push(flag(
+          "ambiguous-date",
+          "Ambiguous numeric date \"" + entry.raw + "\" — review US/UK day-month order manually.",
+          item.sourceLines,
+          { itemNumber: item.number, term: entry.raw }
         ));
       });
     });
@@ -1039,6 +1089,35 @@
     return unique(numbers);
   }
 
+  function extractFeatureMentions(text) {
+    const source = String(text || "");
+    const found = [];
+    FEATURE_PATTERNS.slice()
+      .sort(function (a, b) { return b.length - a.length; })
+      .forEach(function (feature) {
+        const re = new RegExp("\\b" + escapeRegExp(feature) + "\\b", "gi");
+        collectMatches(source, re).forEach(function (match) {
+          const already = found.some(function (item) {
+            return match.index >= item.start && match.index < item.end;
+          });
+          if (!already) {
+            found.push({
+              name: feature,
+              raw: match[0],
+              start: match.index,
+              end: match.index + match[0].length,
+            });
+          }
+        });
+      });
+    return found;
+  }
+
+  function hasAdditionIntent(line) {
+    return /\b(?:add|adding|include|including|introduce|support)\b/i.test(line) ||
+      /(?:增加|新增|添加|加上)/.test(line);
+  }
+
   function classifyChangeRequests(changeText, baseline) {
     if (!baseline) {
       throw new Error("Lock a baseline before checking change requests.");
@@ -1058,6 +1137,7 @@
         .map(quantityKey)
     );
     const baselineKeywords = tokenizeKeywords(baselineText);
+    const baselineFeatures = new Set(extractFeatureMentions(baselineText).map(function (item) { return item.name.toLowerCase(); }));
 
     const results = splitChangeLines(changeText).map(function (line) {
       const evidence = [];
@@ -1066,6 +1146,9 @@
       const quantities = extractNumbersAndUnits(line).filter(function (entry) { return entry.kind !== "bare"; });
       const newPlatforms = platforms.filter(function (item) { return !baselinePlatforms.has(item.name.toLowerCase()); });
       const newQuantities = quantities.filter(function (entry) { return !baselineQuantities.has(quantityKey(entry)); });
+      const newFeatures = hasAdditionIntent(line)
+        ? extractFeatureMentions(line).filter(function (item) { return !baselineFeatures.has(item.name.toLowerCase()); })
+        : [];
       const keywords = tokenizeKeywords(line).filter(function (word) { return baselineKeywords.indexOf(word) !== -1; });
 
       if (itemRefs.length) {
@@ -1080,14 +1163,19 @@
       if (newQuantities.length) {
         evidence.push("Introduces numeric quantity absent from baseline: " + newQuantities.map(function (entry) { return entry.raw; }).join(", "));
       }
+      if (newFeatures.length) {
+        evidence.push("Introduces feature absent from baseline: " + unique(newFeatures.map(function (item) { return item.raw; })).join(", "));
+      }
 
       let classification = "Needs human review";
-      let rule = "No item-number reference, keyword overlap, or new platform/quantity was detected.";
-      if (newPlatforms.length || newQuantities.length) {
+      let rule = "No item-number reference, keyword overlap, or new platform/feature/quantity was detected.";
+      if (newPlatforms.length || newQuantities.length || newFeatures.length) {
         classification = "Likely scope change";
         rule = newPlatforms.length
           ? "New platform or integration absent from the locked baseline."
-          : "New numeric quantity absent from the locked baseline.";
+          : newFeatures.length
+            ? "New feature absent from the locked baseline."
+            : "New numeric quantity absent from the locked baseline.";
       } else if (itemRefs.length || keywords.length) {
         classification = "Possibly in scope";
         rule = itemRefs.length
@@ -1198,8 +1286,10 @@
   }
 
   function csvEscape(value) {
-    const text = String(value == null ? "" : value);
-    if (/[",\n]/.test(text)) return '"' + text.replace(/"/g, '""') + '"';
+    let text = String(value == null ? "" : value);
+    const formulaLike = /^[=+\-@]/.test(text);
+    if (formulaLike) text = "'" + text;
+    if (formulaLike || /[",\n]/.test(text)) return '"' + text.replace(/"/g, '""') + '"';
     return text;
   }
 

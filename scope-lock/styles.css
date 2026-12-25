@@ -132,7 +132,7 @@ textarea {
   color: #d5e6dd;
   font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
-.flag.vague, .flag.missing-measurable { border-color: #6d5424; }
+.flag.vague, .flag.missing-measurable, .flag.ambiguous-date { border-color: #6d5424; }
 .flag.exclusion, .flag.one-sided-exclusion, .flag.quantity-mismatch, .flag.date-mismatch, .flag.item-count-mismatch, .flag.one-sided-item {
   border-color: #7a3d38;
 }

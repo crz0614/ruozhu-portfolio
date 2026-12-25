@@ -35,6 +35,46 @@ describe("date formats", () => {
     assert.ok(terms.exclusions.some((item) => /excluding|不含/.test(item.raw)));
   });
 
+  it("reads unseparated dollar amounts and euro/pound currency in full", () => {
+    assert.equal(engine.extractNumbersAndUnits("$1000")[0].value, 1000);
+    assert.equal(engine.extractNumbersAndUnits("$2500")[0].value, 2500);
+    assert.equal(engine.extractNumbersAndUnits("$10000")[0].value, 10000);
+    assert.equal(engine.extractNumbersAndUnits("$1,000")[0].value, 1000);
+    assert.equal(engine.extractNumbersAndUnits("$1000.50")[0].value, 1000.5);
+    assert.deepEqual(
+      engine.extractNumbersAndUnits("€2500").map((entry) => entry.value + ":" + entry.unit),
+      ["2500:EUR"]
+    );
+    assert.deepEqual(
+      engine.extractNumbersAndUnits("£1800").map((entry) => entry.value + ":" + entry.unit),
+      ["1800:GBP"]
+    );
+    const analysis = engine.analyzeBilingual("1. Budget $1000.", "1. 预算 1000 美元。");
+    assert.equal(analysis.flags.filter((item) => item.type === "quantity-mismatch").length, 0);
+  });
+
+  it("recognizes common Chinese exclusion wording without treating 包含 as inclusion", () => {
+    const terms = engine.extractScopeTerms("培训不包括。数据不在本次范围。广告不在范围。模块不包含。");
+    assert.ok(terms.exclusions.some((item) => item.raw === "不包括"));
+    assert.ok(terms.exclusions.some((item) => item.raw === "不在本次范围"));
+    assert.ok(terms.exclusions.some((item) => item.raw === "不在范围"));
+    assert.ok(terms.exclusions.some((item) => item.raw === "不包含"));
+    assert.equal(terms.inclusions.length, 0);
+    const analysis = engine.analyzeBilingual(
+      "3. Training is not included.",
+      "3. 培训不包括在内。"
+    );
+    assert.equal(analysis.flags.filter((item) => item.type === "one-sided-exclusion").length, 0);
+  });
+
+  it("marks ambiguous numeric dates for manual review", () => {
+    const dates = engine.extractDates("Launch on 01/02/2026.");
+    assert.equal(dates[0].ambiguous, true);
+    assert.equal(dates[0].format, "numeric-ambiguous");
+    const analysis = engine.analyzeEnglish("1. Launch on 01/02/2026.");
+    assert.ok(analysis.flags.some((item) => item.type === "ambiguous-date"));
+  });
+
   it("extracts ISO, US, UK and Chinese dates", () => {
     const dates = engine.extractDates(
       "ISO 2026-12-31, US 12/31/2026, UK 31/12/2026, long December 31, 2026 and 31 December 2026, Chinese 2026年12月31日 and 12月31日."
@@ -176,6 +216,14 @@ describe("change-request classification", () => {
     assert.equal(report.results[0].classification, "Likely scope change");
     assert.ok(report.results[0].evidence.some((line) => /8 products/.test(line)));
   });
+
+  it("treats an added feature absent from the baseline as a likely scope change", () => {
+    const report = engine.classifyChangeRequests("Please also add a mobile app.", baseline);
+    assert.equal(report.results[0].classification, "Likely scope change");
+    assert.ok(report.results[0].evidence.some((line) => /mobile app/i.test(line)));
+    const review = engine.classifyChangeRequests("Can we talk next week?", baseline);
+    assert.equal(review.results[0].classification, "Needs human review");
+  });
 });
 
 describe("acceptance matrix export", () => {
@@ -209,5 +257,18 @@ describe("acceptance matrix export", () => {
     assert.match(markdown, /需求 \(ZH\)/);
     assert.match(csv, /Requirement EN,Requirement ZH/);
     assert.ok(matrix.rows.some((row) => row.requirementZh.includes("Stripe") || row.requirementZh.includes("商品")));
+  });
+
+  it("neutralizes spreadsheet formulas in CSV without changing Markdown readability", () => {
+    const analysis = engine.analyzeEnglish('1. =HYPERLINK("http://example.test")\n2. +cmd\n3. -2+3\n4. @SUM(A1)');
+    const matrix = engine.buildAcceptanceMatrix(analysis);
+    const csv = engine.exportCsv(matrix);
+    const markdown = engine.exportMarkdown(matrix);
+    assert.match(csv, /"'=HYPERLINK\(""http:\/\/example\.test""\)"/);
+    assert.match(csv, /"'\+cmd"/);
+    assert.match(csv, /"'-2\+3"/);
+    assert.match(csv, /"'@SUM\(A1\)"/);
+    assert.match(markdown, /=HYPERLINK\("http:\/\/example\.test"\)/);
+    assert.doesNotMatch(markdown, /'=HYPERLINK/);
   });
 });
