@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07130f">
+  <meta name="description" content="Scope Lock is a deterministic client-side rule checker for project briefs. Text stays in the browser. Not legal advice.">
+  <title>Scope Lock · Deterministic scope checker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="../index.html">Vesper Chen</a>
+    <nav class="nav-links" aria-label="Scope Lock navigation">
+      <a href="../index.html#offers">Services</a>
+      <a href="../index.html#inquiry">Project inquiry</a>
+      <a href="../index.html">Homepage</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Pre-engagement checker</div>
+      <h1>Lock the scope before the work starts.</h1>
+      <p class="lead">Paste an English project brief to extract commitments, flag vague acceptance wording, lock a baseline, test follow-up change requests, and export a client-verifiable acceptance matrix. Optional bilingual EN/ZH comparison is available when both language versions exist.</p>
+      <div class="honesty">
+        <strong>Honesty and boundaries.</strong>
+        This page runs deterministic rule-based checking in your browser. It is not legal advice and not a translation-quality grade. No AI model is called. Pasted text never leaves this browser.
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="mode-toggle" role="group" aria-label="Checker mode">
+        <button type="button" id="modeEn" aria-pressed="true">English Scope Lock</button>
+        <button type="button" id="modeBilingual" class="secondary" aria-pressed="false">Bilingual EN/ZH Comparison</button>
+      </div>
+      <button type="button" id="loadSample" class="secondary">Load fictional sample</button>
+      <button type="button" id="analyze">Extract and flag</button>
+      <button type="button" id="lockBaseline" class="secondary">Lock baseline</button>
+    </div>
+    <p class="hint" id="modeHelp">English Scope Lock is the default. Paste a project brief, extract commitments, and lock a baseline.</p>
+    <p class="hint">The sample is labeled <strong>Sample only, not a real client case</strong>. It intentionally includes vague acceptance wording and, in bilingual mode, a number/date mismatch plus a one-sided exclusion.</p>
+
+    <div id="scopeGrid" class="grid">
+      <section class="panel">
+        <label for="scopeEn">English scope</label>
+        <textarea id="scopeEn" spellcheck="false" placeholder="Paste the English project brief here. Numbered items such as 1. 2. 3. work best."></textarea>
+      </section>
+      <section class="panel hidden" id="zhPanel">
+        <label for="scopeZh">Simplified Chinese scope</label>
+        <textarea id="scopeZh" spellcheck="false" placeholder="粘贴简体中文范围说明。建议使用 1. 2. 3. 编号，便于逐条对照。"></textarea>
+      </section>
+    </div>
+
+    <div id="baselineBanner" class="status-banner" role="status"></div>
+    <p class="fingerprint muted" id="fingerprint"></p>
+
+    <section class="section hidden" id="results">
+      <div class="kicker">Results</div>
+      <h2>Extracted commitments and review flags</h2>
+      <p class="muted">Every flag keeps the exact original source line so a person can review it. Missing numbers, vague wording and exclusions are prompts for clarification, not automatic contract decisions.</p>
+      <div class="results" id="extracted"></div>
+      <h2>Discrepancy and risk flags</h2>
+      <div class="flags" id="flags"></div>
+
+      <h2>Acceptance matrix</h2>
+      <div id="matrix"></div>
+      <div class="export-row" style="margin-top:14px">
+        <button type="button" id="exportMd">Export Markdown</button>
+        <button type="button" id="exportCsv" class="secondary">Export CSV</button>
+      </div>
+
+      <h2>Change-request check</h2>
+      <p class="muted">Lock a baseline first. Each follow-up line is classified as Possibly in scope, Likely scope change, or Needs human review, with the matched rule and evidence. This tool does not decide pricing or legal obligations.</p>
+      <section class="panel">
+        <label for="changeRequests">Follow-up change requests</label>
+        <textarea id="changeRequests" spellcheck="false" placeholder="Paste follow-up requests, one sentence or line at a time."></textarea>
+        <div class="actions" style="margin-top:12px">
+          <button type="button" id="checkChanges" disabled>Classify change requests</button>
+        </div>
+      </section>
+      <div class="cr-results" id="crResults"></div>
+
+      <p class="contact-link">Ready to turn this summary into a scoped milestone? <a href="../index.html#inquiry">Bring the scope summary to the project inquiry</a>.</p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Scope Lock · deterministic client-side rule checker</span>
+    <span>Not a verified client deployment</span>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
