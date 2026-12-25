@@ -17,14 +17,15 @@
     /\bAKIA[0-9A-Z]{16}\b/,
     /\bghp_[A-Za-z0-9]{20,}\b/,
     /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/,
-    /\b(?:password|passwd|api[_-]?key|secret|token)\s*[:=]\s*\S+/i,
+    /\b(?:password|passwd|pwd|api[_-]?key|secret|token)\s*[:=]\s*\S+/i,
+    /(?:密码|密钥|口令)\s*[:=：]\s*\S+/,
     /\bBearer\s+[A-Za-z0-9._\-]{12,}\b/i
   ];
-  const CREDENTIAL_LABEL = "(?:password|passwd|api[ _-]?key|secret|token|密码|密钥|口令)";
-  const PASTED_VALUE = "([A-Za-z0-9_\\-./+]{4,})";
-  const LABELED_SECRET = new RegExp(CREDENTIAL_LABEL + "\\s*(?:is|是|:|=|：)\\s*" + PASTED_VALUE, "i");
-  const JUXTAPOSED_SECRET = new RegExp(CREDENTIAL_LABEL + "\\s+" + PASTED_VALUE, "i");
-  const VALUE_STOPWORDS = /^(?:required|missing|needed|later|here|please|send|email|invite|owner|role|login)$/i;
+  const CREDENTIAL_LABEL = "(?:password|passwd|pwd|api[ _-]?key|secret|token|密码|密钥|口令)";
+  const PASTED_VALUE = "([\\p{L}\\p{N}_\\-./+]{2,})";
+  const LABELED_SECRET = new RegExp(CREDENTIAL_LABEL + "\\s*(?:is|是|:|=|：)\\s*" + PASTED_VALUE, "iu");
+  const JUXTAPOSED_SECRET = new RegExp(CREDENTIAL_LABEL + "\\s+" + PASTED_VALUE, "iu");
+  const VALUE_STOPWORDS = /^(?:required|missing|needed|later|please|here|send|email|invite|owner|role|login|is|是)$/i;
 
   const SECRET_REQUEST = /\b(?:send|email|paste|share|text|forward)\b.{0,40}\b(?:password|passwd|api key|secret|token|credential|login)\b|\b(?:password|api key|secret|token)\b.{0,24}\b(?:email|paste|send)\b/i;
   const SHARED_LOGIN = /\bshared (?:admin )?(?:login|account|password)\b|\bsame password\b|\bmaster password\b/i;
@@ -35,16 +36,25 @@
   const DATE = /\b\d{4}-\d{2}-\d{2}\b|\b(?:monday|tuesday|wednesday|thursday|friday|by )\b/i;
 
   function looksLikeSecretValue(value) {
-    if (!value || VALUE_STOPWORDS.test(value)) return false;
-    return /\d/.test(value) || /^(?:sk_|ghp_|AKIA|xox)/i.test(value) || value.length >= 12;
+    return Boolean(value) && !VALUE_STOPWORDS.test(value);
+  }
+
+  function pastedSecretValue(line) {
+    const text = String(line || "");
+    const labeled = text.match(LABELED_SECRET);
+    if (labeled && looksLikeSecretValue(labeled[1])) return labeled[1];
+    const juxtaposed = text.match(JUXTAPOSED_SECRET);
+    if (juxtaposed && looksLikeSecretValue(juxtaposed[1])) return juxtaposed[1];
+    return null;
+  }
+
+  function redactValue(line, value) {
+    return String(line).split(value).join("[redacted]");
   }
 
   function looksLikeSecret(line) {
     if (SECRET_PATTERNS.some(function (pattern) { return pattern.test(line); })) return true;
-    const labeled = String(line || "").match(LABELED_SECRET);
-    if (labeled && looksLikeSecretValue(labeled[1])) return true;
-    const juxtaposed = String(line || "").match(JUXTAPOSED_SECRET);
-    return Boolean(juxtaposed && looksLikeSecretValue(juxtaposed[1]));
+    return Boolean(pastedSecretValue(line));
   }
 
   function classifyLine(raw, index) {
@@ -52,6 +62,17 @@
     if (!line) return null;
     if (/^fictional sample/i.test(line) || /^do not paste/i.test(line)) {
       return { index: index, line: line, kind: "note", flags: [] };
+    }
+    const pastedValue = pastedSecretValue(line);
+    if (SECRET_REQUEST.test(line)) {
+      const flags = [{ code: "SECRET_REQUEST", severity: "block", text: "This line asks someone to send a password, key, or token. Ask for an invitation instead." }];
+      if (!OWNER.test(line)) flags.push({ code: "OWNER_MISSING", severity: "warn", text: "No owner is named for this access item." });
+      return {
+        index: index,
+        line: pastedValue ? redactValue(line, pastedValue) : line,
+        kind: "secret_request",
+        flags: flags
+      };
     }
     if (looksLikeSecret(line)) {
       return {
@@ -63,10 +84,7 @@
     }
     const flags = [];
     let kind = "unclear";
-    if (SECRET_REQUEST.test(line)) {
-      kind = "secret_request";
-      flags.push({ code: "SECRET_REQUEST", severity: "block", text: "This line asks someone to send a password, key, or token. Ask for an invitation instead." });
-    } else if (SHARED_LOGIN.test(line)) {
+    if (SHARED_LOGIN.test(line)) {
       kind = "shared_login";
       flags.push({ code: "SHARED_LOGIN", severity: "block", text: "A shared login is not an access grant. Prefer a named invitation." });
     } else if (DEFERRED.test(line) && !DATE.test(line)) {

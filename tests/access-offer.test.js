@@ -85,3 +85,36 @@ test("collaborator without a permission role is not ready", function () {
   assert.equal(report.flags.some(function (flag) { return flag.code === "ROLE_MISSING"; }), true);
   assert.equal(report.ready, false);
 });
+
+test("short letter-only and Chinese pasted values are absent from the report", function () {
+  const cases = [
+    ["password is sunshine", "sunshine"],
+    ["the password is sunshine", "sunshine"],
+    ["password sunshine", "sunshine"],
+    ["password is letmein", "letmein"],
+    ["密码是 sunshine", "sunshine"],
+    ["密码是 阳光123", "阳光123"],
+    ["Invite studio as editor. Owner: client. password is sunshine", "sunshine"]
+  ];
+  cases.forEach(function (entry) {
+    const report = engine.analyze(entry[0]);
+    assert.equal(report.ready, false, entry[0]);
+    assert.equal(JSON.stringify(report).includes(entry[1]), false, entry[0]);
+  });
+});
+
+test("a send-password request with a pasted value stays a request and hides the value", function () {
+  const report = engine.analyze("please send the password sunshine");
+  assert.equal(report.items[0].kind, "secret_request");
+  assert.equal(report.secretPaste, false);
+  assert.equal(JSON.stringify(report).includes("sunshine"), false);
+  assert.equal(report.flags.some(function (flag) { return flag.code === "SECRET_REQUEST"; }), true);
+});
+
+test("status wording after a password label is not a pasted secret", function () {
+  ["password required", "password is required", "password missing"].forEach(function (line) {
+    const report = engine.analyze(line);
+    assert.equal(report.secretPaste, false, line);
+    assert.equal(report.items[0].line, line, line);
+  });
+});

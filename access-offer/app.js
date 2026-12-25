@@ -24,7 +24,7 @@
   };
   document.getElementById("run").onclick = function () {
     const report = AccessOffer.analyze(plan.value);
-    if (report.secretPaste) {
+    if (plan.value.split(/\r?\n/).some(function (line) { return AccessOffer.looksLikeSecret(line); })) {
       plan.value = plan.value.split(/\r?\n/).map(function (line) {
         return AccessOffer.looksLikeSecret(line) ? "[redacted secret-looking text]" : line;
       }).join("\n");
