@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Whose Calendar · Review-day disagreement checker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <p><a href="../">Back to portfolio</a></p>
+    <h1>Whose Calendar</h1>
+    <p>When a remote studio and an overseas client both hear “five business days,” they can still land on different due dates. This checker counts the same window on two calendars and shows the disagreement. It is a planning aid, not legal advice.</p>
+    <div class="banner">Fictional samples only. Holiday lists cover 2026 and 2027 for China, United States federal offices, and England and Wales. Confirm official notices before relying on a date.</div>
+    <section class="panel">
+      <div class="grid">
+        <label>Notice date<input id="startDate" type="date" min="2026-01-01" max="2027-12-31"></label>
+        <label>Number of days<input id="days" type="number" min="1" max="60" value="5"></label>
+        <label>Day type
+          <select id="dayType"><option value="business">Business days</option><option value="calendar">Calendar days</option></select>
+        </label>
+        <label>Count the notice date?
+          <select id="countStart"><option value="no">No, start the next day</option><option value="yes">Yes, count the notice date</option></select>
+        </label>
+        <label>Studio calendar
+          <select id="studioCalendar"><option value="CN">China</option><option value="US">United States</option><option value="GB">England and Wales</option></select>
+        </label>
+        <label>Client calendar
+          <select id="clientCalendar"><option value="US">United States</option><option value="GB">England and Wales</option><option value="CN">China</option></select>
+        </label>
+        <label>Calendar named in the agreement
+          <select id="namedCalendar">
+            <option value="unnamed">Not named</option>
+            <option value="studio">Studio calendar</option>
+            <option value="client">Client calendar</option>
+            <option value="both">A day counts only when both sides are open</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button id="run" type="button">Compare calendars</button>
+        <button id="sample" class="secondary" type="button">Load fictional sample</button>
+      </div>
+    </section>
+    <section class="panel" id="result" hidden></section>
+    <p><small>China dates follow the State Council holiday notices for 2026 and 2027, including adjusted working weekends. United States dates follow the OPM federal holiday schedule. England and Wales dates follow GOV.UK bank holidays. Private company closures are not included.</small></p>
+  </main>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

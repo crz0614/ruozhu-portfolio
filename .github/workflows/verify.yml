@@ -17,3 +17,7 @@ jobs:
         run: python3 scripts/verify_portfolio.py
       - name: Test deployment health checker
         run: python3 -m unittest discover -s tests -v
+      - name: Test Whose Calendar rules
+        run: node --test tests/whose-calendar.test.js
+      - name: Test Access Offer Check rules
+        run: node --test tests/access-offer.test.js
