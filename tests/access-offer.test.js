@@ -41,3 +41,47 @@ test("empty input is blocked", function () {
   assert.equal(report.flags[0].code, "EMPTY");
   assert.equal(report.ready, false);
 });
+
+test("pasted secrets without colon or equals are redacted", function () {
+  const lines = [
+    "Stripe: password is hunter2secret",
+    "Stripe: the password is hunter2",
+    "the api key is abcdef123456",
+    "login password hunter2",
+    "Stripe password hunter2",
+    "密码是 abc12345",
+    "密钥是 abc12345"
+  ];
+  lines.forEach(function (line) {
+    const report = engine.analyze(line);
+    assert.equal(report.secretPaste, true, line);
+    assert.equal(report.items[0].kind, "secret_paste", line);
+    assert.equal(report.items[0].line, "[redacted secret-looking text]", line);
+    assert.equal(JSON.stringify(report).includes("hunter2"), false, line);
+    assert.equal(JSON.stringify(report).includes("abcdef123456"), false, line);
+    assert.equal(JSON.stringify(report).includes("abc12345"), false, line);
+    assert.equal(report.ready, false, line);
+  });
+});
+
+test("a request to send a password stays a secret request, not a pasted secret", function () {
+  const report = engine.analyze("please send the password");
+  assert.equal(report.secretPaste, false);
+  assert.equal(report.items[0].kind, "secret_request");
+  assert.equal(report.items[0].line, "please send the password");
+  assert.equal(report.flags.some(function (flag) { return flag.code === "SECRET_REQUEST"; }), true);
+});
+
+test("a do-not-send warning on an invitation stays an invitation", function () {
+  const report = engine.analyze("Do not send passwords. Invite the studio account as editor. Owner: client.");
+  assert.equal(report.secretPaste, false);
+  assert.equal(report.items[0].kind, "invite");
+  assert.equal(report.ready, true);
+});
+
+test("collaborator without a permission role is not ready", function () {
+  const report = engine.analyze("GitHub: invite the studio account as a collaborator. Owner: client lead.");
+  assert.equal(report.items[0].kind, "invite");
+  assert.equal(report.flags.some(function (flag) { return flag.code === "ROLE_MISSING"; }), true);
+  assert.equal(report.ready, false);
+});
