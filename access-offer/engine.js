@@ -22,8 +22,8 @@
     /\bBearer\s+[A-Za-z0-9._\-]{12,}\b/i
   ];
   const CREDENTIAL_LABEL = "(?:password|passwd|pwd|api[ _-]?key|secret|token|密码|密钥|口令)";
-  const PASTED_VALUE = "([\\p{L}\\p{N}_\\-./+]{2,})";
-  const LABELED_SECRET = new RegExp(CREDENTIAL_LABEL + "\\s*(?:is|是|:|=|：)\\s*" + PASTED_VALUE, "iu");
+  const PASTED_VALUE = "[\"'“”‘’]?([\\p{L}\\p{N}_\\-./+]{2,})[\"'“”‘’]?";
+  const LABELED_SECRET = new RegExp(CREDENTIAL_LABEL + "\\s*(?:is|是|为|:|=|：)\\s*" + PASTED_VALUE, "iu");
   const JUXTAPOSED_SECRET = new RegExp(CREDENTIAL_LABEL + "\\s+" + PASTED_VALUE, "iu");
   const VALUE_STOPWORDS = /^(?:required|missing|needed|later|please|here|send|email|invite|owner|role|login|is|是)$/i;
 

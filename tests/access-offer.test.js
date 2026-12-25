@@ -118,3 +118,21 @@ test("status wording after a password label is not a pasted secret", function ()
     assert.equal(report.items[0].line, line, line);
   });
 });
+
+test("quoted values and Chinese 为 values are absent from the report", function () {
+  const cases = [
+    ["password is \"sunshine\"", "sunshine"],
+    ["password is 'sunshine'", "sunshine"],
+    ["password is “sunshine”", "sunshine"],
+    ["密码是“阳光123”", "阳光123"],
+    ["Invite studio as editor. Owner: client. password is \"sunshine\"", "sunshine"],
+    ["密码为 abc123", "abc123"],
+    ["密钥为 abc123", "abc123"]
+  ];
+  cases.forEach(function (entry) {
+    const report = engine.analyze(entry[0]);
+    assert.equal(engine.looksLikeSecret(entry[0]), true, entry[0]);
+    assert.equal(report.ready, false, entry[0]);
+    assert.equal(JSON.stringify(report).includes(entry[1]), false, entry[0]);
+  });
+});
