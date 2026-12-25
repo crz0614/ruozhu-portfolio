@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Access Offer Check · Invitation versus secret request</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <p><a href="../">Back to portfolio</a></p>
+    <h1>Access Offer Check</h1>
+    <p>Before work starts, an access plan should say how each system will be opened. This checker reads one item per line and flags secret requests, shared logins, undated delays, missing roles, and missing owners. It never asks for a password, key, or token.</p>
+    <div class="banner">Paste a plan, not credentials. If a line looks like a secret, the checker redacts that line in the result and in the input, then stops. Fictional sample only.</div>
+    <section class="panel">
+      <label for="plan">Access plan, one item per line</label>
+      <textarea id="plan" spellcheck="false" placeholder="GitHub: invite the studio account as a collaborator with write role. Owner: client engineering lead."></textarea>
+      <div class="actions">
+        <button id="run" type="button">Check the plan</button>
+        <button id="sample" class="secondary" type="button">Load fictional sample</button>
+      </div>
+    </section>
+    <section class="panel" id="result" hidden></section>
+  </main>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

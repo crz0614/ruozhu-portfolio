@@ -14,6 +14,8 @@ Public engineering profile focused on AI workflows, developer tooling, automatio
 | AI Freelance Workbench | Verified opportunity filtering, server-persisted pipeline/drafts, append-only audit events and privacy-safe Prometheus metrics | [Preview](https://ai-freelance-workbench.vercel.app) · [Source](https://github.com/crz0614/ai-freelance-workbench) · [Audit milestone](https://github.com/crz0614/ai-freelance-workbench/pull/5) |
 | Multilingual Support Copilot | API-verified GitHub sources, durable triage, signed idempotent webhooks and protected operator mutations | [Preview](https://multilingual-support-copilot.vercel.app) · [Source](https://github.com/crz0614/multilingual-support-copilot) |
 | SyncBridge | Signed webhook ingestion, idempotent delivery, bounded retries and durable SQLite/PostgreSQL storage | [Source](https://github.com/crz0614/syncbridge) |
+| Whose Calendar | Client-side checker: an unnamed “business days” window can land on different due dates for a studio calendar and a client calendar. Not a verified client deployment. | [Open checker](whose-calendar/) |
+| Access Offer Check | Client-side checker: flags secret requests, shared logins, undated delays, missing roles and missing owners, without accepting credentials. Not a verified client deployment. | [Open checker](access-offer/) |
 
 ## Production evidence / 真实交付证据
 
