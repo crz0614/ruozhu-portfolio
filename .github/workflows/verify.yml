@@ -17,3 +17,8 @@ jobs:
         run: python3 scripts/verify_portfolio.py
       - name: Test deployment health checker
         run: python3 -m unittest discover -s tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test Scope Lock rule engine
+        run: node --test tests/scope-lock.test.js

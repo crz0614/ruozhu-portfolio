@@ -14,6 +14,7 @@ Public engineering profile focused on AI workflows, developer tooling, automatio
 | AI Freelance Workbench | Verified opportunity filtering, server-persisted pipeline/drafts, append-only audit events and privacy-safe Prometheus metrics | [Preview](https://ai-freelance-workbench.vercel.app) · [Source](https://github.com/crz0614/ai-freelance-workbench) · [Audit milestone](https://github.com/crz0614/ai-freelance-workbench/pull/5) |
 | Multilingual Support Copilot | API-verified GitHub sources, durable triage, signed idempotent webhooks and protected operator mutations | [Preview](https://multilingual-support-copilot.vercel.app) · [Source](https://github.com/crz0614/multilingual-support-copilot) |
 | SyncBridge | Signed webhook ingestion, idempotent delivery, bounded retries and durable SQLite/PostgreSQL storage | [Source](https://github.com/crz0614/syncbridge) |
+| Scope Lock | Deterministic client-side rule checker for English scope text, with optional EN/ZH comparison, baseline locking and acceptance-matrix export. Not a verified client deployment. | [Open checker](https://crz0614.github.io/ruozhu-portfolio/scope-lock/) · [Source](scope-lock/) |
 
 ## Production evidence / 真实交付证据
 
