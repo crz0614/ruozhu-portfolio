@@ -158,19 +158,53 @@
   const FEATURE_PATTERNS = [
     "mobile apps",
     "mobile app",
+    "android apps",
     "android app",
+    "ios apps",
     "ios app",
+    "admin panels",
     "admin panel",
+    "admin dashboards",
     "admin dashboard",
+    "customer portals",
     "customer portal",
+    "dashboards",
     "dashboard",
+    "portals",
     "portal",
-    "webhook",
     "webhooks",
+    "webhook",
     "authentication",
     "notifications",
     "notification",
   ];
+  const FEATURE_CANONICAL = {
+    "mobile apps": "mobile app",
+    "mobile app": "mobile app",
+    "android apps": "android app",
+    "android app": "android app",
+    "ios apps": "ios app",
+    "ios app": "ios app",
+    "admin panels": "admin panel",
+    "admin panel": "admin panel",
+    "admin dashboards": "admin dashboard",
+    "admin dashboard": "admin dashboard",
+    "customer portals": "customer portal",
+    "customer portal": "customer portal",
+    "dashboards": "dashboard",
+    "dashboard": "dashboard",
+    "portals": "portal",
+    "portal": "portal",
+    "webhooks": "webhook",
+    "webhook": "webhook",
+    "authentication": "authentication",
+    "notifications": "notification",
+    "notification": "notification",
+  };
+  const FEATURE_SPECIFIC_COVERS_GENERIC = {
+    dashboard: ["admin dashboard"],
+    portal: ["customer portal"],
+  };
 
   const STOPWORDS = new Set([
     "a", "an", "the", "and", "or", "to", "of", "for", "in", "on", "by", "with",
@@ -1118,6 +1152,44 @@
       /(?:增加|新增|添加|加上)/.test(line);
   }
 
+  function canonicalFeature(name) {
+    const key = String(name || "").toLowerCase();
+    return FEATURE_CANONICAL[key] || key;
+  }
+
+  function featureCoveredBy(requested, available) {
+    const canonical = canonicalFeature(requested);
+    if (available.has(canonical)) return true;
+    const specific = FEATURE_SPECIFIC_COVERS_GENERIC[canonical] || [];
+    return specific.some(function (name) { return available.has(name); });
+  }
+
+  function splitFeatureSentences(text) {
+    return String(text || "")
+      .split(/(?<=[.!?。！？;；])\s+/)
+      .map(function (part) { return part.trim(); })
+      .filter(Boolean);
+  }
+
+  function collectBaselineFeatureState(baseline) {
+    const included = new Set();
+    const excluded = new Set();
+    const items = baseline.analysis.mode === "bilingual"
+      ? baseline.analysis.english.items.concat(baseline.analysis.chinese.items)
+      : baseline.analysis.items;
+    items.forEach(function (item) {
+      splitFeatureSentences(item.text).forEach(function (sentence) {
+        const mentions = extractFeatureMentions(sentence);
+        if (!mentions.length) return;
+        const target = extractScopeTerms(sentence).exclusions.length ? excluded : included;
+        mentions.forEach(function (mention) {
+          target.add(canonicalFeature(mention.name));
+        });
+      });
+    });
+    return { included: included, excluded: excluded };
+  }
+
   function classifyChangeRequests(changeText, baseline) {
     if (!baseline) {
       throw new Error("Lock a baseline before checking change requests.");
@@ -1137,7 +1209,7 @@
         .map(quantityKey)
     );
     const baselineKeywords = tokenizeKeywords(baselineText);
-    const baselineFeatures = new Set(extractFeatureMentions(baselineText).map(function (item) { return item.name.toLowerCase(); }));
+    const baselineFeatures = collectBaselineFeatureState(baseline);
 
     const results = splitChangeLines(changeText).map(function (line) {
       const evidence = [];
@@ -1146,9 +1218,16 @@
       const quantities = extractNumbersAndUnits(line).filter(function (entry) { return entry.kind !== "bare"; });
       const newPlatforms = platforms.filter(function (item) { return !baselinePlatforms.has(item.name.toLowerCase()); });
       const newQuantities = quantities.filter(function (entry) { return !baselineQuantities.has(quantityKey(entry)); });
-      const newFeatures = hasAdditionIntent(line)
-        ? extractFeatureMentions(line).filter(function (item) { return !baselineFeatures.has(item.name.toLowerCase()); })
-        : [];
+      const requestedFeatures = hasAdditionIntent(line) ? extractFeatureMentions(line) : [];
+      const newFeatures = requestedFeatures.filter(function (item) {
+        return !featureCoveredBy(item.name, baselineFeatures.included);
+      });
+      const excludedFeatures = newFeatures.filter(function (item) {
+        return featureCoveredBy(item.name, baselineFeatures.excluded);
+      });
+      const absentFeatures = newFeatures.filter(function (item) {
+        return !featureCoveredBy(item.name, baselineFeatures.excluded);
+      });
       const keywords = tokenizeKeywords(line).filter(function (word) { return baselineKeywords.indexOf(word) !== -1; });
 
       if (itemRefs.length) {
@@ -1163,8 +1242,11 @@
       if (newQuantities.length) {
         evidence.push("Introduces numeric quantity absent from baseline: " + newQuantities.map(function (entry) { return entry.raw; }).join(", "));
       }
-      if (newFeatures.length) {
-        evidence.push("Introduces feature absent from baseline: " + unique(newFeatures.map(function (item) { return item.raw; })).join(", "));
+      if (absentFeatures.length) {
+        evidence.push("Introduces feature absent from baseline: " + unique(absentFeatures.map(function (item) { return item.raw; })).join(", "));
+      }
+      if (excludedFeatures.length) {
+        evidence.push("Baseline mentions this feature only as an exclusion: " + unique(excludedFeatures.map(function (item) { return item.raw; })).join(", "));
       }
 
       let classification = "Needs human review";
@@ -1173,9 +1255,11 @@
         classification = "Likely scope change";
         rule = newPlatforms.length
           ? "New platform or integration absent from the locked baseline."
-          : newFeatures.length
-            ? "New feature absent from the locked baseline."
-            : "New numeric quantity absent from the locked baseline.";
+          : excludedFeatures.length && !absentFeatures.length
+            ? "Requested feature is excluded from the locked baseline."
+            : newFeatures.length
+              ? "New feature absent from the locked baseline."
+              : "New numeric quantity absent from the locked baseline.";
       } else if (itemRefs.length || keywords.length) {
         classification = "Possibly in scope";
         rule = itemRefs.length

@@ -224,6 +224,59 @@ describe("change-request classification", () => {
     const review = engine.classifyChangeRequests("Can we talk next week?", baseline);
     assert.equal(review.results[0].classification, "Needs human review");
   });
+
+  it("treats singular and plural feature mentions as the same baseline feature", () => {
+    const pluralBaseline = engine.lockBaseline({
+      mode: "en",
+      enText: "1. Deliver a mobile app for iOS and Android.",
+    });
+    const pluralRequest = engine.classifyChangeRequests("Please also add mobile apps.", pluralBaseline);
+    assert.notEqual(pluralRequest.results[0].classification, "Likely scope change");
+    assert.ok(!pluralRequest.results[0].evidence.some((line) => /absent from baseline/i.test(line)));
+
+    const singularBaseline = engine.lockBaseline({
+      mode: "en",
+      enText: "1. Deliver mobile apps.",
+    });
+    const singularRequest = engine.classifyChangeRequests("Please add a mobile app.", singularBaseline);
+    assert.notEqual(singularRequest.results[0].classification, "Likely scope change");
+    assert.ok(!singularRequest.results[0].evidence.some((line) => /absent from baseline/i.test(line)));
+  });
+
+  it("treats a generic feature as present when the baseline names the specific listed feature", () => {
+    const dashboardBaseline = engine.lockBaseline({
+      mode: "en",
+      enText: "1. Include an admin dashboard.",
+    });
+    const dashboardRequest = engine.classifyChangeRequests("Please add a dashboard.", dashboardBaseline);
+    assert.notEqual(dashboardRequest.results[0].classification, "Likely scope change");
+    assert.ok(!dashboardRequest.results[0].evidence.some((line) => /absent from baseline/i.test(line)));
+
+    const portalBaseline = engine.lockBaseline({
+      mode: "en",
+      enText: "1. Build a customer portal.",
+    });
+    const portalRequest = engine.classifyChangeRequests("Please add a portal.", portalBaseline);
+    assert.notEqual(portalRequest.results[0].classification, "Likely scope change");
+
+    const genericBaseline = engine.lockBaseline({
+      mode: "en",
+      enText: "1. Deliver a dashboard.",
+    });
+    const specificRequest = engine.classifyChangeRequests("Please add an admin dashboard.", genericBaseline);
+    assert.equal(specificRequest.results[0].classification, "Likely scope change");
+  });
+
+  it("keeps an excluded baseline feature as a scope change without calling it absent", () => {
+    const excludedBaseline = engine.lockBaseline({
+      mode: "en",
+      enText: "1. Custom mobile apps are out of scope.",
+    });
+    const report = engine.classifyChangeRequests("Please also add a mobile app.", excludedBaseline);
+    assert.equal(report.results[0].classification, "Likely scope change");
+    assert.ok(report.results[0].evidence.some((line) => /exclusion/i.test(line)));
+    assert.ok(!report.results[0].evidence.some((line) => /absent from baseline/i.test(line)));
+  });
 });
 
 describe("acceptance matrix export", () => {
