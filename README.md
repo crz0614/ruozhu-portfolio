@@ -9,6 +9,9 @@ Public engineering profile focused on AI workflows, developer tooling, automatio
 | Project | What it demonstrates | Links |
 |---|---|---|
 | failpack | Zero-dependency Node.js CLI that compresses noisy CI logs into compact, secret-redacted debug packets for Claude Code and Cursor. Published benchmarks: Vitest 1,318 → 69 lines (~98.4% estimated token savings, fake `ghp_` token redacted); Docker 429 → 41 (~93.5%); Pytest 384 → 60 (~93.7%). 23/23 tests passing. | [Live playground](https://crz0614.github.io/ruozhu-portfolio/failpack-demo/) · [Source](https://github.com/crz0614/failpack) |
+| AI Quote & Scope Intake Portal | Client-side commercial demo: project type, integrations, labeled estimate range and a copyable proposal brief. Not a binding quote. | [Demo](https://crz0614.github.io/ruozhu-portfolio/ai-quote-portal/) |
+| E-commerce AI Support & Order Ops Desk | Client-side commercial demo with sample multilingual tickets, intent triage, reply drafts and a refund/exchange audit trail. | [Demo](https://crz0614.github.io/ruozhu-portfolio/ai-support-desk/) |
+| Client Delivery & Milestone Portal | Client-side commercial demo with sample phases, deliverable sign-off, change requests and a multi-currency invoice preview. | [Demo](https://crz0614.github.io/ruozhu-portfolio/client-portal/) |
 | wt-slot | Zero-dependency Node.js CLI that isolates local ports, `.env.local` values and Docker Compose overrides across parallel git worktrees. 27/27 tests passing with real temporary git worktrees and live TCP port checks. | [Source](https://github.com/crz0614/wt-slot) |
 | Remote Gig Desk | Evidence-gated remote-work discovery, application execution and reply tracking | [Protected runtime (401 expected)](https://remote-gig-desk-vercel.vercel.app/) · [Source](https://github.com/crz0614/remote-gig-desk-vercel) |
 | Deploy Doctor | PostgreSQL queue, recoverable worker leases, disposable network-disabled Docker workspaces, Prometheus metrics and approval-gated fixes | [Protected control plane (401 expected)](https://ruozhu-deploy-doctor.lambdfefoazis.chatgpt.site) · [Source](https://github.com/crz0614/ruozhu-deploy-doctor) · [Worker milestone](https://github.com/crz0614/ruozhu-deploy-doctor/pull/3) |
@@ -255,6 +258,8 @@ This portfolio is an index of inspectable engineering work, not a collection of 
 The former browser-only product mockups are intentionally excluded from the public portfolio. A project is listed only when its operational behavior is supported by a real backend, persistent storage, a third-party API, automated tests, or an explicit deployment boundary.
 
 The [`failpack-demo/`](failpack-demo/) playground is a client-side inspection surface for the published [failpack](https://github.com/crz0614/failpack) CLI. It vendors the same compaction and redaction modules, runs entirely in the browser, and does not present sample activity as a hosted product backend.
+
+The [`ai-quote-portal/`](ai-quote-portal/), [`ai-support-desk/`](ai-support-desk/) and [`client-portal/`](client-portal/) pages are labeled interactive commercial demos. They use sample data in the browser, do not name real clients or report revenue, and are not production systems.
 
 The legacy `projects/` pages were removed from the published repository as well as the homepage. CI rejects any attempt to restore those browser-local mockups, so obsolete demo URLs cannot remain publicly accessible and contradict the evidence policy.
 

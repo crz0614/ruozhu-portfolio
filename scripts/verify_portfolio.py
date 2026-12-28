@@ -8,6 +8,11 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
 DEMO = ROOT / "failpack-demo" / "index.html"
+COMMERCIAL_DEMOS = [
+    ROOT / "ai-quote-portal" / "index.html",
+    ROOT / "ai-support-desk" / "index.html",
+    ROOT / "client-portal" / "index.html",
+]
 CANONICAL_REPOS = {
     "remote-gig-desk-vercel",
     "ruozhu-deploy-doctor",
@@ -48,7 +53,9 @@ def resolve_local(page: Path, link: str) -> Path:
 
 def main() -> None:
     assert DEMO.exists(), "failpack playground page is missing"
-    pages = [INDEX, DEMO]
+    for demo in COMMERCIAL_DEMOS:
+        assert demo.exists(), f"commercial demo page is missing: {demo.relative_to(ROOT)}"
+    pages = [INDEX, DEMO, *COMMERCIAL_DEMOS]
     github_repos: set[str] = set()
     link_count = 0
     forbidden = ("open demo · 打开演示", "stores sample activity locally", "six bilingual product demos")
@@ -60,6 +67,9 @@ def main() -> None:
             assert phrase not in lowered, f"browser-only demo claim returned: {phrase}"
         if page == INDEX:
             assert "failpack-demo/" in source, "homepage must link the failpack playground"
+            assert "ai-quote-portal/" in source, "homepage must link the quote portal demo"
+            assert "ai-support-desk/" in source, "homepage must link the support desk demo"
+            assert "client-portal/" in source, "homepage must link the client portal demo"
             assert "github.com/crz0614/failpack" in source
             assert "github.com/crz0614/wt-slot" in source
         link_count += len(links)

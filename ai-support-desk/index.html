@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07130f">
+  <meta name="description" content="Interactive e-commerce AI support and order operations desk demo.">
+  <title>E-commerce AI Support & Order Ops Desk · River studio</title>
+  <link rel="canonical" href="https://crz0614.github.io/ruozhu-portfolio/ai-support-desk/">
+  <link rel="stylesheet" href="../assets/commercial-demo.css">
+  <style>
+    #ticketList .item{width:100%;text-align:left;justify-content:stretch;align-items:stretch;flex-direction:column;min-height:auto;padding:12px}
+    #ticketList .item[aria-pressed="true"]{border-color:var(--mint);background:#143026}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="../">Vesper Chen</a>
+    <nav class="nav-links" aria-label="Support desk navigation">
+      <a href="../#commercial">Commercial demos</a>
+      <a href="../ai-quote-portal/">Quote portal</a>
+      <a href="../client-portal/">Client portal</a>
+      <a href="mailto:chenruozhu0614@gmail.com?subject=Support%20desk%20build">Email River studio ↗</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Interactive commercial demo</div>
+      <h1>Triage store tickets and draft the next reply.</h1>
+      <p class="lead">This desk uses sample multilingual tickets for damaged items, shipping delays, refunds and VIP exchanges. Intent, priority and reply drafts are computed in the browser.</p>
+      <p class="banner">Interactive demo data only. Sample shoppers, orders and audit events are fictional and are not real merchant records.</p>
+    </section>
+    <section class="layout">
+      <article class="panel">
+        <h2>Sample ticket queue</h2>
+        <p class="muted">Sample tickets: Damaged item on arrival, 物流延误, Solicitud de reembolso, VIP exchange request.</p>
+        <div class="list" id="ticketList"></div>
+      </article>
+      <article class="panel">
+        <h2 id="ticketSubject">Ticket</h2>
+        <p class="muted" id="ticketMeta"></p>
+        <p id="ticketBody"></p>
+        <div class="stats">
+          <div class="stat"><span>Intent</span><b id="intent">—</b></div>
+          <div class="stat"><span>Priority</span><b id="priority">—</b></div>
+          <div class="stat"><span>Queue</span><b id="queue">—</b></div>
+        </div>
+        <h2>Reply draft</h2>
+        <pre id="replyDraft" tabindex="0"></pre>
+        <div class="toolbar" style="margin-top:12px">
+          <button type="button" class="primary" id="draftReply">Generate reply draft</button>
+          <button type="button" class="secondary" id="copyReply">Copy draft</button>
+        </div>
+        <div class="stack" style="margin-top:14px">
+          <label class="check"><input id="refundToggle" type="checkbox"> Mark refund for review</label>
+          <label class="check"><input id="exchangeToggle" type="checkbox"> Place exchange on hold</label>
+        </div>
+        <h2 style="margin-top:18px">Refund / exchange audit trail</h2>
+        <div class="list" id="auditList"></div>
+        <p id="status" role="status">Select a sample ticket to inspect triage.</p>
+      </article>
+    </section>
+    <section class="contact">
+      <div>
+        <div class="kicker">River studio</div>
+        <h2>Need a real support or order-ops desk?</h2>
+      </div>
+      <div>
+        <p>River studio can scope a store workflow with clear review gates. Do not send customer records or credentials.</p>
+        <div class="actions">
+          <a class="button" href="mailto:chenruozhu0614@gmail.com?subject=Support%20desk%20build">Email chenruozhu0614@gmail.com ↗</a>
+          <a class="button secondary" href="../">Back to portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>Client-side support desk demo · GitHub Pages</span>
+    <span>Sample tickets only · no store API connected</span>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

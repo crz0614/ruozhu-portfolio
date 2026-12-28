@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07130f">
+  <meta name="description" content="Interactive client delivery and milestone portal demo for service businesses.">
+  <title>Client Delivery & Milestone Portal · River studio</title>
+  <link rel="canonical" href="https://crz0614.github.io/ruozhu-portfolio/client-portal/">
+  <link rel="stylesheet" href="../assets/commercial-demo.css">
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="../">Vesper Chen</a>
+    <nav class="nav-links" aria-label="Client portal navigation">
+      <a href="../#commercial">Commercial demos</a>
+      <a href="../ai-quote-portal/">Quote portal</a>
+      <a href="../ai-support-desk/">Support desk</a>
+      <a href="mailto:chenruozhu0614@gmail.com?subject=Client%20portal%20build">Email River studio ↗</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Interactive commercial demo</div>
+      <h1 id="projectName">Interactive demo workspace</h1>
+      <p class="lead" id="projectSummary">Sample delivery data for a service engagement. Not a real client record.</p>
+      <p class="banner">Interactive demo data only. Phases, approvals, change requests and invoice figures are sample values for this page.</p>
+    </section>
+    <section class="layout">
+      <article class="panel">
+        <h2>Project phases</h2>
+        <div class="list" id="phaseList"></div>
+        <h2 style="margin-top:18px">Deliverable sign-off</h2>
+        <div class="list" id="deliverableList"></div>
+      </article>
+      <article class="panel">
+        <h2>Change-request log</h2>
+        <form id="changeForm" class="toolbar">
+          <label class="field" for="changeTitle" style="flex:1">New sample change request
+            <input id="changeTitle" maxlength="120" placeholder="Example: add invoice PDF download">
+          </label>
+          <button type="submit" class="primary">Add request</button>
+        </form>
+        <div class="list" id="changeList" style="margin-top:12px"></div>
+        <h2 style="margin-top:18px">Invoice schedule preview</h2>
+        <div class="choices" role="group" aria-label="Preview currency">
+          <button type="button" class="choice" data-currency="usd" aria-pressed="true">USD</button>
+          <button type="button" class="choice" data-currency="cny" aria-pressed="false">CNY</button>
+          <button type="button" class="choice" data-currency="eur" aria-pressed="false">EUR</button>
+        </div>
+        <table>
+          <thead><tr><th>Invoice</th><th>Label</th><th>Sample amount</th><th>State</th></tr></thead>
+          <tbody id="invoiceBody"></tbody>
+        </table>
+        <p id="status" role="status">Toggle a milestone or approve a sample deliverable.</p>
+      </article>
+    </section>
+    <section class="contact">
+      <div>
+        <div class="kicker">River studio</div>
+        <h2>Need a real client delivery workspace?</h2>
+      </div>
+      <div>
+        <p>River studio can scope a portal around approvals, milestones and invoice visibility. Do not send private client records.</p>
+        <div class="actions">
+          <a class="button" href="mailto:chenruozhu0614@gmail.com?subject=Client%20portal%20build">Email chenruozhu0614@gmail.com ↗</a>
+          <a class="button secondary" href="../">Back to portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>Client-side delivery portal demo · GitHub Pages</span>
+    <span>Sample workspace only · no billing system connected</span>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

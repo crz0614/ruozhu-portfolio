@@ -24,6 +24,13 @@ class PortfolioShowcaseTests(unittest.TestCase):
         self.assertIn("ghp_", homepage)
         self.assertIn("River studio", homepage)
         self.assertIn("chenruozhu0614@gmail.com", homepage)
+        self.assertIn('id="commercial"', homepage)
+        self.assertIn('href="ai-quote-portal/"', homepage)
+        self.assertIn('href="ai-support-desk/"', homepage)
+        self.assertIn('href="client-portal/"', homepage)
+        self.assertIn("AI Quote & Scope Intake Portal", homepage)
+        self.assertIn("E-commerce AI Support & Order Ops Desk", homepage)
+        self.assertIn("Client Delivery & Milestone Portal", homepage)
 
     def test_playground_is_client_side_and_exposes_required_controls(self):
         page = (ROOT / "failpack-demo" / "index.html").read_text(encoding="utf-8")
@@ -66,6 +73,30 @@ class PortfolioShowcaseTests(unittest.TestCase):
         )
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
         self.assertIn("failpack playground engine checks passed", completed.stdout)
+
+    def test_commercial_demos_are_labeled_client_side_and_interactive(self):
+        pages = {
+            "ai-quote-portal": ["Interactive demo estimate, not a binding quote", "Copy proposal brief", "Web App", "1-Week MVP"],
+            "ai-support-desk": ["Interactive demo data only", "Damaged item on arrival", "VIP exchange request", "audit trail"],
+            "client-portal": ["Interactive demo data only", "Deliverable sign-off", "Change-request log", "USD", "CNY", "EUR"],
+        }
+        for folder, markers in pages.items():
+            page = (ROOT / folder / "index.html").read_text(encoding="utf-8")
+            script = (ROOT / folder / "app.js").read_text(encoding="utf-8")
+            self.assertIn("chenruozhu0614@gmail.com", page)
+            self.assertIn('type="module"', page)
+            self.assertNotIn("fetch(\"/api", script)
+            for marker in markers:
+                self.assertIn(marker, page)
+        completed = subprocess.run(
+            ["node", str(ROOT / "scripts" / "test_commercial_demos.mjs")],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+        self.assertIn("commercial demo engine checks passed", completed.stdout)
 
 
 if __name__ == "__main__":

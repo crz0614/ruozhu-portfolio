@@ -18,14 +18,15 @@
     .status-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.status-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#ffffff08}.status-card b{display:block;font-size:13px}.status-card span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.status{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:850}.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#21b573}.status.pending::before{background:#e7ad36}.project-shot{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:top;border-radius:14px;border:1px solid #cadbd2;margin:22px 0 4px}.featured .project-shot{border-color:#ffffff24}.outcome{font-weight:800;color:#213c30!important;margin-bottom:9px!important}.featured .outcome{color:#e8fff3!important}.more-work{margin-top:22px;padding:20px 22px;border:1px dashed #a9c2b5;border-radius:16px;color:#557065}.more-work a{font-weight:800}.quote-note{font-size:13px;color:var(--muted)}.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.offer{border:1px solid var(--line);border-radius:18px;padding:25px;background:linear-gradient(145deg,#11251d,#0b1914)}.offer h3{font-size:21px;margin:10px 0 7px}.offer p,.offer li{color:var(--muted);font-size:14px}.offer ul{padding-left:18px}.offer .fit{color:var(--mint);font-weight:850;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
     @media(max-width:700px){.status-strip,.offers{grid-template-columns:1fr}}
     .tools{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.tool{border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(145deg,#11251d,#0b1914);display:flex;flex-direction:column;min-height:280px}.tool.live{background:#102a20;border-color:#1d4a38}.tool .project-type{color:var(--mint)}.tool h3{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.04em;margin:14px 0 10px}.tool p{color:var(--muted);margin:0}.tool .outcome{color:#e8fff3!important}.tool .project-tags span{background:#ffffff12;color:#dff5e9}.tool .project-links a:hover{color:var(--mint)}.bench{display:grid;gap:8px;margin:18px 0 0;padding:0;list-style:none}.bench li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;border-top:1px solid var(--line);padding-top:8px;color:#c7d8d0;font-size:13px}.bench b{color:var(--mint);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-    @media(max-width:900px){.tools{grid-template-columns:1fr}}
+    .commercial{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.demo-card{border:1px solid var(--line);border-radius:22px;padding:24px;background:linear-gradient(145deg,#11251d,#0b1914);display:flex;flex-direction:column;min-height:260px}.demo-card h3{font-size:clamp(24px,2.6vw,32px);line-height:1.08;letter-spacing:-.04em;margin:12px 0 10px}.demo-card p{color:var(--muted);margin:0}.demo-card .project-type{color:var(--mint)}.demo-card .project-links{margin-top:auto}
+    @media(max-width:900px){.tools,.commercial{grid-template-columns:1fr}}
   </style>
   </head>
 <body>
   <header class="wrap nav">
     <a class="brand" href="#top">Vesper Chen</a>
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#capabilities">Capabilities</a><a href="#tools">Tools</a><a href="failpack-demo/">Playground</a><a href="#projects">Projects</a><a href="#evidence">Approach</a><a href="https://github.com/crz0614">GitHub ↗</a>
+      <a href="#capabilities">Capabilities</a><a href="#commercial">Demos</a><a href="#tools">Tools</a><a href="failpack-demo/">Playground</a><a href="#projects">Projects</a><a href="#evidence">Approach</a><a href="https://github.com/crz0614">GitHub ↗</a>
     </nav>
   </header>
   <main id="top">
@@ -35,7 +36,7 @@
         <h1>I build systems that <span>do the work.</span></h1>
         <p class="lead">I build payment flows, CRM/data integrations and operational automation with real backends, persistent state, tests, monitoring and explicit failure paths.</p>
         <p class="cn">交付支付闭环、CRM／数据集成与业务自动化：真实后端、持久化数据、测试、监控及明确的失败恢复路径。</p>
-        <div class="actions"><a class="button" href="failpack-demo/">Try the CI log playground</a><a class="button secondary" href="#projects">Inspect the strongest systems</a><a class="button secondary" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a project brief ↗</a></div>
+        <div class="actions"><a class="button" href="ai-quote-portal/">Try the quote portal</a><a class="button secondary" href="#commercial">See commercial demos</a><a class="button secondary" href="failpack-demo/">CI log playground</a><a class="button secondary" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a project brief ↗</a></div>
         <div class="status-strip" aria-label="Verifiable delivery status"><div class="status-card"><b><span class="status">failpack + wt-slot published</span></b><span>23/23 and 27/27 automated tests passing</span></div><div class="status-card"><b><span class="status">Commerce Ops deployed</span></b><span>Seven-channel exports → PostgreSQL</span></div><div class="status-card"><b><span class="status pending">Live Stripe pending</span></b><span>Test keys required for payment verification</span></div></div>
       </div>
       <aside class="availability" aria-label="Current focus">
@@ -62,6 +63,30 @@
         <article class="service"><span class="num">02</span><strong>Automation</strong><p>Browser execution, API integrations, resumable tasks and evidence-backed completion checks.</p></article>
         <article class="service"><span class="num">03</span><strong>Backend systems</strong><p>Typed APIs, PostgreSQL state, task queues, concurrency, retries and operational metrics.</p></article>
         <article class="service"><span class="num">04</span><strong>Developer tooling</strong><p>CI diagnosis, policy enforcement, security boundaries and review-safe GitHub automation.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="commercial">
+      <div class="section-head"><div><div class="kicker">Commercial interactive demos</div><h2>See the business workflow before a kickoff call</h2></div><p>Three client-side demos for founders and operators. Sample data stays in the browser and is labeled as demo data, not a live customer system.</p></div>
+      <div class="commercial">
+        <article class="demo-card">
+          <div class="project-top"><span class="project-type">Intake & scoping</span><span class="status">Client-side demo</span></div>
+          <h3>AI Quote & Scope Intake Portal</h3>
+          <p>A business owner picks a project type, describes the outcome, toggles integrations, and gets a scope breakdown, milestone timeline and labeled estimate range.</p>
+          <div class="project-links"><a href="ai-quote-portal/">Open quote portal ↗</a></div>
+        </article>
+        <article class="demo-card">
+          <div class="project-top"><span class="project-type">Store operations</span><span class="status">Client-side demo</span></div>
+          <h3>E-commerce AI Support & Order Ops Desk</h3>
+          <p>Sample multilingual tickets for damaged items, shipping delays, refunds and VIP exchanges, with intent triage, reply drafts and a refund/exchange audit trail.</p>
+          <div class="project-links"><a href="ai-support-desk/">Open support desk ↗</a></div>
+        </article>
+        <article class="demo-card">
+          <div class="project-top"><span class="project-type">Delivery workspace</span><span class="status">Client-side demo</span></div>
+          <h3>Client Delivery & Milestone Portal</h3>
+          <p>A sample agency workspace with phase toggles, deliverable sign-off, a change-request log and a multi-currency invoice schedule preview.</p>
+          <div class="project-links"><a href="client-portal/">Open client portal ↗</a></div>
+        </article>
       </div>
     </section>
 
