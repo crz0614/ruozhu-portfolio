@@ -1,0 +1,1318 @@
+test (20.x)	Set up job	2026-12-21T09:14:02.2825678Z Current runner version: '2.329.0'
+test (20.x)	Set up job	2026-12-21T09:14:02.6977288Z ##[group]Runner Image Provisioner
+test (20.x)	Set up job	2026-12-21T09:14:03.0487204Z Hosted Compute Agent
+test (20.x)	Set up job	2026-12-21T09:14:03.3062366Z Version: 20251120.392
+test (20.x)	Set up job	2026-12-21T09:14:03.3753036Z ##[endgroup]
+test (20.x)	Set up job	2026-12-21T09:14:03.5399973Z ##[group]Operating System
+test (20.x)	Set up job	2026-12-21T09:14:03.8737042Z Ubuntu
+test (20.x)	Set up job	2026-12-21T09:14:04.0673306Z 24.04.3
+test (20.x)	Set up job	2026-12-21T09:14:04.1589095Z LTS
+test (20.x)	Set up job	2026-12-21T09:14:04.5478557Z ##[endgroup]
+test (20.x)	Set up job	2026-12-21T09:14:04.7773530Z ##[group]Runner Image
+test (20.x)	Set up job	2026-12-21T09:14:05.1631409Z Image: ubuntu-24.04
+test (20.x)	Set up job	2026-12-21T09:14:05.5199668Z Version: 20251201.120.1
+test (20.x)	Set up job	2026-12-21T09:14:05.8912035Z ##[endgroup]
+test (20.x)	Set up job	2026-12-21T09:14:06.0756846Z Secret source: Actions
+test (20.x)	Set up job	2026-12-21T09:14:06.1473421Z Prepare workflow directory
+test (20.x)	Set up job	2026-12-21T09:14:06.3987915Z Prepare all required actions
+test (20.x)	Set up job	2026-12-21T09:14:06.5565649Z Getting action download info
+test (20.x)	Set up job	2026-12-21T09:14:06.6076195Z Download action repository 'actions/checkout@v4' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+test (20.x)	Set up job	2026-12-21T09:14:06.8796863Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+test (20.x)	Set up job	2026-12-21T09:14:07.2098682Z Complete job name: test (20.x)
+test (20.x)	Checkout	2026-12-21T09:14:07.5843069Z ##[group]Run actions/checkout@v4
+test (20.x)	Checkout	2026-12-21T09:14:07.9684851Z with:
+test (20.x)	Checkout	2026-12-21T09:14:08.3852255Z   repository: acme/checkout-service
+test (20.x)	Checkout	2026-12-21T09:14:08.7733609Z   token: ***
+test (20.x)	Checkout	2026-12-21T09:14:08.8305398Z   fetch-depth: 1
+test (20.x)	Checkout	2026-12-21T09:14:08.8902386Z ##[endgroup]
+test (20.x)	Checkout	2026-12-21T09:14:09.3143168Z Syncing repository: acme/checkout-service
+test (20.x)	Checkout	2026-12-21T09:14:09.4946528Z ##[group]Getting Git version info
+test (20.x)	Checkout	2026-12-21T09:14:09.8376262Z Working directory is '/home/runner/work/checkout-service/checkout-service'
+test (20.x)	Checkout	2026-12-21T09:14:10.2096471Z [command]/usr/bin/git version
+test (20.x)	Checkout	2026-12-21T09:14:10.5071799Z git version 2.51.0
+test (20.x)	Checkout	2026-12-21T09:14:10.6641718Z ##[endgroup]
+test (20.x)	Checkout	2026-12-21T09:14:11.0749784Z Initializing the repository
+test (20.x)	Checkout	2026-12-21T09:14:11.2198327Z [command]/usr/bin/git init /home/runner/work/checkout-service/checkout-service
+test (20.x)	Checkout	2026-12-21T09:14:11.3574798Z hint: Using 'master' as the name for the initial branch.
+test (20.x)	Checkout	2026-12-21T09:14:11.4351233Z [command]/usr/bin/git remote add origin https://github.com/acme/checkout-service
+test (20.x)	Checkout	2026-12-21T09:14:11.5434201Z ##[group]Fetching the repository
+test (20.x)	Checkout	2026-12-21T09:14:11.8109948Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/fix/discount-rounding:refs/remotes/origin/fix/discount-rounding
+test (20.x)	Checkout	2026-12-21T09:14:12.0294417Z From https://github.com/acme/checkout-service
+test (20.x)	Checkout	2026-12-21T09:14:12.2206667Z  * [new branch]      fix/discount-rounding -> origin/fix/discount-rounding
+test (20.x)	Checkout	2026-12-21T09:14:12.4361203Z ##[endgroup]
+test (20.x)	Checkout	2026-12-21T09:14:12.7884889Z ##[group]Checking out the ref
+test (20.x)	Checkout	2026-12-21T09:14:13.1692538Z [command]/usr/bin/git checkout --progress --force -B fix/discount-rounding refs/remotes/origin/fix/discount-rounding
+test (20.x)	Checkout	2026-12-21T09:14:13.4915768Z Switched to a new branch 'fix/discount-rounding'
+test (20.x)	Checkout	2026-12-21T09:14:13.8466658Z branch 'fix/discount-rounding' set up to track 'origin/fix/discount-rounding'.
+test (20.x)	Checkout	2026-12-21T09:14:14.0904757Z ##[endgroup]
+test (20.x)	Setup Node	2026-12-21T09:14:14.2331101Z ##[group]Run actions/setup-node@v4
+test (20.x)	Setup Node	2026-12-21T09:14:14.4145862Z with:
+test (20.x)	Setup Node	2026-12-21T09:14:14.5799891Z   node-version: 20.x
+test (20.x)	Setup Node	2026-12-21T09:14:14.9586361Z   cache: npm
+test (20.x)	Setup Node	2026-12-21T09:14:15.0479580Z ##[endgroup]
+test (20.x)	Setup Node	2026-12-21T09:14:15.3306358Z Found in cache @ /opt/hostedtoolcache/node/20.18.1/x64
+test (20.x)	Setup Node	2026-12-21T09:14:15.4291863Z (node:2144) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues.
+test (20.x)	Setup Node	2026-12-21T09:14:15.8117025Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test (20.x)	Setup Node	2026-12-21T09:14:16.0478023Z ##[group]Environment details
+test (20.x)	Setup Node	2026-12-21T09:14:16.3548802Z node: v20.18.1
+test (20.x)	Setup Node	2026-12-21T09:14:16.5382152Z npm: 10.8.2
+test (20.x)	Setup Node	2026-12-21T09:14:16.7701609Z yarn: 1.22.22
+test (20.x)	Setup Node	2026-12-21T09:14:17.1814083Z ##[endgroup]
+test (20.x)	Setup Node	2026-12-21T09:14:17.5145572Z [command]/usr/local/bin/npm config get cache
+test (20.x)	Setup Node	2026-12-21T09:14:17.5911817Z /home/runner/.npm
+test (20.x)	Setup Node	2026-12-21T09:14:17.8565033Z Cache hit for: node-cache-Linux-x64-npm-6f1d0b2c9a7e4d3b8c5a1f0e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d0c
+test (20.x)	Setup Node	2026-12-21T09:14:18.2861266Z Received 134217728 of 201334455 (66.7%), 127.9 MBs/sec
+test (20.x)	Setup Node	2026-12-21T09:14:18.7159419Z Received 201334455 of 201334455 (100.0%), 141.2 MBs/sec
+test (20.x)	Setup Node	2026-12-21T09:14:19.0086590Z Cache Size: ~192 MB (201334455 B)
+test (20.x)	Setup Node	2026-12-21T09:14:19.2675145Z [command]/usr/bin/tar -xf /home/runner/work/_temp/cache.tzst -P -C /home/runner/work/checkout-service/checkout-service --use-compress-program unzstd
+test (20.x)	Setup Node	2026-12-21T09:14:19.5233085Z Cache restored successfully
+test (20.x)	Setup Node	2026-12-21T09:14:19.6601840Z Cache restored from key: node-cache-Linux-x64-npm-6f1d0b2c9a7e4d3b8c5a1f0e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d0c
+test (20.x)	Install dependencies	2026-12-21T09:14:19.8429916Z ##[group]Run npm ci
+test (20.x)	Install dependencies	2026-12-21T09:14:20.1453080Z [36mnpm ci[0m
+test (20.x)	Install dependencies	2026-12-21T09:14:20.4753594Z shell: /usr/bin/bash -e {0}
+test (20.x)	Install dependencies	2026-12-21T09:14:20.8078966Z env:
+test (20.x)	Install dependencies	2026-12-21T09:14:20.9591577Z   CI: true
+test (20.x)	Install dependencies	2026-12-21T09:14:21.2277907Z ##[endgroup]
+test (20.x)	Install dependencies	2026-12-21T09:14:21.3742624Z npm http fetch GET 200 https://registry.npmjs.org/toad-cache/-/toad-cache-2.15.9.tgz 48ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:21.5601399Z npm http fetch GET 200 https://registry.npmjs.org/check-error/-/check-error-2.15.2.tgz 199ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:21.9213863Z npm http cache pgpass@0.17.0 5ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:22.1353808Z npm http cache strip-literal@4.8.6 20ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:22.5416013Z npm http fetch GET 200 https://registry.npmjs.org/pino-std-serializers/-/pino-std-serializers-7.18.3.tgz 85ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:22.7484602Z npm timing idealTree:sonic-boom Completed in 1ms
+test (20.x)	Install dependencies	2026-12-21T09:14:23.0631215Z npm timing idealTree:rollup Completed in 26ms
+test (20.x)	Install dependencies	2026-12-21T09:14:23.1877349Z npm http fetch GET 200 https://registry.npmjs.org/pgpass/-/pgpass-5.6.1.tgz 36ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:23.2958595Z npm http fetch GET 200 https://registry.npmjs.org/@types%2fnode/-/node-1.13.1.tgz 23ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:23.6756992Z npm http fetch GET 200 https://registry.npmjs.org/fast-querystring/-/fast-querystring-3.7.6.tgz 583ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:23.7967715Z npm http fetch GET 200 https://registry.npmjs.org/tinyrainbow/-/tinyrainbow-0.0.0.tgz 487ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:23.9116771Z npm http fetch GET 200 https://registry.npmjs.org/fastq/-/fastq-3.1.2.tgz 669ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:24.3505711Z npm http cache postgres-array@3.17.1 3ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:24.4265790Z npm timing idealTree:secure-json-parse Completed in 2ms
+test (20.x)	Install dependencies	2026-12-21T09:14:24.7064820Z npm http fetch GET 200 https://registry.npmjs.org/nanoid/-/nanoid-3.3.6.tgz 256ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:25.0841452Z npm http cache tinypool@4.9.1 21ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:25.4956623Z npm http fetch GET 200 https://registry.npmjs.org/postgres-bytea/-/postgres-bytea-7.14.6.tgz 109ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:25.7911547Z npm timing idealTree:redis-parser Completed in 32ms
+test (20.x)	Install dependencies	2026-12-21T09:14:26.2123393Z npm http cache toad-cache@8.0.1 2ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:26.5146263Z npm http fetch GET 200 https://registry.npmjs.org/find-my-way/-/find-my-way-4.13.5.tgz 190ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:26.9372618Z npm timing idealTree:process-warning Completed in 5ms
+test (20.x)	Install dependencies	2026-12-21T09:14:27.1075852Z npm http fetch GET 200 https://registry.npmjs.org/redis-parser/-/redis-parser-1.17.3.tgz 43ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:27.1794678Z npm http fetch GET 200 https://registry.npmjs.org/cluster-key-slot/-/cluster-key-slot-2.6.3.tgz 297ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:27.3403246Z npm http fetch GET 200 https://registry.npmjs.org/pathe/-/pathe-6.15.9.tgz 288ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:27.7366674Z npm http fetch GET 200 https://registry.npmjs.org/split2/-/split2-1.5.9.tgz 370ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:28.0926180Z npm http cache tinyglobby@5.19.2 3ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:28.1809814Z npm timing idealTree:vite Completed in 35ms
+test (20.x)	Install dependencies	2026-12-21T09:14:28.2819354Z npm http fetch GET 200 https://registry.npmjs.org/picomatch/-/picomatch-5.12.3.tgz 427ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:28.4646666Z npm http fetch GET 200 https://registry.npmjs.org/pg-types/-/pg-types-0.11.3.tgz 690ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:28.8682441Z npm timing idealTree:fast-querystring Completed in 19ms
+test (20.x)	Install dependencies	2026-12-21T09:14:29.1068739Z npm http fetch GET 200 https://registry.npmjs.org/esbuild/-/esbuild-2.6.3.tgz 715ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:29.4683580Z npm http fetch GET 200 https://registry.npmjs.org/postgres-bytea/-/postgres-bytea-7.17.0.tgz 875ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:29.8044591Z npm http fetch GET 200 https://registry.npmjs.org/postgres-date/-/postgres-date-4.9.4.tgz 600ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:30.2033661Z npm http fetch GET 200 https://registry.npmjs.org/fastq/-/fastq-6.17.1.tgz 535ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:30.3993839Z npm http cache zod@8.19.8 2ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:30.5841973Z npm http fetch GET 200 https://registry.npmjs.org/xtend/-/xtend-8.19.6.tgz 241ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:30.9533877Z npm http fetch GET 200 https://registry.npmjs.org/pino-std-serializers/-/pino-std-serializers-6.19.3.tgz 831ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:31.0699606Z npm http fetch GET 200 https://registry.npmjs.org/standard-as-callback/-/standard-as-callback-7.11.4.tgz 182ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:31.3674882Z npm timing idealTree:postcss Completed in 27ms
+test (20.x)	Install dependencies	2026-12-21T09:14:31.6024908Z npm http fetch GET 200 https://registry.npmjs.org/stackback/-/stackback-7.7.2.tgz 87ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:31.7288592Z npm http fetch GET 200 https://registry.npmjs.org/ioredis/-/ioredis-1.7.2.tgz 106ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:32.0797812Z npm timing idealTree:@vitest/runner Completed in 17ms
+test (20.x)	Install dependencies	2026-12-21T09:14:32.3418950Z npm http fetch GET 200 https://registry.npmjs.org/pathe/-/pathe-8.16.7.tgz 599ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:32.4559274Z npm http fetch GET 200 https://registry.npmjs.org/fast-querystring/-/fast-querystring-7.16.2.tgz 266ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:32.7778620Z npm http fetch GET 200 https://registry.npmjs.org/@ioredis%2fcommands/-/commands-1.10.0.tgz 198ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:33.1294442Z npm http fetch GET 200 https://registry.npmjs.org/rfdc/-/rfdc-6.0.1.tgz 835ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:33.5237814Z npm timing idealTree:@ioredis/commands Completed in 0ms
+test (20.x)	Install dependencies	2026-12-21T09:14:33.8337783Z npm http cache rfdc@7.10.4 21ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:34.1384218Z npm timing idealTree:denque Completed in 7ms
+test (20.x)	Install dependencies	2026-12-21T09:14:34.3186792Z npm http fetch GET 200 https://registry.npmjs.org/redis-errors/-/redis-errors-4.19.0.tgz 871ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:34.4565045Z npm timing idealTree:vite Completed in 24ms
+test (20.x)	Install dependencies	2026-12-21T09:14:34.5648413Z npm http fetch GET 200 https://registry.npmjs.org/pathe/-/pathe-4.15.1.tgz 215ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:34.6737098Z npm timing idealTree:real-require Completed in 4ms
+test (20.x)	Install dependencies	2026-12-21T09:14:35.0424113Z npm http cache fast-querystring@6.11.5 17ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:35.2833485Z npm http fetch GET 200 https://registry.npmjs.org/real-require/-/real-require-6.8.3.tgz 688ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:35.6199164Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2fexpect/-/expect-4.1.4.tgz 180ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:35.8328092Z npm http cache check-error@8.0.7 8ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:36.1197670Z npm http fetch GET 200 https://registry.npmjs.org/fdir/-/fdir-4.18.4.tgz 641ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:36.3548335Z npm http fetch GET 200 https://registry.npmjs.org/stackback/-/stackback-1.3.9.tgz 649ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:36.7605115Z npm http fetch GET 200 https://registry.npmjs.org/light-my-request/-/light-my-request-0.7.1.tgz 498ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:37.1413014Z npm http cache pathe@4.0.6 7ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:37.2211295Z npm http cache pgpass@8.5.2 28ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:37.4933840Z npm http fetch GET 200 https://registry.npmjs.org/fastq/-/fastq-0.1.6.tgz 42ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:37.8635260Z npm http fetch GET 200 https://registry.npmjs.org/fastify/-/fastify-4.19.7.tgz 765ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:37.9631731Z npm timing idealTree:pathe Completed in 7ms
+test (20.x)	Install dependencies	2026-12-21T09:14:38.3699251Z npm http fetch GET 200 https://registry.npmjs.org/pino-std-serializers/-/pino-std-serializers-4.4.8.tgz 513ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:38.7025378Z npm http fetch GET 200 https://registry.npmjs.org/redis-parser/-/redis-parser-1.14.2.tgz 44ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:38.9361906Z npm http fetch GET 200 https://registry.npmjs.org/xtend/-/xtend-6.5.5.tgz 848ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:39.1788854Z npm http fetch GET 200 https://registry.npmjs.org/why-is-node-running/-/why-is-node-running-1.18.9.tgz 876ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:39.5365412Z npm http fetch GET 200 https://registry.npmjs.org/date-fns/-/date-fns-3.19.1.tgz 120ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:39.6141961Z npm timing idealTree:process-warning Completed in 6ms
+test (20.x)	Install dependencies	2026-12-21T09:14:39.6862962Z npm http fetch GET 200 https://registry.npmjs.org/tinyrainbow/-/tinyrainbow-4.11.7.tgz 843ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:39.7373635Z npm http fetch GET 200 https://registry.npmjs.org/typescript/-/typescript-4.7.6.tgz 422ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:39.9162028Z npm http fetch GET 200 https://registry.npmjs.org/why-is-node-running/-/why-is-node-running-6.6.8.tgz 677ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:40.1639962Z npm http fetch GET 200 https://registry.npmjs.org/pg-types/-/pg-types-1.8.3.tgz 83ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:40.3717230Z npm http cache @types/node@0.1.8 21ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:40.4437260Z npm http fetch GET 200 https://registry.npmjs.org/pgpass/-/pgpass-1.15.8.tgz 797ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:40.8769307Z npm http cache pg-protocol@8.5.7 12ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:41.2503598Z npm http cache toad-cache@4.11.4 18ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:41.6447305Z npm http fetch GET 200 https://registry.npmjs.org/pino/-/pino-7.5.1.tgz 490ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:42.0612074Z npm timing idealTree:assertion-error Completed in 3ms
+test (20.x)	Install dependencies	2026-12-21T09:14:42.1217667Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2fexpect/-/expect-5.8.0.tgz 899ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:42.3681295Z npm http cache zod@3.18.7 27ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:42.8052002Z npm http cache deep-eql@6.15.9 28ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:42.8627860Z npm http fetch GET 200 https://registry.npmjs.org/pg-pool/-/pg-pool-2.18.9.tgz 269ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:43.2659213Z npm http fetch GET 200 https://registry.npmjs.org/pino-std-serializers/-/pino-std-serializers-8.1.4.tgz 463ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:43.6918432Z npm http fetch GET 200 https://registry.npmjs.org/pg-types/-/pg-types-7.11.5.tgz 830ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:43.7678250Z npm timing idealTree:ms Completed in 30ms
+test (20.x)	Install dependencies	2026-12-21T09:14:43.9873125Z npm http cache siginfo@0.6.8 21ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:44.0533674Z npm http cache magic-string@8.12.1 6ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:44.3258869Z npm http fetch GET 200 https://registry.npmjs.org/chai/-/chai-2.7.1.tgz 267ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:44.5462848Z npm http fetch GET 200 https://registry.npmjs.org/vite/-/vite-1.2.1.tgz 263ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:44.6782379Z npm http fetch GET 200 https://registry.npmjs.org/cac/-/cac-8.9.3.tgz 78ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:44.7573689Z npm http fetch GET 200 https://registry.npmjs.org/zod/-/zod-4.3.9.tgz 570ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:44.8963861Z npm http cache cac@2.6.0 19ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:44.9808642Z npm http fetch GET 200 https://registry.npmjs.org/postgres-date/-/postgres-date-5.2.4.tgz 599ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:45.0685780Z npm http cache standard-as-callback@2.14.0 25ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:45.4819183Z npm http fetch GET 200 https://registry.npmjs.org/zod/-/zod-4.16.2.tgz 706ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:45.8475339Z npm http fetch GET 200 https://registry.npmjs.org/source-map-js/-/source-map-js-1.4.2.tgz 106ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:46.1249125Z npm http fetch GET 200 https://registry.npmjs.org/undici/-/undici-6.7.9.tgz 886ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:46.2864251Z npm timing idealTree:magic-string Completed in 30ms
+test (20.x)	Install dependencies	2026-12-21T09:14:46.3886094Z npm http cache fast-querystring@4.1.9 1ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:46.7545022Z npm http fetch GET 200 https://registry.npmjs.org/typescript/-/typescript-0.8.0.tgz 536ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:47.0163403Z npm http fetch GET 200 https://registry.npmjs.org/pino-std-serializers/-/pino-std-serializers-2.11.3.tgz 456ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:47.3022508Z npm http fetch GET 200 https://registry.npmjs.org/chai/-/chai-4.19.6.tgz 543ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:47.7283005Z npm http fetch GET 200 https://registry.npmjs.org/esbuild/-/esbuild-6.4.2.tgz 79ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:47.7782221Z npm http cache tinyglobby@5.19.7 25ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:47.8587582Z npm http fetch GET 200 https://registry.npmjs.org/zod/-/zod-5.1.3.tgz 907ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:48.0932006Z npm http cache toad-cache@5.14.7 9ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:48.1908600Z npm http fetch GET 200 https://registry.npmjs.org/stackback/-/stackback-0.7.1.tgz 543ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:48.6326508Z npm http fetch GET 200 https://registry.npmjs.org/xtend/-/xtend-4.19.4.tgz 742ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:48.7446763Z npm http fetch GET 200 https://registry.npmjs.org/pgpass/-/pgpass-2.7.4.tgz 697ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:48.9773247Z npm http fetch GET 200 https://registry.npmjs.org/toad-cache/-/toad-cache-4.7.7.tgz 725ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:49.3391576Z npm http fetch GET 200 https://registry.npmjs.org/source-map-js/-/source-map-js-3.15.4.tgz 523ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:49.6408460Z npm timing idealTree:cluster-key-slot Completed in 5ms
+test (20.x)	Install dependencies	2026-12-21T09:14:49.8307474Z npm http fetch GET 200 https://registry.npmjs.org/ioredis/-/ioredis-4.12.6.tgz 200ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:50.1564832Z npm http cache pino@7.15.5 13ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:50.4261617Z npm timing idealTree:esbuild Completed in 31ms
+test (20.x)	Install dependencies	2026-12-21T09:14:50.6626522Z npm http cache strip-literal@5.2.2 0ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:50.7229130Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2fexpect/-/expect-6.2.2.tgz 511ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:50.9818235Z npm http fetch GET 200 https://registry.npmjs.org/loupe/-/loupe-6.5.8.tgz 303ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:51.1733893Z npm http cache picomatch@8.4.2 2ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:51.6142506Z npm http cache why-is-node-running@6.13.0 24ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:51.7481607Z npm timing idealTree:tinyrainbow Completed in 25ms
+test (20.x)	Install dependencies	2026-12-21T09:14:51.8206850Z npm http cache check-error@3.0.1 10ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:52.1495051Z npm http fetch GET 200 https://registry.npmjs.org/nanoid/-/nanoid-2.19.2.tgz 456ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:52.4941401Z npm timing idealTree:nanoid Completed in 6ms
+test (20.x)	Install dependencies	2026-12-21T09:14:52.6236590Z npm http fetch GET 200 https://registry.npmjs.org/cac/-/cac-7.17.6.tgz 421ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:53.0111765Z npm timing idealTree:undici Completed in 25ms
+test (20.x)	Install dependencies	2026-12-21T09:14:53.0684705Z npm timing idealTree:pgpass Completed in 0ms
+test (20.x)	Install dependencies	2026-12-21T09:14:53.1841021Z npm http fetch GET 200 https://registry.npmjs.org/assertion-error/-/assertion-error-4.7.7.tgz 733ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:53.2592056Z npm http cache pg-protocol@6.17.2 8ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:53.6978879Z npm http fetch GET 200 https://registry.npmjs.org/magic-string/-/magic-string-4.7.1.tgz 428ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:53.9997780Z npm http cache check-error@6.11.1 4ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:54.0569499Z npm http fetch GET 200 https://registry.npmjs.org/undici/-/undici-8.5.2.tgz 647ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:54.3437223Z npm http fetch GET 200 https://registry.npmjs.org/source-map-js/-/source-map-js-2.2.3.tgz 29ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:54.5549348Z npm http fetch GET 200 https://registry.npmjs.org/pgpass/-/pgpass-7.13.2.tgz 107ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:54.6206485Z npm http fetch GET 200 https://registry.npmjs.org/toad-cache/-/toad-cache-3.6.4.tgz 528ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:54.9722784Z npm timing idealTree:find-my-way Completed in 32ms
+test (20.x)	Install dependencies	2026-12-21T09:14:55.3715165Z npm http cache fastify@4.5.6 10ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:55.5551986Z npm http cache pg-protocol@7.5.1 9ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:55.7402058Z npm http fetch GET 200 https://registry.npmjs.org/esbuild/-/esbuild-1.17.9.tgz 237ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:56.0693019Z npm http fetch GET 200 https://registry.npmjs.org/loupe/-/loupe-3.13.2.tgz 603ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:56.3872739Z npm http fetch GET 200 https://registry.npmjs.org/real-require/-/real-require-2.14.1.tgz 299ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:56.6268085Z npm timing idealTree:pg Completed in 28ms
+test (20.x)	Install dependencies	2026-12-21T09:14:56.7476547Z npm timing idealTree:postgres-array Completed in 31ms
+test (20.x)	Install dependencies	2026-12-21T09:14:56.9657038Z npm http fetch GET 200 https://registry.npmjs.org/pathval/-/pathval-2.13.3.tgz 133ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:57.1498802Z npm timing idealTree:pathval Completed in 34ms
+test (20.x)	Install dependencies	2026-12-21T09:14:57.5516970Z npm http cache redis-errors@5.4.7 19ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:57.9942803Z npm http fetch GET 200 https://registry.npmjs.org/rfdc/-/rfdc-7.11.6.tgz 56ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:58.0465039Z npm http fetch GET 200 https://registry.npmjs.org/siginfo/-/siginfo-8.7.0.tgz 80ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:58.3117768Z npm http cache std-env@2.1.5 27ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:58.3723277Z npm http fetch GET 200 https://registry.npmjs.org/toad-cache/-/toad-cache-0.9.4.tgz 486ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:58.6368519Z npm http cache picomatch@3.12.0 26ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:58.7685417Z npm http fetch GET 200 https://registry.npmjs.org/fdir/-/fdir-6.6.4.tgz 664ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:59.1027990Z npm http fetch GET 200 https://registry.npmjs.org/toad-cache/-/toad-cache-8.9.6.tgz 344ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:14:59.1649845Z npm timing idealTree:magic-string Completed in 4ms
+test (20.x)	Install dependencies	2026-12-21T09:14:59.6101658Z npm timing idealTree:postgres-array Completed in 10ms
+test (20.x)	Install dependencies	2026-12-21T09:14:59.9358344Z npm http fetch GET 200 https://registry.npmjs.org/rollup/-/rollup-6.4.1.tgz 35ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:00.2927981Z npm http fetch GET 200 https://registry.npmjs.org/reusify/-/reusify-2.17.8.tgz 290ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:00.4099611Z npm http cache picomatch@1.10.6 13ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:00.6458751Z npm http fetch GET 200 https://registry.npmjs.org/magic-string/-/magic-string-3.11.8.tgz 298ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:01.0383143Z npm http fetch GET 200 https://registry.npmjs.org/split2/-/split2-5.16.2.tgz 206ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:01.3412353Z npm http fetch GET 200 https://registry.npmjs.org/split2/-/split2-5.16.9.tgz 757ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:01.5461915Z npm http fetch GET 200 https://registry.npmjs.org/reusify/-/reusify-2.4.7.tgz 460ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:01.9093967Z npm http cache std-env@3.5.6 7ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:02.2089985Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2fexpect/-/expect-5.4.9.tgz 540ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:02.2779856Z npm http fetch GET 200 https://registry.npmjs.org/vite/-/vite-3.19.4.tgz 546ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:02.3536733Z npm timing idealTree:source-map-js Completed in 6ms
+test (20.x)	Install dependencies	2026-12-21T09:15:02.5215928Z npm http fetch GET 200 https://registry.npmjs.org/picomatch/-/picomatch-2.15.1.tgz 645ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:02.7785003Z npm http fetch GET 200 https://registry.npmjs.org/picomatch/-/picomatch-4.18.3.tgz 717ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:02.9448739Z npm http fetch GET 200 https://registry.npmjs.org/process-warning/-/process-warning-2.14.6.tgz 760ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:03.1143023Z npm http fetch GET 200 https://registry.npmjs.org/loupe/-/loupe-4.7.1.tgz 896ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:03.5167404Z npm http fetch GET 200 https://registry.npmjs.org/reusify/-/reusify-0.16.2.tgz 402ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:03.8973373Z npm http fetch GET 200 https://registry.npmjs.org/pathval/-/pathval-7.7.5.tgz 494ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:04.3196376Z npm http fetch GET 200 https://registry.npmjs.org/postgres-interval/-/postgres-interval-6.5.1.tgz 93ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:04.6998654Z npm http cache pg@5.6.6 17ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:04.7698528Z npm http fetch GET 200 https://registry.npmjs.org/zod/-/zod-3.12.5.tgz 169ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:05.0491217Z npm http fetch GET 200 https://registry.npmjs.org/loupe/-/loupe-0.7.0.tgz 110ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:05.3729139Z npm http fetch GET 200 https://registry.npmjs.org/ms/-/ms-8.7.6.tgz 418ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:05.6137067Z npm http fetch GET 200 https://registry.npmjs.org/fastq/-/fastq-1.3.9.tgz 320ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:05.7318312Z npm http fetch GET 200 https://registry.npmjs.org/date-fns/-/date-fns-7.6.7.tgz 325ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:06.0709033Z npm http fetch GET 200 https://registry.npmjs.org/pgpass/-/pgpass-6.5.2.tgz 841ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:06.3012945Z npm http cache reusify@3.18.5 8ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:06.5777409Z npm http cache postgres-bytea@4.0.4 7ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:06.9265729Z npm http fetch GET 200 https://registry.npmjs.org/nanoid/-/nanoid-7.14.7.tgz 261ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:07.2691028Z npm http fetch GET 200 https://registry.npmjs.org/date-fns/-/date-fns-0.4.0.tgz 220ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:07.5729663Z npm http cache postgres-date@1.0.5 15ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:07.9195191Z npm http cache @types/node@3.6.8 12ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:08.1793470Z npm http fetch GET 200 https://registry.npmjs.org/why-is-node-running/-/why-is-node-running-2.17.3.tgz 879ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:08.2863182Z npm http fetch GET 200 https://registry.npmjs.org/why-is-node-running/-/why-is-node-running-3.8.3.tgz 555ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:08.6799685Z npm timing idealTree:tinypool Completed in 10ms
+test (20.x)	Install dependencies	2026-12-21T09:15:09.0978804Z npm http cache secure-json-parse@3.17.7 10ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:09.2862383Z npm http fetch GET 200 https://registry.npmjs.org/thread-stream/-/thread-stream-1.4.2.tgz 588ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:09.6396560Z npm http fetch GET 200 https://registry.npmjs.org/cluster-key-slot/-/cluster-key-slot-2.15.4.tgz 93ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:09.9036556Z npm http cache tinypool@3.7.5 5ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:09.9746283Z npm http fetch GET 200 https://registry.npmjs.org/ioredis/-/ioredis-2.10.1.tgz 609ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:10.2159357Z npm http fetch GET 200 https://registry.npmjs.org/pathe/-/pathe-3.19.1.tgz 673ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:10.6386202Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2fexpect/-/expect-8.2.8.tgz 853ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:10.7584904Z npm http fetch GET 200 https://registry.npmjs.org/esbuild/-/esbuild-2.17.7.tgz 166ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:10.9491815Z npm http fetch GET 200 https://registry.npmjs.org/redis-errors/-/redis-errors-5.6.0.tgz 29ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:11.1405488Z npm http fetch GET 200 https://registry.npmjs.org/stackback/-/stackback-8.15.1.tgz 239ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:11.2001531Z npm http cache secure-json-parse@6.0.9 7ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:11.6195383Z npm http cache standard-as-callback@7.2.9 10ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:11.8486788Z npm http fetch GET 200 https://registry.npmjs.org/@ioredis%2fcommands/-/commands-2.15.8.tgz 181ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:12.1193452Z npm http fetch GET 200 https://registry.npmjs.org/fast-querystring/-/fast-querystring-4.4.3.tgz 675ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:12.4488159Z npm http fetch GET 200 https://registry.npmjs.org/fastify/-/fastify-8.5.0.tgz 689ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:12.6691927Z npm http fetch GET 200 https://registry.npmjs.org/tinypool/-/tinypool-5.14.4.tgz 468ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:12.9591316Z npm http fetch GET 200 https://registry.npmjs.org/loupe/-/loupe-2.13.8.tgz 697ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:13.1471923Z npm http fetch GET 200 https://registry.npmjs.org/sonic-boom/-/sonic-boom-0.0.5.tgz 493ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:13.4828709Z npm timing idealTree:@ioredis/commands Completed in 4ms
+test (20.x)	Install dependencies	2026-12-21T09:15:13.5377404Z npm timing idealTree:zod Completed in 6ms
+test (20.x)	Install dependencies	2026-12-21T09:15:13.6523246Z npm http cache tinyglobby@4.2.5 13ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:13.7755801Z npm http fetch GET 200 https://registry.npmjs.org/pathe/-/pathe-7.0.7.tgz 760ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:14.0052698Z npm http cache pg@8.16.9 9ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:14.3611089Z npm http fetch GET 200 https://registry.npmjs.org/avvio/-/avvio-4.5.9.tgz 45ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:14.5424645Z npm http fetch GET 200 https://registry.npmjs.org/postgres-array/-/postgres-array-2.16.8.tgz 787ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:14.7854320Z npm http fetch GET 200 https://registry.npmjs.org/cluster-key-slot/-/cluster-key-slot-4.10.1.tgz 441ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:15.2251593Z npm http cache assertion-error@8.7.5 25ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:15.5622297Z npm http fetch GET 200 https://registry.npmjs.org/stackback/-/stackback-2.2.0.tgz 498ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:15.8293271Z npm http fetch GET 200 https://registry.npmjs.org/magic-string/-/magic-string-8.7.0.tgz 145ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:16.0763742Z npm timing idealTree:picomatch Completed in 23ms
+test (20.x)	Install dependencies	2026-12-21T09:15:16.2814337Z npm http fetch GET 200 https://registry.npmjs.org/fdir/-/fdir-0.17.6.tgz 829ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:16.4899485Z npm http cache pino-std-serializers@6.15.4 4ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:16.8979702Z npm http cache siginfo@5.11.0 20ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:17.0319672Z npm http fetch GET 200 https://registry.npmjs.org/avvio/-/avvio-6.4.1.tgz 855ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:17.4519387Z npm http cache pg-pool@2.3.9 29ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:17.5495000Z npm http fetch GET 200 https://registry.npmjs.org/@ioredis%2fcommands/-/commands-1.14.8.tgz 279ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:17.8658189Z npm timing idealTree:real-require Completed in 36ms
+test (20.x)	Install dependencies	2026-12-21T09:15:18.1852245Z npm http cache @types/node@2.13.9 21ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:18.5739804Z npm http cache real-require@6.19.9 0ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:18.7247846Z npm http fetch GET 200 https://registry.npmjs.org/postgres-interval/-/postgres-interval-7.16.5.tgz 202ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:18.8116405Z npm timing idealTree:nanoid Completed in 26ms
+test (20.x)	Install dependencies	2026-12-21T09:15:19.2259792Z npm http fetch GET 200 https://registry.npmjs.org/find-my-way/-/find-my-way-0.17.0.tgz 57ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:19.2874777Z npm timing idealTree:stackback Completed in 4ms
+test (20.x)	Install dependencies	2026-12-21T09:15:19.5645394Z npm timing idealTree:find-my-way Completed in 21ms
+test (20.x)	Install dependencies	2026-12-21T09:15:19.6665765Z npm http fetch GET 200 https://registry.npmjs.org/xtend/-/xtend-3.3.5.tgz 588ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:19.7567210Z npm http fetch GET 200 https://registry.npmjs.org/ioredis/-/ioredis-2.6.4.tgz 101ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:19.9084719Z npm http cache fastq@6.11.1 6ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:20.3451995Z npm http fetch GET 200 https://registry.npmjs.org/pg-pool/-/pg-pool-2.2.9.tgz 361ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:20.4561465Z npm http cache siginfo@1.17.5 28ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:20.8048171Z npm http fetch GET 200 https://registry.npmjs.org/strip-literal/-/strip-literal-0.16.3.tgz 591ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:21.1847341Z npm timing idealTree:postgres-date Completed in 37ms
+test (20.x)	Install dependencies	2026-12-21T09:15:21.4045951Z npm http fetch GET 200 https://registry.npmjs.org/toad-cache/-/toad-cache-0.0.1.tgz 182ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:21.7463832Z npm http cache @vitest/expect@7.18.8 24ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:22.0483928Z npm timing idealTree:fast-querystring Completed in 31ms
+test (20.x)	Install dependencies	2026-12-21T09:15:22.2258522Z npm http fetch GET 200 https://registry.npmjs.org/magic-string/-/magic-string-0.5.7.tgz 235ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:22.3853488Z npm http fetch GET 200 https://registry.npmjs.org/cluster-key-slot/-/cluster-key-slot-5.5.3.tgz 160ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:22.5468285Z npm http cache postgres-bytea@7.4.6 29ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:22.8353785Z npm http cache xtend@2.9.0 13ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:23.0714276Z npm http fetch GET 200 https://registry.npmjs.org/pathval/-/pathval-6.6.2.tgz 236ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:23.2021035Z npm http fetch GET 200 https://registry.npmjs.org/esbuild/-/esbuild-1.6.3.tgz 735ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:23.5562614Z npm http fetch GET 200 https://registry.npmjs.org/postgres-date/-/postgres-date-8.3.9.tgz 664ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:24.0022212Z npm timing idealTree:assertion-error Completed in 22ms
+test (20.x)	Install dependencies	2026-12-21T09:15:24.2272069Z npm http cache pg-types@1.19.9 23ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:24.6055977Z npm http fetch GET 200 https://registry.npmjs.org/tinyglobby/-/tinyglobby-5.8.1.tgz 667ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:24.9887753Z npm http fetch GET 200 https://registry.npmjs.org/pg-pool/-/pg-pool-5.16.9.tgz 199ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:25.1941019Z npm timing idealTree:std-env Completed in 28ms
+test (20.x)	Install dependencies	2026-12-21T09:15:25.3715786Z npm http fetch GET 200 https://registry.npmjs.org/assertion-error/-/assertion-error-8.17.8.tgz 349ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:25.4522491Z npm http fetch GET 200 https://registry.npmjs.org/light-my-request/-/light-my-request-6.18.4.tgz 419ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:25.7452197Z npm http fetch GET 200 https://registry.npmjs.org/ms/-/ms-2.5.2.tgz 706ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:25.9823981Z npm http cache @vitest/runner@0.10.9 27ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:26.1171160Z npm http cache vite@1.12.4 3ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:26.3236755Z npm http fetch GET 200 https://registry.npmjs.org/@ioredis%2fcommands/-/commands-2.13.6.tgz 772ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:26.3758180Z npm http fetch GET 200 https://registry.npmjs.org/tinyrainbow/-/tinyrainbow-3.13.0.tgz 530ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:26.8161188Z npm http fetch GET 200 https://registry.npmjs.org/light-my-request/-/light-my-request-4.12.8.tgz 776ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:27.0093386Z npm timing idealTree:debug Completed in 26ms
+test (20.x)	Install dependencies	2026-12-21T09:15:27.1736376Z npm http cache reusify@6.12.1 28ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:27.5854305Z npm http fetch GET 200 https://registry.npmjs.org/assertion-error/-/assertion-error-4.11.6.tgz 429ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:27.7503575Z npm http fetch GET 200 https://registry.npmjs.org/pino/-/pino-3.7.2.tgz 162ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:28.0135953Z npm http cache fastq@0.18.1 13ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:28.2425620Z npm http fetch GET 200 https://registry.npmjs.org/vite/-/vite-2.16.5.tgz 794ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:28.6249185Z npm http cache tinypool@5.18.0 20ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:29.0095440Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2fexpect/-/expect-2.19.4.tgz 870ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:29.0637118Z npm http fetch GET 200 https://registry.npmjs.org/cac/-/cac-3.11.4.tgz 527ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:29.3141680Z npm timing idealTree:pg Completed in 34ms
+test (20.x)	Install dependencies	2026-12-21T09:15:29.5361523Z npm timing idealTree:toad-cache Completed in 27ms
+test (20.x)	Install dependencies	2026-12-21T09:15:29.9479600Z npm http fetch GET 200 https://registry.npmjs.org/tinypool/-/tinypool-2.8.8.tgz 146ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:30.3952320Z npm http fetch GET 200 https://registry.npmjs.org/nanoid/-/nanoid-4.2.7.tgz 349ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:30.5319420Z npm http cache pg-protocol@6.12.8 8ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:30.7944435Z npm http cache xtend@1.14.9 5ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:31.1367444Z npm http fetch GET 200 https://registry.npmjs.org/ms/-/ms-2.8.4.tgz 918ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:31.3692574Z npm http fetch GET 200 https://registry.npmjs.org/strip-literal/-/strip-literal-4.6.9.tgz 671ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:31.4976944Z npm http fetch GET 200 https://registry.npmjs.org/real-require/-/real-require-8.17.1.tgz 114ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:31.8634037Z npm http fetch GET 200 https://registry.npmjs.org/magic-string/-/magic-string-0.6.2.tgz 92ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:32.0364747Z npm http fetch GET 200 https://registry.npmjs.org/typescript/-/typescript-5.12.6.tgz 205ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:32.3777959Z npm timing idealTree:typescript Completed in 20ms
+test (20.x)	Install dependencies	2026-12-21T09:15:32.7064299Z npm http fetch GET 200 https://registry.npmjs.org/fastify/-/fastify-8.15.8.tgz 899ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:32.9898262Z npm http fetch GET 200 https://registry.npmjs.org/find-my-way/-/find-my-way-7.6.6.tgz 402ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:33.1544687Z npm timing idealTree:source-map-js Completed in 30ms
+test (20.x)	Install dependencies	2026-12-21T09:15:33.4589882Z npm http fetch GET 200 https://registry.npmjs.org/check-error/-/check-error-0.7.3.tgz 216ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:33.8514849Z npm http cache ms@5.1.0 0ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:34.2125670Z npm http fetch GET 200 https://registry.npmjs.org/loupe/-/loupe-1.16.9.tgz 431ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:34.6498194Z npm timing idealTree:pino-std-serializers Completed in 20ms
+test (20.x)	Install dependencies	2026-12-21T09:15:34.9871595Z npm http fetch GET 200 https://registry.npmjs.org/picomatch/-/picomatch-3.19.3.tgz 330ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:35.0511144Z npm http fetch GET 200 https://registry.npmjs.org/loupe/-/loupe-6.12.3.tgz 229ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:35.4162470Z npm http fetch GET 200 https://registry.npmjs.org/pino/-/pino-4.1.1.tgz 249ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:35.6924438Z npm http fetch GET 200 https://registry.npmjs.org/@types%2fnode/-/node-3.7.1.tgz 453ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:36.0855251Z npm http fetch GET 200 https://registry.npmjs.org/postgres-array/-/postgres-array-4.8.1.tgz 147ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:36.1517813Z npm http cache postgres-array@5.11.9 19ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:36.3547218Z npm http fetch GET 200 https://registry.npmjs.org/fdir/-/fdir-3.19.9.tgz 567ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:36.5386201Z npm http fetch GET 200 https://registry.npmjs.org/light-my-request/-/light-my-request-6.15.6.tgz 660ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:36.8715108Z npm timing idealTree:rollup Completed in 17ms
+test (20.x)	Install dependencies	2026-12-21T09:15:37.1122407Z npm http fetch GET 200 https://registry.npmjs.org/picomatch/-/picomatch-5.3.2.tgz 634ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:37.2755438Z npm http fetch GET 200 https://registry.npmjs.org/postgres-interval/-/postgres-interval-4.3.0.tgz 394ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:37.3894438Z npm http cache light-my-request@1.1.3 19ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:37.4811199Z npm timing idealTree:why-is-node-running Completed in 8ms
+test (20.x)	Install dependencies	2026-12-21T09:15:37.8467301Z npm http fetch GET 200 https://registry.npmjs.org/postcss/-/postcss-3.12.9.tgz 178ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:38.1149269Z npm http fetch GET 200 https://registry.npmjs.org/date-fns/-/date-fns-3.14.6.tgz 708ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:38.3813009Z npm http cache picomatch@5.18.1 4ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:38.4968371Z npm http cache split2@1.2.0 2ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:38.9301375Z npm http cache tinypool@3.0.7 23ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:39.2016789Z npm http fetch GET 200 https://registry.npmjs.org/assertion-error/-/assertion-error-5.7.1.tgz 808ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:39.3331103Z npm http cache process-warning@6.0.2 2ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:39.4413884Z npm http fetch GET 200 https://registry.npmjs.org/@types%2fnode/-/node-3.2.3.tgz 238ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:39.5005812Z npm http cache cluster-key-slot@4.11.1 7ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:39.8179554Z npm http cache postgres-bytea@5.16.6 5ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:39.9522636Z npm timing idealTree:toad-cache Completed in 4ms
+test (20.x)	Install dependencies	2026-12-21T09:15:40.0062849Z npm http cache postcss@8.7.7 23ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:40.1763318Z npm timing idealTree:secure-json-parse Completed in 1ms
+test (20.x)	Install dependencies	2026-12-21T09:15:40.6043601Z npm http cache @ioredis/commands@0.14.9 25ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:41.0471833Z npm timing idealTree:tinypool Completed in 2ms
+test (20.x)	Install dependencies	2026-12-21T09:15:41.1957006Z npm http fetch GET 200 https://registry.npmjs.org/@types%2fnode/-/node-5.10.7.tgz 120ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:41.5759880Z npm http fetch GET 200 https://registry.npmjs.org/fdir/-/fdir-5.2.9.tgz 638ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:41.7145555Z npm http cache siginfo@6.15.8 5ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:42.0341251Z npm http fetch GET 200 https://registry.npmjs.org/rfdc/-/rfdc-8.10.6.tgz 348ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:42.3134377Z npm timing idealTree:esbuild Completed in 24ms
+test (20.x)	Install dependencies	2026-12-21T09:15:42.5391269Z npm timing idealTree:source-map-js Completed in 15ms
+test (20.x)	Install dependencies	2026-12-21T09:15:42.7645479Z npm http fetch GET 200 https://registry.npmjs.org/stackback/-/stackback-3.15.3.tgz 595ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:42.9743552Z npm http fetch GET 200 https://registry.npmjs.org/check-error/-/check-error-0.6.9.tgz 884ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:43.2681964Z npm http fetch GET 200 https://registry.npmjs.org/tinypool/-/tinypool-1.10.9.tgz 145ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:43.3581639Z npm http fetch GET 200 https://registry.npmjs.org/pathe/-/pathe-3.13.1.tgz 834ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:43.7181529Z npm http fetch GET 200 https://registry.npmjs.org/loupe/-/loupe-8.18.5.tgz 445ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:43.8188494Z npm http fetch GET 200 https://registry.npmjs.org/@ioredis%2fcommands/-/commands-5.1.9.tgz 723ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:43.8974158Z npm http cache toad-cache@1.19.1 23ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:43.9853588Z npm http fetch GET 200 https://registry.npmjs.org/stackback/-/stackback-7.18.0.tgz 794ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:44.0402880Z npm http fetch GET 200 https://registry.npmjs.org/find-my-way/-/find-my-way-1.4.5.tgz 664ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:44.3825403Z npm http cache typescript@5.14.1 20ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:44.6233193Z npm http fetch GET 200 https://registry.npmjs.org/real-require/-/real-require-4.0.7.tgz 357ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:44.9509907Z npm http fetch GET 200 https://registry.npmjs.org/magic-string/-/magic-string-1.12.8.tgz 765ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:45.0836290Z npm http fetch GET 200 https://registry.npmjs.org/fastq/-/fastq-1.4.2.tgz 509ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:45.4716248Z npm http cache cac@7.7.4 7ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:45.6133740Z npm timing idealTree:@types/node Completed in 37ms
+test (20.x)	Install dependencies	2026-12-21T09:15:45.7949007Z npm timing idealTree:date-fns Completed in 4ms
+test (20.x)	Install dependencies	2026-12-21T09:15:46.0036150Z npm http cache fastify@5.0.4 26ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:46.0655925Z npm http fetch GET 200 https://registry.npmjs.org/avvio/-/avvio-2.7.0.tgz 654ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:46.2014026Z npm http cache avvio@3.15.6 24ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:46.5631202Z npm http fetch GET 200 https://registry.npmjs.org/picomatch/-/picomatch-6.10.3.tgz 878ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:46.8755153Z npm http fetch GET 200 https://registry.npmjs.org/decimal.js/-/decimal.js-1.3.2.tgz 500ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:47.2582622Z npm http fetch GET 200 https://registry.npmjs.org/cac/-/cac-6.7.4.tgz 691ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:47.6492538Z npm timing idealTree:nanoid Completed in 30ms
+test (20.x)	Install dependencies	2026-12-21T09:15:47.7198965Z npm http fetch GET 200 https://registry.npmjs.org/cluster-key-slot/-/cluster-key-slot-3.0.7.tgz 573ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:47.9927435Z npm http fetch GET 200 https://registry.npmjs.org/postgres-date/-/postgres-date-0.14.9.tgz 61ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:48.1343670Z npm http fetch GET 200 https://registry.npmjs.org/assertion-error/-/assertion-error-6.13.5.tgz 710ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:48.5599035Z npm timing idealTree:light-my-request Completed in 30ms
+test (20.x)	Install dependencies	2026-12-21T09:15:48.9092923Z npm http cache loupe@5.8.2 11ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:49.1431995Z npm http fetch GET 200 https://registry.npmjs.org/std-env/-/std-env-3.7.8.tgz 831ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:49.3664626Z npm http fetch GET 200 https://registry.npmjs.org/process-warning/-/process-warning-2.18.6.tgz 94ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:49.5424161Z npm http fetch GET 200 https://registry.npmjs.org/tinyrainbow/-/tinyrainbow-7.14.4.tgz 675ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:49.8832276Z npm http fetch GET 200 https://registry.npmjs.org/assertion-error/-/assertion-error-7.19.0.tgz 295ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:50.3151147Z npm timing idealTree:loupe Completed in 32ms
+test (20.x)	Install dependencies	2026-12-21T09:15:50.5741168Z npm http cache denque@7.4.0 2ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:50.6324553Z npm http cache cac@3.11.4 10ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:50.7544362Z npm http cache secure-json-parse@0.4.0 26ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:50.8092676Z npm http cache redis-parser@7.3.3 14ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:51.2141870Z npm http fetch GET 200 https://registry.npmjs.org/redis-errors/-/redis-errors-5.3.1.tgz 794ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:51.6232222Z npm http fetch GET 200 https://registry.npmjs.org/assertion-error/-/assertion-error-5.13.6.tgz 877ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:51.7727663Z npm http fetch GET 200 https://registry.npmjs.org/cac/-/cac-0.5.7.tgz 148ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:51.9847373Z npm http fetch GET 200 https://registry.npmjs.org/vite/-/vite-6.4.3.tgz 359ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:52.2648989Z npm http fetch GET 200 https://registry.npmjs.org/postgres-interval/-/postgres-interval-2.11.0.tgz 786ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:52.3683309Z npm http cache postgres-array@6.2.3 22ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:52.5365956Z npm http fetch GET 200 https://registry.npmjs.org/std-env/-/std-env-7.18.6.tgz 554ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:52.7746521Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2frunner/-/runner-2.15.2.tgz 106ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:53.0237599Z npm http cache denque@4.6.0 8ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:53.1466562Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2fexpect/-/expect-8.7.4.tgz 796ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:53.4259552Z npm http fetch GET 200 https://registry.npmjs.org/rollup/-/rollup-2.3.8.tgz 31ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:53.7034225Z npm http fetch GET 200 https://registry.npmjs.org/postgres-array/-/postgres-array-2.13.8.tgz 914ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:54.1051772Z npm http fetch GET 200 https://registry.npmjs.org/rfdc/-/rfdc-3.16.2.tgz 314ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:54.5384067Z npm http cache decimal.js@6.19.1 6ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:54.8396232Z npm http fetch GET 200 https://registry.npmjs.org/cac/-/cac-5.12.2.tgz 545ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:55.1705499Z npm http cache vite@7.4.2 14ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:55.5634126Z npm http fetch GET 200 https://registry.npmjs.org/pg-pool/-/pg-pool-8.16.1.tgz 406ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:55.9084020Z npm http fetch GET 200 https://registry.npmjs.org/ioredis/-/ioredis-6.4.7.tgz 496ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:56.2699133Z npm http fetch GET 200 https://registry.npmjs.org/reusify/-/reusify-2.2.2.tgz 873ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:56.4332917Z npm http fetch GET 200 https://registry.npmjs.org/fastify/-/fastify-4.19.9.tgz 369ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:56.5489337Z npm timing idealTree:@types/node Completed in 5ms
+test (20.x)	Install dependencies	2026-12-21T09:15:56.6764394Z npm timing idealTree:esbuild Completed in 24ms
+test (20.x)	Install dependencies	2026-12-21T09:15:56.9192562Z npm http fetch GET 200 https://registry.npmjs.org/standard-as-callback/-/standard-as-callback-5.7.4.tgz 613ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:57.0745727Z npm http cache split2@5.18.9 11ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:57.1992351Z npm http fetch GET 200 https://registry.npmjs.org/stackback/-/stackback-2.13.2.tgz 608ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:57.3612803Z npm http cache chai@6.11.0 3ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:57.4694148Z npm http fetch GET 200 https://registry.npmjs.org/nanoid/-/nanoid-3.8.6.tgz 182ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:57.7614323Z npm http cache postcss@2.2.0 9ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:57.8468361Z npm http fetch GET 200 https://registry.npmjs.org/pg-types/-/pg-types-2.19.1.tgz 661ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:58.1546463Z npm http cache why-is-node-running@0.18.7 15ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:58.4891730Z npm timing idealTree:deep-eql Completed in 1ms
+test (20.x)	Install dependencies	2026-12-21T09:15:58.6056753Z npm http cache pg@2.17.5 29ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:58.6712251Z npm http fetch GET 200 https://registry.npmjs.org/toad-cache/-/toad-cache-7.12.5.tgz 611ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:58.8922478Z npm timing idealTree:deep-eql Completed in 7ms
+test (20.x)	Install dependencies	2026-12-21T09:15:59.0784574Z npm http cache source-map-js@7.17.2 17ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:59.5026354Z npm http fetch GET 200 https://registry.npmjs.org/loupe/-/loupe-8.12.6.tgz 331ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:59.7364156Z npm http cache split2@3.8.6 15ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:15:59.9798969Z npm timing idealTree:real-require Completed in 12ms
+test (20.x)	Install dependencies	2026-12-21T09:16:00.2214430Z npm http cache pathval@0.15.6 2ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:00.4748733Z npm http fetch GET 200 https://registry.npmjs.org/siginfo/-/siginfo-8.10.7.tgz 135ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:00.7153410Z npm http cache postcss@8.4.6 7ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:00.9892114Z npm http fetch GET 200 https://registry.npmjs.org/process-warning/-/process-warning-1.10.8.tgz 534ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:01.4032952Z npm http fetch GET 200 https://registry.npmjs.org/esbuild/-/esbuild-2.14.3.tgz 915ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:01.7909299Z npm http fetch GET 200 https://registry.npmjs.org/cac/-/cac-7.8.6.tgz 499ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:02.2228635Z npm http cache pg-types@6.7.5 4ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:02.4761878Z npm http cache esbuild@8.17.2 6ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:02.7536948Z npm http cache avvio@7.14.2 21ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:02.9633271Z npm http fetch GET 200 https://registry.npmjs.org/find-my-way/-/find-my-way-4.10.7.tgz 485ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:03.1631857Z npm http cache denque@3.4.8 14ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:03.3497766Z npm http fetch GET 200 https://registry.npmjs.org/pino-std-serializers/-/pino-std-serializers-1.5.7.tgz 716ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:03.6087140Z npm timing idealTree:zod Completed in 14ms
+test (20.x)	Install dependencies	2026-12-21T09:16:03.8592219Z npm http fetch GET 200 https://registry.npmjs.org/tinyrainbow/-/tinyrainbow-4.8.7.tgz 24ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:04.0507976Z npm timing idealTree:pathe Completed in 7ms
+test (20.x)	Install dependencies	2026-12-21T09:16:04.4758469Z npm http fetch GET 200 https://registry.npmjs.org/undici/-/undici-8.19.8.tgz 522ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:04.7729478Z npm http fetch GET 200 https://registry.npmjs.org/rfdc/-/rfdc-4.10.3.tgz 718ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:04.9971555Z npm http fetch GET 200 https://registry.npmjs.org/strip-literal/-/strip-literal-5.7.8.tgz 335ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:05.3944410Z npm http fetch GET 200 https://registry.npmjs.org/chai/-/chai-1.10.8.tgz 113ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:05.5583564Z npm http fetch GET 200 https://registry.npmjs.org/loupe/-/loupe-8.11.1.tgz 478ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:05.7846643Z npm http cache pg-types@5.14.9 28ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:06.0906777Z npm http cache pg-types@4.15.7 29ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:06.1909421Z npm timing idealTree:toad-cache Completed in 16ms
+test (20.x)	Install dependencies	2026-12-21T09:16:06.4747282Z npm timing idealTree:decimal.js Completed in 26ms
+test (20.x)	Install dependencies	2026-12-21T09:16:06.7327473Z npm http fetch GET 200 https://registry.npmjs.org/sonic-boom/-/sonic-boom-1.18.5.tgz 735ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:07.0044265Z npm http cache esbuild@7.13.5 27ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:07.2532116Z npm http cache cluster-key-slot@8.0.0 18ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:07.6704670Z npm http cache stackback@1.14.9 12ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:07.8983066Z npm http fetch GET 200 https://registry.npmjs.org/sonic-boom/-/sonic-boom-4.8.7.tgz 629ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:08.0171588Z npm timing idealTree:postgres-bytea Completed in 0ms
+test (20.x)	Install dependencies	2026-12-21T09:16:08.4602045Z npm timing idealTree:xtend Completed in 11ms
+test (20.x)	Install dependencies	2026-12-21T09:16:08.8487592Z npm http fetch GET 200 https://registry.npmjs.org/fast-querystring/-/fast-querystring-3.15.6.tgz 157ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:09.0149842Z npm http fetch GET 200 https://registry.npmjs.org/esbuild/-/esbuild-0.7.6.tgz 126ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:09.3435217Z npm http cache ms@8.8.8 13ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:09.4237747Z npm http fetch GET 200 https://registry.npmjs.org/stackback/-/stackback-7.2.7.tgz 823ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:09.8613586Z npm http fetch GET 200 https://registry.npmjs.org/ms/-/ms-7.8.0.tgz 635ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:09.9903678Z npm http cache postgres-bytea@6.11.9 29ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:10.0697089Z npm http cache avvio@3.14.3 24ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:10.3405553Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2frunner/-/runner-2.2.3.tgz 311ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:10.6286008Z npm http fetch GET 200 https://registry.npmjs.org/esbuild/-/esbuild-4.18.9.tgz 805ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:10.7528587Z npm http fetch GET 200 https://registry.npmjs.org/stackback/-/stackback-4.12.1.tgz 603ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:10.8932201Z npm timing idealTree:find-my-way Completed in 36ms
+test (20.x)	Install dependencies	2026-12-21T09:16:11.0923477Z npm http fetch GET 200 https://registry.npmjs.org/deep-eql/-/deep-eql-0.7.1.tgz 156ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:11.4004254Z npm http fetch GET 200 https://registry.npmjs.org/nanoid/-/nanoid-5.3.3.tgz 611ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:11.7088196Z npm timing idealTree:tinypool Completed in 12ms
+test (20.x)	Install dependencies	2026-12-21T09:16:12.0798103Z npm timing idealTree:@types/node Completed in 25ms
+test (20.x)	Install dependencies	2026-12-21T09:16:12.3756655Z npm http cache why-is-node-running@5.1.9 29ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:12.7583546Z npm http fetch GET 200 https://registry.npmjs.org/pgpass/-/pgpass-2.7.8.tgz 901ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:12.8094571Z npm http fetch GET 200 https://registry.npmjs.org/tinyglobby/-/tinyglobby-2.6.8.tgz 237ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:13.0491197Z npm http fetch GET 200 https://registry.npmjs.org/reusify/-/reusify-1.9.6.tgz 503ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:13.3531330Z npm timing idealTree:pg-protocol Completed in 10ms
+test (20.x)	Install dependencies	2026-12-21T09:16:13.7601170Z npm http cache light-my-request@2.3.2 23ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:14.0342782Z npm timing idealTree:avvio Completed in 19ms
+test (20.x)	Install dependencies	2026-12-21T09:16:14.2276796Z npm http fetch GET 200 https://registry.npmjs.org/light-my-request/-/light-my-request-6.0.0.tgz 173ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:14.6254887Z npm http cache pg-protocol@0.18.9 29ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:14.6887009Z npm http fetch GET 200 https://registry.npmjs.org/chai/-/chai-8.12.8.tgz 187ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:14.7841528Z npm timing idealTree:split2 Completed in 7ms
+test (20.x)	Install dependencies	2026-12-21T09:16:14.8606323Z npm timing idealTree:decimal.js Completed in 5ms
+test (20.x)	Install dependencies	2026-12-21T09:16:15.2839771Z npm http fetch GET 200 https://registry.npmjs.org/stackback/-/stackback-2.12.3.tgz 731ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:15.4503552Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2fexpect/-/expect-4.19.1.tgz 644ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:15.8805570Z npm http fetch GET 200 https://registry.npmjs.org/process-warning/-/process-warning-2.19.1.tgz 130ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:15.9739637Z npm http fetch GET 200 https://registry.npmjs.org/real-require/-/real-require-0.5.5.tgz 905ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:16.0924751Z npm timing idealTree:pg-types Completed in 13ms
+test (20.x)	Install dependencies	2026-12-21T09:16:16.2064593Z npm timing idealTree:loupe Completed in 8ms
+test (20.x)	Install dependencies	2026-12-21T09:16:16.5571539Z npm http cache @ioredis/commands@0.0.1 18ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:16.6738961Z npm http fetch GET 200 https://registry.npmjs.org/real-require/-/real-require-2.0.8.tgz 27ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:16.9947043Z npm http fetch GET 200 https://registry.npmjs.org/pino/-/pino-6.10.1.tgz 341ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:17.3052499Z npm http fetch GET 200 https://registry.npmjs.org/fast-querystring/-/fast-querystring-1.10.8.tgz 128ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:17.5112127Z npm http fetch GET 200 https://registry.npmjs.org/postgres-interval/-/postgres-interval-7.5.0.tgz 282ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:17.8445029Z npm http cache process-warning@4.18.2 8ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:18.2389207Z npm http fetch GET 200 https://registry.npmjs.org/@types%2fnode/-/node-1.4.7.tgz 512ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:18.4688684Z npm timing idealTree:standard-as-callback Completed in 22ms
+test (20.x)	Install dependencies	2026-12-21T09:16:18.5888952Z npm timing idealTree:postgres-date Completed in 26ms
+test (20.x)	Install dependencies	2026-12-21T09:16:18.7074451Z npm timing idealTree:redis-errors Completed in 22ms
+test (20.x)	Install dependencies	2026-12-21T09:16:18.8733625Z npm http cache split2@5.17.2 13ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:19.2963764Z npm http fetch GET 200 https://registry.npmjs.org/pathval/-/pathval-2.8.9.tgz 103ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:19.6756946Z npm http cache pg@5.5.0 28ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:20.0187259Z npm http fetch GET 200 https://registry.npmjs.org/pathe/-/pathe-3.18.9.tgz 845ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:20.3178006Z npm http fetch GET 200 https://registry.npmjs.org/find-my-way/-/find-my-way-2.4.2.tgz 602ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:20.5176728Z npm http fetch GET 200 https://registry.npmjs.org/toad-cache/-/toad-cache-6.6.1.tgz 115ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:20.9169016Z npm http fetch GET 200 https://registry.npmjs.org/check-error/-/check-error-4.11.0.tgz 397ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:20.9853111Z npm http fetch GET 200 https://registry.npmjs.org/tinypool/-/tinypool-0.8.5.tgz 585ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:21.2375041Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2frunner/-/runner-0.5.3.tgz 812ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:21.6086633Z npm http cache postgres-date@8.18.1 4ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:21.7037795Z npm timing idealTree:fast-querystring Completed in 3ms
+test (20.x)	Install dependencies	2026-12-21T09:16:22.1314243Z npm http fetch GET 200 https://registry.npmjs.org/toad-cache/-/toad-cache-3.8.3.tgz 794ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:22.3763715Z npm timing idealTree:@vitest/expect Completed in 39ms
+test (20.x)	Install dependencies	2026-12-21T09:16:22.8139267Z npm timing idealTree:std-env Completed in 29ms
+test (20.x)	Install dependencies	2026-12-21T09:16:23.0253718Z npm timing idealTree:postgres-interval Completed in 36ms
+test (20.x)	Install dependencies	2026-12-21T09:16:23.1134058Z npm timing idealTree:siginfo Completed in 2ms
+test (20.x)	Install dependencies	2026-12-21T09:16:23.3745990Z npm http fetch GET 200 https://registry.npmjs.org/pino/-/pino-6.0.8.tgz 224ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:23.5663184Z npm http fetch GET 200 https://registry.npmjs.org/sonic-boom/-/sonic-boom-2.2.5.tgz 859ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:23.6736589Z npm timing idealTree:why-is-node-running Completed in 2ms
+test (20.x)	Install dependencies	2026-12-21T09:16:24.0571462Z npm http cache toad-cache@4.13.5 17ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:24.3307972Z npm http cache pgpass@4.13.9 9ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:24.5287246Z npm http cache vite@4.18.4 10ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:24.6316667Z npm timing idealTree:avvio Completed in 12ms
+test (20.x)	Install dependencies	2026-12-21T09:16:24.8211986Z npm timing idealTree:pg-protocol Completed in 2ms
+test (20.x)	Install dependencies	2026-12-21T09:16:24.9731897Z npm http cache pathval@2.12.8 0ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:25.1232481Z npm http fetch GET 200 https://registry.npmjs.org/cluster-key-slot/-/cluster-key-slot-1.15.8.tgz 225ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:25.5033837Z npm timing idealTree:avvio Completed in 4ms
+test (20.x)	Install dependencies	2026-12-21T09:16:25.8206511Z npm timing idealTree:vite Completed in 33ms
+test (20.x)	Install dependencies	2026-12-21T09:16:26.2551262Z npm http fetch GET 200 https://registry.npmjs.org/deep-eql/-/deep-eql-8.17.8.tgz 753ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:26.6936286Z npm http fetch GET 200 https://registry.npmjs.org/postcss/-/postcss-7.3.2.tgz 87ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:26.8634626Z npm http fetch GET 200 https://registry.npmjs.org/pg-pool/-/pg-pool-2.1.1.tgz 479ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:26.9613807Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2frunner/-/runner-8.19.7.tgz 482ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:27.1173875Z npm http cache stackback@6.8.2 5ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:27.2129809Z npm http fetch GET 200 https://registry.npmjs.org/rollup/-/rollup-2.9.8.tgz 422ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:27.5041168Z npm http cache check-error@6.1.5 8ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:27.9293590Z npm http cache esbuild@6.11.3 23ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:28.0618745Z npm http fetch GET 200 https://registry.npmjs.org/cac/-/cac-3.19.8.tgz 366ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:28.4827475Z npm http fetch GET 200 https://registry.npmjs.org/undici/-/undici-1.16.4.tgz 506ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:28.9179334Z npm http fetch GET 200 https://registry.npmjs.org/typescript/-/typescript-4.7.7.tgz 521ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:29.2726011Z npm timing idealTree:sonic-boom Completed in 1ms
+test (20.x)	Install dependencies	2026-12-21T09:16:29.4771822Z npm http fetch GET 200 https://registry.npmjs.org/fast-querystring/-/fast-querystring-7.6.6.tgz 887ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:29.8358912Z npm timing idealTree:postgres-interval Completed in 36ms
+test (20.x)	Install dependencies	2026-12-21T09:16:30.2471528Z npm http cache split2@0.14.4 11ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:30.6963380Z npm timing idealTree:vite Completed in 1ms
+test (20.x)	Install dependencies	2026-12-21T09:16:31.0589683Z npm http cache real-require@3.3.9 1ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:31.3145526Z npm http cache pgpass@5.10.8 1ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:31.6672598Z npm http cache pino@5.1.5 9ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:31.9479626Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2fexpect/-/expect-4.2.3.tgz 267ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:32.3774362Z npm http fetch GET 200 https://registry.npmjs.org/secure-json-parse/-/secure-json-parse-7.12.3.tgz 551ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:32.4384398Z npm http fetch GET 200 https://registry.npmjs.org/toad-cache/-/toad-cache-5.2.7.tgz 789ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:32.7516964Z npm http cache source-map-js@3.2.7 25ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:33.0695177Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2frunner/-/runner-2.7.2.tgz 325ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:33.3488338Z npm http cache denque@0.4.5 17ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:33.5236399Z npm http cache pathe@8.5.1 3ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:33.6794575Z npm http fetch GET 200 https://registry.npmjs.org/reusify/-/reusify-3.4.6.tgz 408ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:33.8716440Z npm http fetch GET 200 https://registry.npmjs.org/standard-as-callback/-/standard-as-callback-5.3.5.tgz 463ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:34.1379482Z npm timing idealTree:siginfo Completed in 1ms
+test (20.x)	Install dependencies	2026-12-21T09:16:34.3976884Z npm http cache chai@8.2.5 10ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:34.6892490Z npm http fetch GET 200 https://registry.npmjs.org/magic-string/-/magic-string-4.14.8.tgz 730ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:34.9053936Z npm http fetch GET 200 https://registry.npmjs.org/tinyglobby/-/tinyglobby-5.15.2.tgz 446ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:35.0101310Z npm http fetch GET 200 https://registry.npmjs.org/rollup/-/rollup-4.19.8.tgz 168ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:35.4531795Z npm http cache reusify@8.6.8 0ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:35.8752091Z npm http cache find-my-way@0.19.8 11ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:35.9653199Z npm http fetch GET 200 https://registry.npmjs.org/split2/-/split2-2.0.8.tgz 155ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:36.3157305Z npm http fetch GET 200 https://registry.npmjs.org/fast-querystring/-/fast-querystring-6.6.7.tgz 422ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:36.6023578Z npm timing idealTree:pg-pool Completed in 0ms
+test (20.x)	Install dependencies	2026-12-21T09:16:36.7567661Z npm http fetch GET 200 https://registry.npmjs.org/pino-std-serializers/-/pino-std-serializers-2.6.8.tgz 858ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:36.8285676Z npm http fetch GET 200 https://registry.npmjs.org/light-my-request/-/light-my-request-2.7.7.tgz 397ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:37.1453306Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2fexpect/-/expect-2.5.0.tgz 909ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:37.3217951Z npm http fetch GET 200 https://registry.npmjs.org/light-my-request/-/light-my-request-3.4.0.tgz 319ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:37.6532316Z npm http cache sonic-boom@6.16.5 18ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:38.0667820Z npm http fetch GET 200 https://registry.npmjs.org/check-error/-/check-error-6.3.8.tgz 631ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:38.5045521Z npm http fetch GET 200 https://registry.npmjs.org/loupe/-/loupe-0.5.0.tgz 79ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:38.8568466Z npm http fetch GET 200 https://registry.npmjs.org/redis-errors/-/redis-errors-1.4.0.tgz 467ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:39.1762610Z npm http cache fdir@0.15.3 24ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:39.5839372Z npm http fetch GET 200 https://registry.npmjs.org/decimal.js/-/decimal.js-5.19.0.tgz 795ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:39.9675555Z npm timing idealTree:std-env Completed in 12ms
+test (20.x)	Install dependencies	2026-12-21T09:16:40.2192867Z npm http fetch GET 200 https://registry.npmjs.org/check-error/-/check-error-7.0.3.tgz 369ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:40.6476037Z npm timing idealTree:pathe Completed in 0ms
+test (20.x)	Install dependencies	2026-12-21T09:16:41.0308395Z npm http fetch GET 200 https://registry.npmjs.org/@types%2fnode/-/node-1.12.2.tgz 435ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:41.2655053Z npm http cache vite@8.1.1 11ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:41.4146178Z npm timing idealTree:reusify Completed in 13ms
+test (20.x)	Install dependencies	2026-12-21T09:16:41.5256504Z npm timing idealTree:avvio Completed in 7ms
+test (20.x)	Install dependencies	2026-12-21T09:16:41.6076143Z npm http fetch GET 200 https://registry.npmjs.org/chai/-/chai-8.17.5.tgz 597ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:41.9526841Z npm http fetch GET 200 https://registry.npmjs.org/pg/-/pg-5.4.5.tgz 184ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:42.3712498Z npm http fetch GET 200 https://registry.npmjs.org/postgres-date/-/postgres-date-8.12.0.tgz 128ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:42.6027851Z npm http fetch GET 200 https://registry.npmjs.org/@ioredis%2fcommands/-/commands-5.0.5.tgz 864ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:42.6835296Z npm http cache cac@3.13.5 9ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:43.0008518Z npm http fetch GET 200 https://registry.npmjs.org/xtend/-/xtend-7.18.6.tgz 724ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:43.1422487Z npm http cache assertion-error@3.6.8 19ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:43.4428992Z npm http cache process-warning@7.15.3 0ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:43.8579462Z npm http fetch GET 200 https://registry.npmjs.org/pgpass/-/pgpass-8.16.0.tgz 640ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:44.1961040Z npm timing idealTree:pino-std-serializers Completed in 1ms
+test (20.x)	Install dependencies	2026-12-21T09:16:44.2855652Z npm http fetch GET 200 https://registry.npmjs.org/@types%2fnode/-/node-0.14.7.tgz 239ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:44.4703808Z npm http fetch GET 200 https://registry.npmjs.org/check-error/-/check-error-1.3.1.tgz 373ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:44.6286098Z npm timing idealTree:process-warning Completed in 1ms
+test (20.x)	Install dependencies	2026-12-21T09:16:44.8365903Z npm http fetch GET 200 https://registry.npmjs.org/postcss/-/postcss-2.3.9.tgz 868ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:45.0137286Z npm timing idealTree:postgres-array Completed in 18ms
+test (20.x)	Install dependencies	2026-12-21T09:16:45.0646587Z npm http fetch GET 200 https://registry.npmjs.org/tinyrainbow/-/tinyrainbow-5.17.8.tgz 52ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:45.1668703Z npm http fetch GET 200 https://registry.npmjs.org/undici/-/undici-3.3.0.tgz 661ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:45.5634987Z npm timing idealTree:postcss Completed in 30ms
+test (20.x)	Install dependencies	2026-12-21T09:16:45.6792435Z npm http fetch GET 200 https://registry.npmjs.org/postcss/-/postcss-3.19.5.tgz 794ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:45.8858021Z npm http fetch GET 200 https://registry.npmjs.org/avvio/-/avvio-6.11.3.tgz 864ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:45.9537016Z npm http cache fastify@8.4.8 29ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:46.0245089Z npm http fetch GET 200 https://registry.npmjs.org/light-my-request/-/light-my-request-2.5.5.tgz 861ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:46.4109791Z npm http fetch GET 200 https://registry.npmjs.org/pathe/-/pathe-4.19.5.tgz 259ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:46.7268736Z npm http fetch GET 200 https://registry.npmjs.org/pg-protocol/-/pg-protocol-0.6.0.tgz 855ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:46.8977876Z npm http cache pathe@5.2.3 28ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:47.0832540Z npm http cache fast-querystring@3.8.1 7ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:47.3811595Z npm http fetch GET 200 https://registry.npmjs.org/picomatch/-/picomatch-6.18.8.tgz 717ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:47.6245286Z npm http cache check-error@8.6.2 11ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:47.7047154Z npm http fetch GET 200 https://registry.npmjs.org/assertion-error/-/assertion-error-2.7.9.tgz 895ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:47.8201775Z npm http fetch GET 200 https://registry.npmjs.org/ioredis/-/ioredis-8.16.0.tgz 568ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:47.9182123Z npm timing idealTree:cluster-key-slot Completed in 19ms
+test (20.x)	Install dependencies	2026-12-21T09:16:48.2064925Z npm http fetch GET 200 https://registry.npmjs.org/rfdc/-/rfdc-4.13.6.tgz 312ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:48.6005780Z npm timing idealTree:toad-cache Completed in 17ms
+test (20.x)	Install dependencies	2026-12-21T09:16:49.0124547Z npm http fetch GET 200 https://registry.npmjs.org/zod/-/zod-3.6.5.tgz 91ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:49.3001052Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2frunner/-/runner-4.9.0.tgz 503ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:49.7499816Z npm http fetch GET 200 https://registry.npmjs.org/pgpass/-/pgpass-2.19.3.tgz 60ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:49.8963097Z npm http cache esbuild@2.17.2 16ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:50.0615944Z npm timing idealTree:decimal.js Completed in 16ms
+test (20.x)	Install dependencies	2026-12-21T09:16:50.4541568Z npm http fetch GET 200 https://registry.npmjs.org/chai/-/chai-0.14.0.tgz 732ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:50.7044204Z npm http fetch GET 200 https://registry.npmjs.org/pino/-/pino-6.2.1.tgz 94ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:50.8304326Z npm timing idealTree:tinyrainbow Completed in 9ms
+test (20.x)	Install dependencies	2026-12-21T09:16:50.8996040Z npm http fetch GET 200 https://registry.npmjs.org/reusify/-/reusify-0.19.5.tgz 260ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:51.2366908Z npm http fetch GET 200 https://registry.npmjs.org/loupe/-/loupe-0.6.9.tgz 904ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:51.5081998Z npm http cache stackback@0.10.1 3ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:51.5834055Z npm http fetch GET 200 https://registry.npmjs.org/date-fns/-/date-fns-0.12.0.tgz 610ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:51.8545331Z npm http fetch GET 200 https://registry.npmjs.org/postgres-array/-/postgres-array-1.1.9.tgz 717ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:52.2184079Z npm timing idealTree:rollup Completed in 2ms
+test (20.x)	Install dependencies	2026-12-21T09:16:52.6395305Z npm http cache strip-literal@5.14.1 13ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:52.7338442Z npm http cache xtend@8.5.3 2ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:53.0908280Z npm http fetch GET 200 https://registry.npmjs.org/redis-parser/-/redis-parser-5.14.5.tgz 699ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:53.2859379Z npm http fetch GET 200 https://registry.npmjs.org/cac/-/cac-2.6.9.tgz 170ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:53.6403752Z npm http fetch GET 200 https://registry.npmjs.org/loupe/-/loupe-4.9.5.tgz 556ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:53.9626406Z npm http fetch GET 200 https://registry.npmjs.org/thread-stream/-/thread-stream-8.7.9.tgz 58ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:54.2536370Z npm http fetch GET 200 https://registry.npmjs.org/toad-cache/-/toad-cache-5.14.0.tgz 188ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:54.3098827Z npm http fetch GET 200 https://registry.npmjs.org/toad-cache/-/toad-cache-5.19.1.tgz 366ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:54.5516007Z npm http fetch GET 200 https://registry.npmjs.org/postgres-date/-/postgres-date-2.4.5.tgz 707ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:54.8157431Z npm http fetch GET 200 https://registry.npmjs.org/postgres-bytea/-/postgres-bytea-8.8.0.tgz 318ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:54.9421113Z npm http cache @types/node@2.10.8 9ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:55.0242731Z npm http fetch GET 200 https://registry.npmjs.org/loupe/-/loupe-1.7.0.tgz 329ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:55.1278461Z npm http fetch GET 200 https://registry.npmjs.org/fast-querystring/-/fast-querystring-3.7.8.tgz 564ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:55.3018398Z npm timing idealTree:typescript Completed in 27ms
+test (20.x)	Install dependencies	2026-12-21T09:16:55.7228454Z npm http fetch GET 200 https://registry.npmjs.org/nanoid/-/nanoid-4.12.2.tgz 149ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:55.9622450Z npm http fetch GET 200 https://registry.npmjs.org/thread-stream/-/thread-stream-6.10.8.tgz 329ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:56.3879178Z npm http fetch GET 200 https://registry.npmjs.org/redis-parser/-/redis-parser-8.1.3.tgz 797ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:56.8182785Z npm http fetch GET 200 https://registry.npmjs.org/postgres-bytea/-/postgres-bytea-3.11.4.tgz 333ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:57.1974053Z npm http fetch GET 200 https://registry.npmjs.org/deep-eql/-/deep-eql-4.18.8.tgz 651ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:57.4358288Z npm timing idealTree:postgres-date Completed in 11ms
+test (20.x)	Install dependencies	2026-12-21T09:16:57.7039314Z npm timing idealTree:loupe Completed in 6ms
+test (20.x)	Install dependencies	2026-12-21T09:16:57.7938328Z npm http fetch GET 200 https://registry.npmjs.org/standard-as-callback/-/standard-as-callback-5.4.0.tgz 193ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:58.0939013Z npm timing idealTree:magic-string Completed in 27ms
+test (20.x)	Install dependencies	2026-12-21T09:16:58.4277282Z npm http fetch GET 200 https://registry.npmjs.org/siginfo/-/siginfo-2.7.5.tgz 254ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:58.7819228Z npm http fetch GET 200 https://registry.npmjs.org/ms/-/ms-3.12.2.tgz 898ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:59.1822954Z npm http fetch GET 200 https://registry.npmjs.org/std-env/-/std-env-5.7.1.tgz 249ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:59.4973047Z npm http fetch GET 200 https://registry.npmjs.org/pathval/-/pathval-7.15.4.tgz 830ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:59.6333687Z npm http cache pg-protocol@4.10.1 28ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:16:59.9017370Z npm http fetch GET 200 https://registry.npmjs.org/decimal.js/-/decimal.js-8.13.9.tgz 569ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:00.2089502Z npm http fetch GET 200 https://registry.npmjs.org/tinypool/-/tinypool-3.15.7.tgz 345ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:00.5137833Z npm http fetch GET 200 https://registry.npmjs.org/postgres-bytea/-/postgres-bytea-1.7.3.tgz 693ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:00.8889685Z npm timing idealTree:check-error Completed in 36ms
+test (20.x)	Install dependencies	2026-12-21T09:17:00.9728998Z npm http fetch GET 200 https://registry.npmjs.org/pgpass/-/pgpass-2.9.8.tgz 207ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:01.3305261Z npm http fetch GET 200 https://registry.npmjs.org/rfdc/-/rfdc-3.4.4.tgz 344ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:01.4663427Z npm http fetch GET 200 https://registry.npmjs.org/secure-json-parse/-/secure-json-parse-4.18.6.tgz 99ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:01.9112233Z npm http fetch GET 200 https://registry.npmjs.org/picomatch/-/picomatch-7.4.5.tgz 324ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:02.0763446Z npm http cache postgres-bytea@8.7.2 21ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:02.4029681Z npm http fetch GET 200 https://registry.npmjs.org/fastify/-/fastify-7.1.9.tgz 149ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:02.7679915Z npm http cache process-warning@0.12.8 20ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:02.8525472Z npm http fetch GET 200 https://registry.npmjs.org/esbuild/-/esbuild-0.10.7.tgz 883ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:03.0829380Z npm timing idealTree:thread-stream Completed in 32ms
+test (20.x)	Install dependencies	2026-12-21T09:17:03.3133215Z npm http fetch GET 200 https://registry.npmjs.org/check-error/-/check-error-0.6.0.tgz 272ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:03.6002053Z npm timing idealTree:@vitest/runner Completed in 33ms
+test (20.x)	Install dependencies	2026-12-21T09:17:03.7236748Z npm http fetch GET 200 https://registry.npmjs.org/postgres-bytea/-/postgres-bytea-5.6.3.tgz 46ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:04.1354420Z npm timing idealTree:toad-cache Completed in 12ms
+test (20.x)	Install dependencies	2026-12-21T09:17:04.2931820Z npm http fetch GET 200 https://registry.npmjs.org/reusify/-/reusify-4.0.9.tgz 857ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:04.7091734Z npm http fetch GET 200 https://registry.npmjs.org/fast-querystring/-/fast-querystring-6.18.6.tgz 761ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:05.1486306Z npm timing idealTree:denque Completed in 30ms
+test (20.x)	Install dependencies	2026-12-21T09:17:05.2472775Z npm http fetch GET 200 https://registry.npmjs.org/decimal.js/-/decimal.js-0.4.1.tgz 230ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:05.3241987Z npm timing idealTree:cluster-key-slot Completed in 9ms
+test (20.x)	Install dependencies	2026-12-21T09:17:05.4751309Z npm http fetch GET 200 https://registry.npmjs.org/chai/-/chai-6.18.0.tgz 781ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:05.8579047Z npm http fetch GET 200 https://registry.npmjs.org/nanoid/-/nanoid-1.8.6.tgz 137ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:06.2576535Z npm http fetch GET 200 https://registry.npmjs.org/vite/-/vite-7.9.0.tgz 274ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:06.5972548Z npm timing idealTree:cac Completed in 7ms
+test (20.x)	Install dependencies	2026-12-21T09:17:06.9589314Z npm timing idealTree:redis-errors Completed in 38ms
+test (20.x)	Install dependencies	2026-12-21T09:17:07.1044180Z npm http fetch GET 200 https://registry.npmjs.org/rollup/-/rollup-8.2.9.tgz 878ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:07.2424096Z npm http fetch GET 200 https://registry.npmjs.org/strip-literal/-/strip-literal-4.4.7.tgz 573ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:07.4542415Z npm timing idealTree:picomatch Completed in 17ms
+test (20.x)	Install dependencies	2026-12-21T09:17:07.5075708Z npm timing idealTree:pg-types Completed in 16ms
+test (20.x)	Install dependencies	2026-12-21T09:17:07.6596302Z npm http fetch GET 200 https://registry.npmjs.org/source-map-js/-/source-map-js-5.15.7.tgz 202ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:07.7137810Z npm timing idealTree:esbuild Completed in 4ms
+test (20.x)	Install dependencies	2026-12-21T09:17:07.9081081Z npm http cache reusify@1.4.5 20ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:08.0626987Z npm http fetch GET 200 https://registry.npmjs.org/cluster-key-slot/-/cluster-key-slot-2.7.2.tgz 680ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:08.3257446Z npm http cache date-fns@8.0.2 4ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:08.5543002Z npm timing idealTree:why-is-node-running Completed in 37ms
+test (20.x)	Install dependencies	2026-12-21T09:17:08.9451937Z npm http cache postgres-interval@0.2.3 3ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:09.0954079Z npm timing idealTree:pg Completed in 12ms
+test (20.x)	Install dependencies	2026-12-21T09:17:09.3233397Z npm timing idealTree:fast-querystring Completed in 25ms
+test (20.x)	Install dependencies	2026-12-21T09:17:09.4005932Z npm timing idealTree:standard-as-callback Completed in 5ms
+test (20.x)	Install dependencies	2026-12-21T09:17:09.7848729Z npm timing idealTree:fdir Completed in 32ms
+test (20.x)	Install dependencies	2026-12-21T09:17:09.8594716Z npm http cache chai@1.18.8 11ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:10.1739388Z npm http fetch GET 200 https://registry.npmjs.org/avvio/-/avvio-7.19.3.tgz 607ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:10.2348237Z npm http fetch GET 200 https://registry.npmjs.org/fastq/-/fastq-8.13.7.tgz 840ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:10.3076175Z npm timing idealTree:avvio Completed in 27ms
+test (20.x)	Install dependencies	2026-12-21T09:17:10.5431254Z npm http fetch GET 200 https://registry.npmjs.org/source-map-js/-/source-map-js-6.16.1.tgz 557ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:10.6114661Z npm http fetch GET 200 https://registry.npmjs.org/redis-errors/-/redis-errors-7.12.7.tgz 302ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:10.7261710Z npm timing idealTree:fastify Completed in 25ms
+test (20.x)	Install dependencies	2026-12-21T09:17:10.9492317Z npm timing idealTree:avvio Completed in 23ms
+test (20.x)	Install dependencies	2026-12-21T09:17:11.3878162Z npm timing idealTree:redis-errors Completed in 19ms
+test (20.x)	Install dependencies	2026-12-21T09:17:11.6441434Z npm http cache assertion-error@1.7.4 27ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:12.0875735Z npm timing idealTree:check-error Completed in 5ms
+test (20.x)	Install dependencies	2026-12-21T09:17:12.2857034Z npm http fetch GET 200 https://registry.npmjs.org/postcss/-/postcss-1.14.1.tgz 692ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:12.7159880Z npm http fetch GET 200 https://registry.npmjs.org/tinypool/-/tinypool-0.18.4.tgz 600ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:12.8894229Z npm timing idealTree:chai Completed in 27ms
+test (20.x)	Install dependencies	2026-12-21T09:17:12.9935504Z npm http fetch GET 200 https://registry.npmjs.org/redis-parser/-/redis-parser-0.2.1.tgz 727ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:13.1779608Z npm timing idealTree:source-map-js Completed in 33ms
+test (20.x)	Install dependencies	2026-12-21T09:17:13.2553649Z npm http cache ioredis@1.7.2 26ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:13.4027163Z npm http fetch GET 200 https://registry.npmjs.org/undici/-/undici-1.1.1.tgz 400ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:13.4541134Z npm http fetch GET 200 https://registry.npmjs.org/picomatch/-/picomatch-7.3.8.tgz 536ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:13.6503369Z npm http fetch GET 200 https://registry.npmjs.org/sonic-boom/-/sonic-boom-2.18.3.tgz 427ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:14.0138440Z npm timing idealTree:cac Completed in 14ms
+test (20.x)	Install dependencies	2026-12-21T09:17:14.3206013Z npm http fetch GET 200 https://registry.npmjs.org/zod/-/zod-1.12.5.tgz 334ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:14.6108412Z npm http fetch GET 200 https://registry.npmjs.org/assertion-error/-/assertion-error-3.5.8.tgz 383ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:15.0353259Z npm http fetch GET 200 https://registry.npmjs.org/standard-as-callback/-/standard-as-callback-7.8.4.tgz 321ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:15.2428981Z npm http cache cluster-key-slot@2.8.4 29ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:15.3968092Z npm timing idealTree:esbuild Completed in 21ms
+test (20.x)	Install dependencies	2026-12-21T09:17:15.7483704Z npm http fetch GET 200 https://registry.npmjs.org/esbuild/-/esbuild-8.0.7.tgz 687ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:16.1788861Z npm http fetch GET 200 https://registry.npmjs.org/reusify/-/reusify-5.16.6.tgz 248ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:16.2511828Z npm timing idealTree:magic-string Completed in 7ms
+test (20.x)	Install dependencies	2026-12-21T09:17:16.5629231Z npm timing idealTree:pg-types Completed in 27ms
+test (20.x)	Install dependencies	2026-12-21T09:17:16.7376042Z npm http cache redis-errors@4.14.5 11ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:16.9786018Z npm http fetch GET 200 https://registry.npmjs.org/toad-cache/-/toad-cache-3.7.2.tgz 343ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:17.1892408Z npm timing idealTree:pg-types Completed in 35ms
+test (20.x)	Install dependencies	2026-12-21T09:17:17.2686555Z npm timing idealTree:deep-eql Completed in 31ms
+test (20.x)	Install dependencies	2026-12-21T09:17:17.5437505Z npm http fetch GET 200 https://registry.npmjs.org/postgres-date/-/postgres-date-0.4.3.tgz 740ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:17.7237621Z npm http cache pg-types@0.16.6 17ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:18.0732453Z npm http cache deep-eql@2.16.9 11ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:18.3498792Z npm http cache toad-cache@1.13.6 1ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:18.6902174Z npm http fetch GET 200 https://registry.npmjs.org/date-fns/-/date-fns-8.14.9.tgz 805ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:18.9751266Z npm http fetch GET 200 https://registry.npmjs.org/fastq/-/fastq-0.2.2.tgz 164ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:19.1417577Z npm http fetch GET 200 https://registry.npmjs.org/loupe/-/loupe-5.14.3.tgz 837ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:19.4966231Z npm http cache pg@7.16.6 14ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:19.7981344Z npm timing idealTree:undici Completed in 39ms
+test (20.x)	Install dependencies	2026-12-21T09:17:19.9723859Z npm http fetch GET 200 https://registry.npmjs.org/debug/-/debug-0.2.7.tgz 715ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:20.1477755Z npm timing idealTree:ioredis Completed in 21ms
+test (20.x)	Install dependencies	2026-12-21T09:17:20.2253771Z npm http fetch GET 200 https://registry.npmjs.org/debug/-/debug-8.4.1.tgz 254ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:20.4972512Z npm http fetch GET 200 https://registry.npmjs.org/@types%2fnode/-/node-1.11.3.tgz 340ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:20.8484227Z npm timing idealTree:split2 Completed in 26ms
+test (20.x)	Install dependencies	2026-12-21T09:17:21.0924551Z npm http cache @vitest/expect@8.9.4 6ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:21.4181001Z npm http cache rollup@2.5.2 19ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:21.5716517Z npm timing idealTree:pino-std-serializers Completed in 17ms
+test (20.x)	Install dependencies	2026-12-21T09:17:21.7627373Z npm http fetch GET 200 https://registry.npmjs.org/vite/-/vite-0.1.0.tgz 102ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:21.8232102Z npm http fetch GET 200 https://registry.npmjs.org/fastify/-/fastify-3.6.0.tgz 402ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:21.9304380Z npm http fetch GET 200 https://registry.npmjs.org/ioredis/-/ioredis-4.18.3.tgz 446ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:22.0259274Z npm http fetch GET 200 https://registry.npmjs.org/zod/-/zod-5.12.2.tgz 573ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:22.0902961Z npm http cache tinypool@5.17.2 7ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:22.1763094Z npm http fetch GET 200 https://registry.npmjs.org/standard-as-callback/-/standard-as-callback-0.14.3.tgz 295ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:22.5588726Z npm http cache pathval@1.6.7 28ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:22.7246632Z npm http fetch GET 200 https://registry.npmjs.org/rfdc/-/rfdc-2.13.4.tgz 407ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:22.8871089Z npm http fetch GET 200 https://registry.npmjs.org/zod/-/zod-6.10.3.tgz 177ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:23.1898347Z npm http fetch GET 200 https://registry.npmjs.org/magic-string/-/magic-string-4.1.4.tgz 785ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:23.3858903Z npm timing idealTree:find-my-way Completed in 1ms
+test (20.x)	Install dependencies	2026-12-21T09:17:23.5043542Z npm http cache toad-cache@8.14.6 17ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:23.8764173Z npm http fetch GET 200 https://registry.npmjs.org/@vitest%2fexpect/-/expect-0.4.9.tgz 676ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:24.0761291Z npm http fetch GET 200 https://registry.npmjs.org/decimal.js/-/decimal.js-4.0.2.tgz 833ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:24.2804696Z npm http fetch GET 200 https://registry.npmjs.org/pg/-/pg-7.4.8.tgz 236ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:24.5631199Z npm http cache postgres-date@7.9.7 15ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:24.8552304Z npm http fetch GET 200 https://registry.npmjs.org/fastify/-/fastify-8.11.9.tgz 594ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:25.2749609Z npm http fetch GET 200 https://registry.npmjs.org/pathval/-/pathval-5.12.4.tgz 72ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:25.4416312Z npm http fetch GET 200 https://registry.npmjs.org/redis-errors/-/redis-errors-7.1.8.tgz 112ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:25.8572463Z npm timing idealTree:picomatch Completed in 32ms
+test (20.x)	Install dependencies	2026-12-21T09:17:26.1851647Z npm http fetch GET 200 https://registry.npmjs.org/cluster-key-slot/-/cluster-key-slot-7.12.7.tgz 63ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:26.6079104Z npm http cache fastq@5.0.4 10ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:26.7465577Z npm timing idealTree:zod Completed in 14ms
+test (20.x)	Install dependencies	2026-12-21T09:17:27.0943150Z npm http fetch GET 200 https://registry.npmjs.org/pg-pool/-/pg-pool-6.19.6.tgz 737ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:27.1743472Z npm http fetch GET 200 https://registry.npmjs.org/fdir/-/fdir-6.3.0.tgz 775ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:27.3001552Z npm http fetch GET 200 https://registry.npmjs.org/nanoid/-/nanoid-0.10.2.tgz 256ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:27.3673111Z npm http fetch GET 200 https://registry.npmjs.org/why-is-node-running/-/why-is-node-running-6.14.1.tgz 487ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:27.7785045Z npm http fetch GET 200 https://registry.npmjs.org/ms/-/ms-8.7.4.tgz 720ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:27.9147506Z npm http fetch GET 200 https://registry.npmjs.org/sonic-boom/-/sonic-boom-8.0.9.tgz 792ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:28.0262828Z npm http fetch GET 200 https://registry.npmjs.org/strip-literal/-/strip-literal-1.6.5.tgz 151ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:28.2712570Z npm http fetch GET 200 https://registry.npmjs.org/fdir/-/fdir-4.13.1.tgz 659ms (cache hit)
+test (20.x)	Install dependencies	2026-12-21T09:17:28.5942030Z npm timing idealTree:ioredis Completed in 1ms
+test (20.x)	Install dependencies	2026-12-21T09:17:28.7694184Z npm warn deprecated inflight@1.0.6: This module is no longer supported.
+test (20.x)	Install dependencies	2026-12-21T09:17:28.9326309Z npm warn deprecated glob@7.2.3: This module is no longer supported.
+test (20.x)	Install dependencies	2026-12-21T09:17:29.0123712Z npm warn deprecated rimraf@3.0.2: This module is no longer supported.
+test (20.x)	Install dependencies	2026-12-21T09:17:29.3906346Z npm warn deprecated @humanwhocodes/config-array@0.11.14: This module is no longer supported.
+test (20.x)	Install dependencies	2026-12-21T09:17:29.7997541Z npm warn deprecated abab@2.0.6: This module is no longer supported.
+test (20.x)	Install dependencies	2026-12-21T09:17:29.9293370Z npm warn deprecated domexception@4.0.0: This module is no longer supported.
+test (20.x)	Install dependencies	2026-12-21T09:17:30.0835564Z 
+test (20.x)	Install dependencies	2026-12-21T09:17:30.4644295Z added 612 packages, and audited 613 packages in 14s
+test (20.x)	Install dependencies	2026-12-21T09:17:30.8183978Z 
+test (20.x)	Install dependencies	2026-12-21T09:17:30.9041184Z 148 packages are looking for funding
+test (20.x)	Install dependencies	2026-12-21T09:17:31.0305848Z   run `npm fund` for details
+test (20.x)	Install dependencies	2026-12-21T09:17:31.2478134Z 
+test (20.x)	Install dependencies	2026-12-21T09:17:31.3494555Z found 0 vulnerabilities
+test (20.x)	Typecheck	2026-12-21T09:17:31.5338793Z ##[group]Run npm run typecheck
+test (20.x)	Typecheck	2026-12-21T09:17:31.5891194Z [36mnpm run typecheck[0m
+test (20.x)	Typecheck	2026-12-21T09:17:31.9576788Z shell: /usr/bin/bash -e {0}
+test (20.x)	Typecheck	2026-12-21T09:17:32.3258565Z ##[endgroup]
+test (20.x)	Typecheck	2026-12-21T09:17:32.5921659Z 
+test (20.x)	Typecheck	2026-12-21T09:17:32.7209961Z > checkout-service@2.4.0 typecheck
+test (20.x)	Typecheck	2026-12-21T09:17:32.9683402Z > tsc --noEmit -p tsconfig.json
+test (20.x)	Typecheck	2026-12-21T09:17:33.2752274Z 
+test (20.x)	Lint	2026-12-21T09:17:33.4366708Z ##[group]Run npm run lint
+test (20.x)	Lint	2026-12-21T09:17:33.8326671Z [36mnpm run lint[0m
+test (20.x)	Lint	2026-12-21T09:17:34.0308374Z ##[endgroup]
+test (20.x)	Lint	2026-12-21T09:17:34.4634516Z 
+test (20.x)	Lint	2026-12-21T09:17:34.6145705Z > checkout-service@2.4.0 lint
+test (20.x)	Lint	2026-12-21T09:17:34.6681610Z > eslint . --max-warnings=0
+test (20.x)	Lint	2026-12-21T09:17:34.8785313Z 
+test (20.x)	Lint	2026-12-21T09:17:35.0637384Z [33mwarning[0m  src/cart/rules.ts:10:3  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:35.1732214Z [33mwarning[0m  src/tax/helpers.ts:11:4  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:35.3537308Z [33mwarning[0m  src/shipping/rules.ts:12:5  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:35.7078587Z [33mwarning[0m  src/pricing/rules.ts:13:6  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:36.0516058Z [33mwarning[0m  src/cart/rules.ts:14:7  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:36.1604457Z [33mwarning[0m  src/pricing/index.ts:15:8  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:36.2936263Z [33mwarning[0m  src/tax/index.ts:16:9  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:36.6564297Z [33mwarning[0m  src/shipping/format.ts:17:10  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:36.9584392Z [33mwarning[0m  src/cart/index.ts:18:11  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:37.1533421Z [33mwarning[0m  src/pricing/index.ts:19:12  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:37.3509135Z [33mwarning[0m  src/pricing/helpers.ts:20:13  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:37.5154738Z [33mwarning[0m  src/cart/rules.ts:21:14  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:37.7604587Z [33mwarning[0m  src/orders/index.ts:22:15  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:37.9348443Z [33mwarning[0m  src/cart/rules.ts:23:16  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:38.2468940Z [33mwarning[0m  src/tax/rules.ts:24:17  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:38.4228341Z [33mwarning[0m  src/shipping/helpers.ts:25:18  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:38.7208658Z [33mwarning[0m  src/orders/format.ts:26:19  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:38.7915859Z [33mwarning[0m  src/shipping/helpers.ts:27:20  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:39.0038014Z [33mwarning[0m  src/shipping/format.ts:28:21  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:39.4409871Z [33mwarning[0m  src/cart/format.ts:29:22  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:39.8074974Z [33mwarning[0m  src/cart/helpers.ts:30:3  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:40.0614937Z [33mwarning[0m  src/cart/helpers.ts:31:4  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:40.4492030Z [33mwarning[0m  src/pricing/rules.ts:32:5  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:40.5506534Z [33mwarning[0m  src/tax/format.ts:33:6  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:40.8482069Z [33mwarning[0m  src/cart/format.ts:34:7  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:40.9328764Z [33mwarning[0m  src/orders/helpers.ts:35:8  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:41.3629616Z [33mwarning[0m  src/orders/index.ts:36:9  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:41.7597830Z [33mwarning[0m  src/pricing/format.ts:37:10  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:41.9705080Z [33mwarning[0m  src/shipping/helpers.ts:38:11  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:42.1754759Z [33mwarning[0m  src/orders/rules.ts:39:12  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:42.3313827Z [33mwarning[0m  src/pricing/rules.ts:40:13  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:42.6414800Z [33mwarning[0m  src/shipping/index.ts:41:14  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:43.0091931Z [33mwarning[0m  src/cart/rules.ts:42:15  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:43.1407257Z [33mwarning[0m  src/orders/index.ts:43:16  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:43.5104005Z [33mwarning[0m  src/pricing/index.ts:44:17  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:43.9534392Z [33mwarning[0m  src/pricing/format.ts:45:18  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:44.1781437Z [33mwarning[0m  src/cart/helpers.ts:46:19  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:44.2375183Z [33mwarning[0m  src/shipping/format.ts:47:20  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:44.5565433Z [33mwarning[0m  src/orders/format.ts:48:21  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:44.8208001Z [33mwarning[0m  src/cart/rules.ts:49:22  Unexpected console statement  no-console
+test (20.x)	Lint	2026-12-21T09:17:45.1971214Z [33mwarning[0m  src/pricing/rules.ts:88:5  'legacyRound' is assigned a value but never used  @typescript-eslint/no-unused-vars
+test (20.x)	Lint	2026-12-21T09:17:45.4705511Z [33mwarning[0m  src/pricing/rules.ts:88:5  'legacyRound' is assigned a value but never used  @typescript-eslint/no-unused-vars
+test (20.x)	Lint	2026-12-21T09:17:45.6958084Z [33mwarning[0m  src/pricing/rules.ts:88:5  'legacyRound' is assigned a value but never used  @typescript-eslint/no-unused-vars
+test (20.x)	Lint	2026-12-21T09:17:45.8567160Z [33mwarning[0m  src/pricing/rules.ts:88:5  'legacyRound' is assigned a value but never used  @typescript-eslint/no-unused-vars
+test (20.x)	Lint	2026-12-21T09:17:46.0489083Z [33mwarning[0m  src/pricing/rules.ts:88:5  'legacyRound' is assigned a value but never used  @typescript-eslint/no-unused-vars
+test (20.x)	Lint	2026-12-21T09:17:46.4373010Z [33mwarning[0m  src/pricing/rules.ts:88:5  'legacyRound' is assigned a value but never used  @typescript-eslint/no-unused-vars
+test (20.x)	Lint	2026-12-21T09:17:46.6991698Z 
+test (20.x)	Lint	2026-12-21T09:17:46.9325994Z [33m✖ 46 problems (0 errors, 46 warnings)[0m
+test (20.x)	Lint	2026-12-21T09:17:47.2499190Z 
+test (20.x)	Unit tests	2026-12-21T09:17:47.5802360Z ##[group]Run npm test
+test (20.x)	Unit tests	2026-12-21T09:17:47.8432183Z [36mnpm test[0m
+test (20.x)	Unit tests	2026-12-21T09:17:47.9082383Z shell: /usr/bin/bash -e {0}
+test (20.x)	Unit tests	2026-12-21T09:17:48.1818304Z env:
+test (20.x)	Unit tests	2026-12-21T09:17:48.3713998Z   CI: true
+test (20.x)	Unit tests	2026-12-21T09:17:48.8069693Z   DATABASE_URL: ***
+test (20.x)	Unit tests	2026-12-21T09:17:48.8679737Z   GITHUB_TOKEN: ***
+test (20.x)	Unit tests	2026-12-21T09:17:49.1034112Z ##[endgroup]
+test (20.x)	Unit tests	2026-12-21T09:17:49.2049334Z 
+test (20.x)	Unit tests	2026-12-21T09:17:49.5023415Z > checkout-service@2.4.0 test
+test (20.x)	Unit tests	2026-12-21T09:17:49.5908426Z > vitest run --reporter=verbose --coverage
+test (20.x)	Unit tests	2026-12-21T09:17:50.0368037Z 
+test (20.x)	Unit tests	2026-12-21T09:17:50.2464989Z [7;1;36m RUN [0m [90mv2.1.8 [0m[90m/home/runner/work/checkout-service/checkout-service[0m
+test (20.x)	Unit tests	2026-12-21T09:17:50.5058687Z 
+test (20.x)	Unit tests	2026-12-21T09:17:50.6379280Z [90m[config] loading environment from process.env[0m
+test (20.x)	Unit tests	2026-12-21T09:17:50.8513481Z [90m[config] GITHUB_TOKEN=ghp_R4nD0mFakeTokenForDemoOnly1234567xyz[0m
+test (20.x)	Unit tests	2026-12-21T09:17:50.9229807Z [90m[config] LOG_LEVEL=debug[0m
+test (20.x)	Unit tests	2026-12-21T09:17:51.1487527Z 
+test (20.x)	Unit tests	2026-12-21T09:17:51.2953709Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0mflow[2m > [0mhandles concurrent updates [33m39ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:51.6883347Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0mflow[2m > [0mrespects the tenant config [33m19ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:51.7866647Z [33m[warn][0m slow query detected (261ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:17:52.0319791Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0mflow[2m > [0mis idempotent [33m19ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:52.1814524Z [90mstdout[0m | src/shipping/rates.test.ts > handles empty input
+test (20.x)	Unit tests	2026-12-21T09:17:52.2639588Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0munit[2m > [0mrounds to cents [33m22ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:52.6875832Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0mflow[2m > [0mfalls back to defaults [33m22ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:52.9493790Z [90mstdout[0m | src/shipping/rates.test.ts > handles empty input
+test (20.x)	Unit tests	2026-12-21T09:17:53.3065722Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0munit[2m > [0mrounds to cents [33m17ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:53.4435874Z [90mstdout[0m | src/shipping/rates.test.ts > is idempotent
+test (20.x)	Unit tests	2026-12-21T09:17:53.5047130Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0munit[2m > [0mrejects invalid ids [33m14ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:53.5915322Z [90mstdout[0m | src/shipping/rates.test.ts > returns the expected value
+test (20.x)	Unit tests	2026-12-21T09:17:53.8094302Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0mrules[2m > [0mfalls back to defaults [33m23ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:54.1079780Z [90mstdout[0m | src/shipping/rates.test.ts > handles concurrent updates
+test (20.x)	Unit tests	2026-12-21T09:17:54.4444172Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0mrules[2m > [0mreturns the expected value [33m30ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:54.5616261Z [90mstdout[0m | src/shipping/rates.test.ts > emits the domain event
+test (20.x)	Unit tests	2026-12-21T09:17:54.6674275Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0munit[2m > [0mserializes to JSON [33m24ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:55.0976180Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0mflow[2m > [0mhandles concurrent updates [33m7ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:55.2142383Z [90mstdout[0m | src/shipping/rates.test.ts > serializes to JSON
+test (20.x)	Unit tests	2026-12-21T09:17:55.4936199Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0mflow[2m > [0mhandles empty input [33m18ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:55.6851593Z [90mstdout[0m | src/shipping/rates.test.ts > rounds to cents
+test (20.x)	Unit tests	2026-12-21T09:17:55.7593680Z [33m[warn][0m slow query detected (223ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:17:56.0484243Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0mflow[2m > [0mrespects the tenant config [33m37ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:56.0995491Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0mrules[2m > [0mrejects invalid ids [33m35ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:56.3498989Z [90mstdout[0m | src/shipping/rates.test.ts > falls back to defaults
+test (20.x)	Unit tests	2026-12-21T09:17:56.7233863Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0mflow[2m > [0memits the domain event [33m9ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:57.0873674Z [33m[warn][0m slow query detected (330ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:17:57.3481507Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0mrules[2m > [0mrounds to cents [33m17ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:57.5077833Z [33m[warn][0m slow query detected (316ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:17:57.8792850Z [90m[cache][0m redis miss for key tenant:39:config
+test (20.x)	Unit tests	2026-12-21T09:17:58.0489999Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0mflow[2m > [0mrespects the tenant config [33m31ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:58.3241117Z [32m ✓[0m src/shipping/rates.test.ts[2m > [0munit[2m > [0mrounds to cents [33m32ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:58.7196151Z [32m ✓[0m src/tax/vat.test.ts[2m > [0munit[2m > [0mrejects invalid ids [33m13ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:59.0317937Z [32m ✓[0m src/tax/vat.test.ts[2m > [0munit[2m > [0mfalls back to defaults [33m10ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:59.2684871Z [90mstdout[0m | src/tax/vat.test.ts > falls back to defaults
+test (20.x)	Unit tests	2026-12-21T09:17:59.5509254Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mrules[2m > [0mrejects invalid ids [33m7ms[0m
+test (20.x)	Unit tests	2026-12-21T09:17:59.6818277Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mflow[2m > [0memits the domain event [33m10ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:00.0939245Z [32m ✓[0m src/tax/vat.test.ts[2m > [0munit[2m > [0mhandles empty input [33m18ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:00.1897052Z [90mstdout[0m | src/tax/vat.test.ts > falls back to defaults
+test (20.x)	Unit tests	2026-12-21T09:18:00.4069474Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mflow[2m > [0mis idempotent [33m32ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:00.7607243Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mrules[2m > [0mreturns the expected value [33m17ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:00.9828209Z [32m ✓[0m src/tax/vat.test.ts[2m > [0munit[2m > [0mserializes to JSON [33m19ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:01.0567838Z [33m[warn][0m slow query detected (432ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:01.4351530Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mflow[2m > [0memits the domain event [33m18ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:01.6266933Z [90mstdout[0m | src/tax/vat.test.ts > rounds to cents
+test (20.x)	Unit tests	2026-12-21T09:18:01.7601254Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mrules[2m > [0memits the domain event [33m16ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:01.9637254Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mrules[2m > [0mhandles concurrent updates [33m32ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:02.0698916Z [33m[warn][0m slow query detected (379ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:02.3466903Z [32m ✓[0m src/tax/vat.test.ts[2m > [0munit[2m > [0mrespects the tenant config [33m5ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:02.5645711Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mrules[2m > [0memits the domain event [33m26ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:02.7816774Z [33m[warn][0m slow query detected (387ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:02.8995375Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mrules[2m > [0mhandles empty input [33m33ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:03.0428313Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mrules[2m > [0mrounds to cents [33m30ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:03.4216961Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mrules[2m > [0mis idempotent [33m13ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:03.7817195Z [33m[warn][0m slow query detected (271ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:04.2136166Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mrules[2m > [0mrejects invalid ids [33m23ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:04.6367423Z [90mstdout[0m | src/tax/vat.test.ts > returns the expected value
+test (20.x)	Unit tests	2026-12-21T09:18:04.8335785Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mrules[2m > [0mis idempotent [33m12ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:05.2829868Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mflow[2m > [0mfalls back to defaults [33m19ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:05.3529699Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mrules[2m > [0mserializes to JSON [33m40ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:05.6362759Z [33m[warn][0m slow query detected (299ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:05.9693805Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mflow[2m > [0mserializes to JSON [33m6ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:06.3228319Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mrules[2m > [0mrespects the tenant config [33m16ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:06.4957464Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mrules[2m > [0mhandles empty input [33m41ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:06.5947524Z [32m ✓[0m src/tax/vat.test.ts[2m > [0mrules[2m > [0mrejects invalid ids [33m26ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:06.9857451Z [32m ✓[0m src/orders/state.test.ts[2m > [0mflow[2m > [0memits the domain event [33m2ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:07.0558883Z [33m[warn][0m slow query detected (208ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:07.4873089Z [32m ✓[0m src/orders/state.test.ts[2m > [0mrules[2m > [0mhandles concurrent updates [33m24ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:07.8088484Z [32m ✓[0m src/orders/state.test.ts[2m > [0munit[2m > [0mhandles empty input [33m19ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:08.1107120Z [32m ✓[0m src/orders/state.test.ts[2m > [0mrules[2m > [0mhandles concurrent updates [33m13ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:08.3892717Z [90mstdout[0m | src/orders/state.test.ts > rounds to cents
+test (20.x)	Unit tests	2026-12-21T09:18:08.7372866Z [32m ✓[0m src/orders/state.test.ts[2m > [0mrules[2m > [0mhandles empty input [33m12ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:09.0613176Z [32m ✓[0m src/orders/state.test.ts[2m > [0munit[2m > [0mserializes to JSON [33m11ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:09.4233032Z [32m ✓[0m src/orders/state.test.ts[2m > [0mrules[2m > [0memits the domain event [33m2ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:09.6697640Z [32m ✓[0m src/orders/state.test.ts[2m > [0mrules[2m > [0mfalls back to defaults [33m12ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:09.9301251Z [32m ✓[0m src/orders/state.test.ts[2m > [0mflow[2m > [0mhandles concurrent updates [33m1ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:10.2913901Z [33m[warn][0m slow query detected (458ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:10.5005988Z [90m[cache][0m redis miss for key tenant:37:config
+test (20.x)	Unit tests	2026-12-21T09:18:10.8364789Z [32m ✓[0m src/orders/state.test.ts[2m > [0mflow[2m > [0mserializes to JSON [33m33ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:10.9282735Z [90mstdout[0m | src/orders/state.test.ts > handles concurrent updates
+test (20.x)	Unit tests	2026-12-21T09:18:11.0469726Z [32m ✓[0m src/orders/state.test.ts[2m > [0mrules[2m > [0mrounds to cents [33m32ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:11.1667092Z [32m ✓[0m src/orders/state.test.ts[2m > [0mrules[2m > [0mrounds to cents [33m40ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:11.5005689Z [32m ✓[0m src/orders/state.test.ts[2m > [0munit[2m > [0memits the domain event [33m39ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:11.7576816Z [32m ✓[0m src/orders/state.test.ts[2m > [0munit[2m > [0mfalls back to defaults [33m13ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:11.8498211Z [33m[warn][0m slow query detected (427ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:12.1993403Z [32m ✓[0m src/orders/state.test.ts[2m > [0mrules[2m > [0mis idempotent [33m12ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:12.3179018Z [32m ✓[0m src/orders/state.test.ts[2m > [0munit[2m > [0mhandles empty input [33m41ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:12.5571464Z [32m ✓[0m src/orders/state.test.ts[2m > [0munit[2m > [0mis idempotent [33m11ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:12.7939506Z [90mstdout[0m | src/orders/state.test.ts > respects the tenant config
+test (20.x)	Unit tests	2026-12-21T09:18:13.1089865Z [32m ✓[0m src/orders/state.test.ts[2m > [0munit[2m > [0mrejects invalid ids [33m40ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:13.5078679Z [90m[cache][0m redis miss for key tenant:17:config
+test (20.x)	Unit tests	2026-12-21T09:18:13.9404114Z [32m ✓[0m src/orders/state.test.ts[2m > [0mflow[2m > [0mfalls back to defaults [33m15ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:14.2708733Z [32m ✓[0m src/orders/state.test.ts[2m > [0munit[2m > [0mrejects invalid ids [33m21ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:14.4446548Z [32m ✓[0m src/orders/state.test.ts[2m > [0munit[2m > [0mserializes to JSON [33m27ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:14.6222991Z [32m ✓[0m src/orders/state.test.ts[2m > [0munit[2m > [0mis idempotent [33m9ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:14.7828146Z [32m ✓[0m src/orders/state.test.ts[2m > [0mflow[2m > [0memits the domain event [33m23ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:14.9525131Z [90m[cache][0m redis miss for key tenant:31:config
+test (20.x)	Unit tests	2026-12-21T09:18:15.3036829Z [32m ✓[0m src/orders/state.test.ts[2m > [0mflow[2m > [0mhandles empty input [33m13ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:15.6018097Z [32m ✓[0m src/orders/state.test.ts[2m > [0mflow[2m > [0memits the domain event [33m3ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:16.0211511Z [32m ✓[0m src/orders/state.test.ts[2m > [0mflow[2m > [0mrespects the tenant config [33m24ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:16.4118306Z [32m ✓[0m src/orders/state.test.ts[2m > [0munit[2m > [0mhandles empty input [33m17ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:16.5852757Z [32m ✓[0m src/orders/state.test.ts[2m > [0mrules[2m > [0mreturns the expected value [33m32ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:17.0027144Z [90m[cache][0m redis miss for key tenant:33:config
+test (20.x)	Unit tests	2026-12-21T09:18:17.3999290Z [32m ✓[0m src/orders/state.test.ts[2m > [0mflow[2m > [0mrounds to cents [33m33ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:17.5806054Z [90mstdout[0m | src/orders/state.test.ts > falls back to defaults
+test (20.x)	Unit tests	2026-12-21T09:18:17.7556895Z [33m[warn][0m slow query detected (413ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:18.1593226Z [32m ✓[0m src/orders/state.test.ts[2m > [0mflow[2m > [0mrejects invalid ids [33m32ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:18.4329288Z [90mstdout[0m | src/orders/state.test.ts > rejects invalid ids
+test (20.x)	Unit tests	2026-12-21T09:18:18.5193357Z [32m ✓[0m src/orders/state.test.ts[2m > [0mrules[2m > [0mhandles empty input [33m20ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:18.9688363Z [90mstdout[0m | src/orders/state.test.ts > returns the expected value
+test (20.x)	Unit tests	2026-12-21T09:18:19.1824888Z [32m ✓[0m src/cart/cart.test.ts[2m > [0mrules[2m > [0mserializes to JSON [33m14ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:19.3135618Z [32m ✓[0m src/cart/cart.test.ts[2m > [0mrules[2m > [0mfalls back to defaults [33m3ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:19.7148364Z [32m ✓[0m src/cart/cart.test.ts[2m > [0munit[2m > [0mrejects invalid ids [33m37ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:19.9842974Z [90m[cache][0m redis miss for key tenant:19:config
+test (20.x)	Unit tests	2026-12-21T09:18:20.2361304Z [32m ✓[0m src/cart/cart.test.ts[2m > [0munit[2m > [0mhandles empty input [33m6ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:20.5801717Z [32m ✓[0m src/cart/cart.test.ts[2m > [0munit[2m > [0mhandles concurrent updates [33m20ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:21.0175337Z [32m ✓[0m src/cart/cart.test.ts[2m > [0munit[2m > [0mrespects the tenant config [33m20ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:21.0791106Z [32m ✓[0m src/cart/cart.test.ts[2m > [0mflow[2m > [0mrespects the tenant config [33m14ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:21.3233871Z [32m ✓[0m src/cart/cart.test.ts[2m > [0mrules[2m > [0mrejects invalid ids [33m18ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:21.3906311Z [90mstdout[0m | src/cart/cart.test.ts > handles concurrent updates
+test (20.x)	Unit tests	2026-12-21T09:18:21.4413544Z [32m ✓[0m src/cart/cart.test.ts[2m > [0munit[2m > [0mhandles concurrent updates [33m9ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:21.8713048Z [32m ✓[0m src/cart/cart.test.ts[2m > [0mflow[2m > [0mhandles concurrent updates [33m5ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:22.0008453Z [32m ✓[0m src/cart/cart.test.ts[2m > [0munit[2m > [0mserializes to JSON [33m12ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:22.3517378Z [90mstdout[0m | src/cart/cart.test.ts > returns the expected value
+test (20.x)	Unit tests	2026-12-21T09:18:22.5515201Z [32m ✓[0m src/cart/cart.test.ts[2m > [0mflow[2m > [0mreturns the expected value [33m20ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:22.9432978Z [33m[warn][0m slow query detected (311ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:23.1008005Z [32m ✓[0m src/cart/cart.test.ts[2m > [0mflow[2m > [0mreturns the expected value [33m38ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:23.3644706Z [32m ✓[0m src/cart/cart.test.ts[2m > [0mrules[2m > [0mreturns the expected value [33m19ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:23.6541927Z [32m ✓[0m src/cart/cart.test.ts[2m > [0mflow[2m > [0memits the domain event [33m40ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:23.9122659Z [90mstdout[0m | src/cart/cart.test.ts > serializes to JSON
+test (20.x)	Unit tests	2026-12-21T09:18:23.9868934Z [32m ✓[0m src/cart/cart.test.ts[2m > [0munit[2m > [0mserializes to JSON [33m9ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:24.2911550Z [32m ✓[0m src/cart/cart.test.ts[2m > [0munit[2m > [0mrounds to cents [33m28ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:24.5738303Z [32m ✓[0m src/cart/cart.test.ts[2m > [0mrules[2m > [0memits the domain event [33m31ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:24.9148382Z [90mstdout[0m | src/cart/cart.test.ts > respects the tenant config
+test (20.x)	Unit tests	2026-12-21T09:18:25.2934759Z [32m ✓[0m src/cart/cart.test.ts[2m > [0munit[2m > [0mrounds to cents [33m17ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:25.5472464Z [33m[warn][0m slow query detected (327ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:25.7976075Z [32m ✓[0m src/cart/cart.test.ts[2m > [0munit[2m > [0mfalls back to defaults [33m41ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:25.9669843Z [32m ✓[0m src/cart/cart.test.ts[2m > [0munit[2m > [0mrounds to cents [33m3ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:26.2006874Z [90mstdout[0m | src/cart/cart.test.ts > serializes to JSON
+test (20.x)	Unit tests	2026-12-21T09:18:26.3997981Z [32m ✓[0m src/cart/cart.test.ts[2m > [0munit[2m > [0mrejects invalid ids [33m7ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:26.7271380Z [32m ✓[0m src/pricing/discount.test.ts[2m > [0mflow[2m > [0mfalls back to defaults [33m25ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:27.0526772Z [32m ✓[0m src/pricing/discount.test.ts[2m > [0mrules[2m > [0mrounds to cents [33m4ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:27.4252905Z [32m ✓[0m src/pricing/discount.test.ts[2m > [0mrules[2m > [0mhandles concurrent updates [33m25ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:27.5358770Z [32m ✓[0m src/pricing/discount.test.ts[2m > [0mflow[2m > [0mrespects the tenant config [33m9ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:27.6248541Z [32m ✓[0m src/pricing/discount.test.ts[2m > [0mrules[2m > [0mis idempotent [33m27ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:27.8679836Z [32m ✓[0m src/pricing/discount.test.ts[2m > [0munit[2m > [0memits the domain event [33m36ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:27.9438582Z [33m[warn][0m slow query detected (326ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:28.0274140Z [32m ✓[0m src/pricing/discount.test.ts[2m > [0mflow[2m > [0mrounds to cents [33m14ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:28.4696073Z [31m ×[0m src/pricing/discount.test.ts[2m > [0mdiscount rules[2m > [0mapplies a 10% coupon and rounds half-up to cents [2m24ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:28.7596732Z [31m   → expected 89.99 to be 90 // Object.is equality[0m
+test (20.x)	Unit tests	2026-12-21T09:18:29.1829179Z [32m ✓[0m src/pricing/discount.test.ts[2m > [0munit[2m > [0mis idempotent [33m21ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:29.6063877Z [32m ✓[0m src/pricing/discount.test.ts[2m > [0mflow[2m > [0mrespects the tenant config [33m24ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:30.0461209Z [32m ✓[0m src/pricing/discount.test.ts[2m > [0munit[2m > [0mrejects invalid ids [33m10ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:30.2665449Z [31m ×[0m src/pricing/discount.test.ts[2m > [0mdiscount rules[2m > [0mstacks a fixed coupon after the percentage discount [2m20ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:30.4765825Z [31m   → expected 74.99 to be 75 // Object.is equality[0m
+test (20.x)	Unit tests	2026-12-21T09:18:30.6769386Z [32m ✓[0m src/pricing/discount.test.ts[2m > [0mflow[2m > [0mhandles empty input [33m38ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:30.9141147Z [32m ✓[0m src/pricing/discount.test.ts[2m > [0munit[2m > [0mhandles concurrent updates [33m30ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:31.3273149Z [32m ✓[0m src/pricing/discount.test.ts[2m > [0mrules[2m > [0mrounds to cents [33m14ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:31.6671573Z [32m ✓[0m src/pricing/discount.test.ts[2m > [0mrules[2m > [0mrejects invalid ids [33m10ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:31.7706931Z [90mstdout[0m | src/pricing/discount.test.ts > respects the tenant config
+test (20.x)	Unit tests	2026-12-21T09:18:32.1798789Z [33m[warn][0m slow query detected (203ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:32.5807428Z [32m ✓[0m src/users/session.test.ts[2m > [0munit[2m > [0mserializes to JSON [33m41ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:33.0222003Z [32m ✓[0m src/users/session.test.ts[2m > [0mrules[2m > [0mhandles empty input [33m14ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:33.1232271Z [90mstdout[0m | src/users/session.test.ts > handles concurrent updates
+test (20.x)	Unit tests	2026-12-21T09:18:33.3954357Z [32m ✓[0m src/users/session.test.ts[2m > [0mflow[2m > [0mrejects invalid ids [33m19ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:33.8366936Z [90m[cache][0m redis miss for key tenant:33:config
+test (20.x)	Unit tests	2026-12-21T09:18:33.9787261Z [32m ✓[0m src/users/session.test.ts[2m > [0mrules[2m > [0mfalls back to defaults [33m8ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:34.2854244Z [32m ✓[0m src/users/session.test.ts[2m > [0mflow[2m > [0mrespects the tenant config [33m10ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:34.4061832Z [32m ✓[0m src/users/session.test.ts[2m > [0mflow[2m > [0mfalls back to defaults [33m32ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:34.8525860Z [32m ✓[0m src/users/session.test.ts[2m > [0munit[2m > [0mrounds to cents [33m16ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:35.0652140Z [32m ✓[0m src/users/session.test.ts[2m > [0mflow[2m > [0memits the domain event [33m37ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:35.2045043Z [90mstdout[0m | src/users/session.test.ts > rounds to cents
+test (20.x)	Unit tests	2026-12-21T09:18:35.6047119Z [32m ✓[0m src/users/session.test.ts[2m > [0munit[2m > [0mserializes to JSON [33m3ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:35.9267954Z [32m ✓[0m src/users/session.test.ts[2m > [0munit[2m > [0mis idempotent [33m28ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:36.0288957Z [90mstdout[0m | src/users/session.test.ts > returns the expected value
+test (20.x)	Unit tests	2026-12-21T09:18:36.1718017Z [90m[cache][0m redis miss for key tenant:22:config
+test (20.x)	Unit tests	2026-12-21T09:18:36.3797693Z [32m ✓[0m src/users/session.test.ts[2m > [0mflow[2m > [0mserializes to JSON [33m2ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:36.7128691Z [32m ✓[0m src/users/session.test.ts[2m > [0munit[2m > [0mreturns the expected value [33m38ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:37.1138865Z [33m[warn][0m slow query detected (209ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:37.3662156Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0mflow[2m > [0mfalls back to defaults [33m16ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:37.5229903Z [90m[cache][0m redis miss for key tenant:41:config
+test (20.x)	Unit tests	2026-12-21T09:18:37.7222363Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0mrules[2m > [0mis idempotent [33m33ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:38.0573069Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0mflow[2m > [0mrespects the tenant config [33m40ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:38.2954990Z [90mstdout[0m | src/inventory/stock.test.ts > rounds to cents
+test (20.x)	Unit tests	2026-12-21T09:18:38.3512225Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0mrules[2m > [0mserializes to JSON [33m29ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:38.7929992Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0mflow[2m > [0mreturns the expected value [33m30ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:39.1941212Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0mrules[2m > [0mrespects the tenant config [33m11ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:39.5329511Z [90mstdout[0m | src/inventory/stock.test.ts > rounds to cents
+test (20.x)	Unit tests	2026-12-21T09:18:39.6682264Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0munit[2m > [0memits the domain event [33m29ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:40.0794699Z [90m[cache][0m redis miss for key tenant:28:config
+test (20.x)	Unit tests	2026-12-21T09:18:40.1323553Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0munit[2m > [0mreturns the expected value [33m2ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:40.5732321Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0munit[2m > [0mhandles concurrent updates [33m1ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:40.7233787Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0munit[2m > [0memits the domain event [33m30ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:41.1102464Z [90mstdout[0m | src/inventory/stock.test.ts > rejects invalid ids
+test (20.x)	Unit tests	2026-12-21T09:18:41.4383960Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0munit[2m > [0mhandles concurrent updates [33m13ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:41.5202344Z [33m[warn][0m slow query detected (368ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:41.8802735Z [90m[cache][0m redis miss for key tenant:46:config
+test (20.x)	Unit tests	2026-12-21T09:18:42.0795423Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0mflow[2m > [0mhandles empty input [33m4ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:42.3263875Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0mrules[2m > [0mrounds to cents [33m18ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:42.3786226Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0mrules[2m > [0mrejects invalid ids [33m37ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:42.4412231Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0mrules[2m > [0mrejects invalid ids [33m32ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:42.6783912Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0mrules[2m > [0mrespects the tenant config [33m25ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:42.9285932Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0mflow[2m > [0mserializes to JSON [33m36ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:43.0203148Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0munit[2m > [0mrounds to cents [33m40ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:43.3395212Z [32m ✓[0m src/inventory/stock.test.ts[2m > [0mflow[2m > [0memits the domain event [33m5ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:43.5981216Z [90mstdout[0m | src/inventory/stock.test.ts > returns the expected value
+test (20.x)	Unit tests	2026-12-21T09:18:44.0382961Z [32m ✓[0m src/payments/intent.test.ts[2m > [0munit[2m > [0mreturns the expected value [33m17ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:44.3622687Z [32m ✓[0m src/payments/intent.test.ts[2m > [0munit[2m > [0mrounds to cents [33m39ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:44.4303939Z [33m[warn][0m slow query detected (367ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:44.7979493Z [32m ✓[0m src/payments/intent.test.ts[2m > [0mrules[2m > [0memits the domain event [33m32ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:44.8947296Z [33m[warn][0m slow query detected (208ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:45.0392558Z [32m ✓[0m src/payments/intent.test.ts[2m > [0munit[2m > [0mreturns the expected value [33m15ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:45.2269511Z [32m ✓[0m src/payments/intent.test.ts[2m > [0mrules[2m > [0memits the domain event [33m21ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:45.3006333Z [32m ✓[0m src/payments/intent.test.ts[2m > [0munit[2m > [0mrounds to cents [33m7ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:45.5192873Z [90mstdout[0m | src/payments/intent.test.ts > emits the domain event
+test (20.x)	Unit tests	2026-12-21T09:18:45.9211414Z [32m ✓[0m src/payments/intent.test.ts[2m > [0mflow[2m > [0mhandles empty input [33m33ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:46.0413362Z [33m[warn][0m slow query detected (415ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:46.4518107Z [32m ✓[0m src/payments/intent.test.ts[2m > [0munit[2m > [0mhandles empty input [33m38ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:46.6125798Z [33m[warn][0m slow query detected (237ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:46.9966567Z [32m ✓[0m src/payments/intent.test.ts[2m > [0munit[2m > [0mrejects invalid ids [33m9ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:47.3457118Z [32m ✓[0m src/payments/intent.test.ts[2m > [0munit[2m > [0mis idempotent [33m18ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:47.5531486Z [32m ✓[0m src/payments/intent.test.ts[2m > [0munit[2m > [0mhandles empty input [33m23ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:47.6124928Z [33m[warn][0m slow query detected (428ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:47.7655008Z [32m ✓[0m src/payments/intent.test.ts[2m > [0mflow[2m > [0mrounds to cents [33m2ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:48.1485536Z [90mstdout[0m | src/payments/intent.test.ts > handles concurrent updates
+test (20.x)	Unit tests	2026-12-21T09:18:48.3566820Z [33m[warn][0m slow query detected (208ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:48.4166495Z [90m[cache][0m redis miss for key tenant:40:config
+test (20.x)	Unit tests	2026-12-21T09:18:48.7554664Z [32m ✓[0m src/payments/intent.test.ts[2m > [0munit[2m > [0memits the domain event [33m41ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:49.0261085Z [32m ✓[0m src/payments/intent.test.ts[2m > [0mflow[2m > [0mhandles empty input [33m29ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:49.3654588Z [32m ✓[0m src/payments/intent.test.ts[2m > [0mrules[2m > [0mreturns the expected value [33m6ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:49.6066013Z [32m ✓[0m src/payments/intent.test.ts[2m > [0munit[2m > [0mrejects invalid ids [33m29ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:49.7992636Z [90mstdout[0m | src/payments/intent.test.ts > rejects invalid ids
+test (20.x)	Unit tests	2026-12-21T09:18:50.1099515Z [33m[warn][0m slow query detected (333ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:50.5236693Z [32m ✓[0m src/payments/intent.test.ts[2m > [0mflow[2m > [0mserializes to JSON [33m17ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:50.9339797Z [32m ✓[0m src/payments/intent.test.ts[2m > [0munit[2m > [0mhandles empty input [33m38ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:51.2254476Z [90m[cache][0m redis miss for key tenant:10:config
+test (20.x)	Unit tests	2026-12-21T09:18:51.6077968Z [32m ✓[0m src/payments/intent.test.ts[2m > [0mrules[2m > [0memits the domain event [33m21ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:52.0316434Z [32m ✓[0m src/payments/intent.test.ts[2m > [0munit[2m > [0mreturns the expected value [33m3ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:52.3027174Z [90mstdout[0m | src/payments/intent.test.ts > handles empty input
+test (20.x)	Unit tests	2026-12-21T09:18:52.6352315Z [32m ✓[0m src/payments/intent.test.ts[2m > [0mrules[2m > [0mserializes to JSON [33m15ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:53.0039659Z [32m ✓[0m src/payments/intent.test.ts[2m > [0mrules[2m > [0memits the domain event [33m41ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:53.1022248Z [32m ✓[0m src/payments/intent.test.ts[2m > [0mflow[2m > [0mis idempotent [33m21ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:53.4553317Z [90mstdout[0m | src/payments/intent.test.ts > respects the tenant config
+test (20.x)	Unit tests	2026-12-21T09:18:53.5937917Z [32m ✓[0m src/payments/intent.test.ts[2m > [0mflow[2m > [0mrounds to cents [33m9ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:54.0008687Z [32m ✓[0m src/payments/intent.test.ts[2m > [0mrules[2m > [0mhandles concurrent updates [33m5ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:54.1954753Z [33m[warn][0m slow query detected (223ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:54.2882918Z [32m ✓[0m src/payments/intent.test.ts[2m > [0mrules[2m > [0mrounds to cents [33m14ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:54.4114972Z [90mstdout[0m | src/payments/intent.test.ts > rounds to cents
+test (20.x)	Unit tests	2026-12-21T09:18:54.6613304Z [32m ✓[0m src/payments/intent.test.ts[2m > [0munit[2m > [0mfalls back to defaults [33m10ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:55.0809502Z [32m ✓[0m src/notify/email.test.ts[2m > [0mflow[2m > [0mhandles empty input [33m27ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:55.4333032Z [90mstdout[0m | src/notify/email.test.ts > rounds to cents
+test (20.x)	Unit tests	2026-12-21T09:18:55.5747360Z [32m ✓[0m src/notify/email.test.ts[2m > [0mrules[2m > [0mserializes to JSON [33m7ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:55.6285960Z [32m ✓[0m src/notify/email.test.ts[2m > [0mflow[2m > [0mrejects invalid ids [33m37ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:55.8177718Z [33m[warn][0m slow query detected (286ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:56.0112296Z [32m ✓[0m src/notify/email.test.ts[2m > [0munit[2m > [0mis idempotent [33m35ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:56.2201147Z [32m ✓[0m src/notify/email.test.ts[2m > [0mrules[2m > [0mreturns the expected value [33m13ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:56.4609720Z [33m[warn][0m slow query detected (345ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:56.7995078Z [32m ✓[0m src/notify/email.test.ts[2m > [0mrules[2m > [0mrounds to cents [33m8ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:57.1615327Z [32m ✓[0m src/notify/email.test.ts[2m > [0munit[2m > [0mserializes to JSON [33m28ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:57.5798232Z [90mstdout[0m | src/notify/email.test.ts > serializes to JSON
+test (20.x)	Unit tests	2026-12-21T09:18:57.6366126Z [32m ✓[0m src/notify/email.test.ts[2m > [0munit[2m > [0memits the domain event [33m10ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:57.9178273Z [32m ✓[0m src/notify/email.test.ts[2m > [0munit[2m > [0mfalls back to defaults [33m16ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:58.0152702Z [90m[cache][0m redis miss for key tenant:25:config
+test (20.x)	Unit tests	2026-12-21T09:18:58.0916017Z [32m ✓[0m src/api/routes.test.ts[2m > [0mflow[2m > [0mreturns the expected value [33m19ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:58.1497732Z [32m ✓[0m src/api/routes.test.ts[2m > [0munit[2m > [0mserializes to JSON [33m22ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:58.2154650Z [32m ✓[0m src/api/routes.test.ts[2m > [0mflow[2m > [0mfalls back to defaults [33m39ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:58.3668692Z [90mstdout[0m | src/api/routes.test.ts > emits the domain event
+test (20.x)	Unit tests	2026-12-21T09:18:58.7069881Z [90m[cache][0m redis miss for key tenant:12:config
+test (20.x)	Unit tests	2026-12-21T09:18:58.9465199Z [32m ✓[0m src/api/routes.test.ts[2m > [0mflow[2m > [0mrejects invalid ids [33m6ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:59.0539322Z [33m[warn][0m slow query detected (401ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:18:59.2002103Z [32m ✓[0m src/api/routes.test.ts[2m > [0mrules[2m > [0mrounds to cents [33m35ms[0m
+test (20.x)	Unit tests	2026-12-21T09:18:59.4674879Z [90mstdout[0m | src/api/routes.test.ts > emits the domain event
+test (20.x)	Unit tests	2026-12-21T09:18:59.8311280Z [32m ✓[0m src/api/routes.test.ts[2m > [0mflow[2m > [0mhandles concurrent updates [33m12ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:00.1902147Z [90m[cache][0m redis miss for key tenant:37:config
+test (20.x)	Unit tests	2026-12-21T09:19:00.4377363Z [32m ✓[0m src/api/routes.test.ts[2m > [0munit[2m > [0mhandles concurrent updates [33m2ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:00.5943500Z [32m ✓[0m src/api/routes.test.ts[2m > [0munit[2m > [0mserializes to JSON [33m36ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:00.7691671Z [32m ✓[0m src/api/routes.test.ts[2m > [0mrules[2m > [0memits the domain event [33m8ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:00.9328550Z [32m ✓[0m src/api/routes.test.ts[2m > [0mrules[2m > [0memits the domain event [33m11ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:01.1963690Z [90mstdout[0m | src/api/routes.test.ts > rejects invalid ids
+test (20.x)	Unit tests	2026-12-21T09:19:01.3818180Z [32m ✓[0m src/api/routes.test.ts[2m > [0mflow[2m > [0mrejects invalid ids [33m18ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:01.5107947Z [32m ✓[0m src/api/routes.test.ts[2m > [0mflow[2m > [0mhandles empty input [33m16ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:01.5678445Z [90mstdout[0m | src/api/routes.test.ts > serializes to JSON
+test (20.x)	Unit tests	2026-12-21T09:19:01.8124443Z [32m ✓[0m src/api/routes.test.ts[2m > [0munit[2m > [0mrespects the tenant config [33m14ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:01.9847181Z [90mstdout[0m | src/api/routes.test.ts > returns the expected value
+test (20.x)	Unit tests	2026-12-21T09:19:02.0783101Z [32m ✓[0m src/api/routes.test.ts[2m > [0munit[2m > [0mfalls back to defaults [33m8ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:02.4013387Z [32m ✓[0m src/api/routes.test.ts[2m > [0munit[2m > [0mserializes to JSON [33m8ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:02.5846124Z [32m ✓[0m src/api/routes.test.ts[2m > [0mrules[2m > [0mhandles empty input [33m39ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:02.8409756Z [90m[cache][0m redis miss for key tenant:37:config
+test (20.x)	Unit tests	2026-12-21T09:19:03.1256444Z [32m ✓[0m src/api/routes.test.ts[2m > [0munit[2m > [0mhandles empty input [33m2ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:03.4318313Z [33m[warn][0m slow query detected (453ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:19:03.8383904Z [32m ✓[0m src/api/routes.test.ts[2m > [0munit[2m > [0mis idempotent [33m41ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:04.2531753Z [33m[warn][0m slow query detected (405ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:19:04.5165198Z [32m ✓[0m src/api/routes.test.ts[2m > [0mrules[2m > [0mhandles empty input [33m29ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:04.6508011Z [32m ✓[0m src/api/routes.test.ts[2m > [0mrules[2m > [0memits the domain event [33m33ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:04.8935627Z [32m ✓[0m src/api/routes.test.ts[2m > [0mflow[2m > [0memits the domain event [33m5ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:05.2557031Z [90m[cache][0m redis miss for key tenant:36:config
+test (20.x)	Unit tests	2026-12-21T09:19:05.3877251Z [32m ✓[0m src/api/routes.test.ts[2m > [0mrules[2m > [0mrespects the tenant config [33m4ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:05.4427150Z [90m[cache][0m redis miss for key tenant:40:config
+test (20.x)	Unit tests	2026-12-21T09:19:05.6451665Z [32m ✓[0m src/api/routes.test.ts[2m > [0munit[2m > [0mserializes to JSON [33m39ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:06.0721148Z [33m[warn][0m slow query detected (317ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:19:06.4794249Z [32m ✓[0m src/api/routes.test.ts[2m > [0mrules[2m > [0mfalls back to defaults [33m10ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:06.6449630Z [32m ✓[0m src/api/routes.test.ts[2m > [0mrules[2m > [0mreturns the expected value [33m41ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:07.0115755Z [33m[warn][0m slow query detected (256ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:19:07.3092961Z [90m[cache][0m redis miss for key tenant:44:config
+test (20.x)	Unit tests	2026-12-21T09:19:07.4814609Z [32m ✓[0m src/api/routes.test.ts[2m > [0mflow[2m > [0mrejects invalid ids [33m14ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:07.9226908Z [33m[warn][0m slow query detected (357ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:19:08.0491378Z [32m ✓[0m src/api/routes.test.ts[2m > [0munit[2m > [0mserializes to JSON [33m34ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:08.1865253Z [32m ✓[0m src/api/routes.test.ts[2m > [0munit[2m > [0mis idempotent [33m18ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:08.3328151Z [33m[warn][0m slow query detected (321ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:19:08.5962170Z [32m ✓[0m src/api/routes.test.ts[2m > [0mrules[2m > [0mserializes to JSON [33m25ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:08.9109233Z [90mstdout[0m | src/api/routes.test.ts > emits the domain event
+test (20.x)	Unit tests	2026-12-21T09:19:09.1929317Z [32m ✓[0m src/api/routes.test.ts[2m > [0mrules[2m > [0mis idempotent [33m8ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:09.5365630Z [32m ✓[0m src/api/routes.test.ts[2m > [0mflow[2m > [0mrespects the tenant config [33m24ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:09.9767058Z [33m[warn][0m slow query detected (346ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:19:10.0347450Z [32m ✓[0m src/api/routes.test.ts[2m > [0mrules[2m > [0mhandles concurrent updates [33m19ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:10.2611886Z [33m[warn][0m slow query detected (442ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:19:10.3232987Z [32m ✓[0m src/api/routes.test.ts[2m > [0mrules[2m > [0mfalls back to defaults [33m26ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:10.6556261Z [32m ✓[0m src/api/routes.test.ts[2m > [0mrules[2m > [0mhandles empty input [33m3ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:10.9455210Z [33m[warn][0m slow query detected (482ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:19:11.2864227Z [32m ✓[0m src/api/routes.test.ts[2m > [0mflow[2m > [0mrespects the tenant config [33m36ms[0m
+test (20.x)	Unit tests	2026-12-21T09:19:11.4456696Z [33m[warn][0m slow query detected (282ms): SELECT * FROM orders WHERE tenant_id = $1
+test (20.x)	Unit tests	2026-12-21T09:19:11.8812675Z [90mcoverage[0m 10%[90mcoverage[0m 55%[90mcoverage[0m 100%
+test (20.x)	Unit tests	2026-12-21T09:19:12.2461688Z 
+test (20.x)	Unit tests	2026-12-21T09:19:12.3311951Z [31m⎯⎯⎯⎯⎯⎯⎯[0m[1;31m Failed Tests 2 [0m[31m⎯⎯⎯⎯⎯⎯⎯[0m
+test (20.x)	Unit tests	2026-12-21T09:19:12.7271081Z 
+test (20.x)	Unit tests	2026-12-21T09:19:12.8501861Z [41;1m FAIL [0m src/pricing/discount.test.ts[2m > [0mdiscount rules[2m > [0mapplies a 10% coupon and rounds half-up to cents
+test (20.x)	Unit tests	2026-12-21T09:19:12.9764959Z [31;1mAssertionError[0m: expected 89.99 to be 90 // Object.is equality
+test (20.x)	Unit tests	2026-12-21T09:19:13.3771222Z 
+test (20.x)	Unit tests	2026-12-21T09:19:13.5714412Z - Expected
+test (20.x)	Unit tests	2026-12-21T09:19:13.7374241Z + Received
+test (20.x)	Unit tests	2026-12-21T09:19:14.1228067Z 
+test (20.x)	Unit tests	2026-12-21T09:19:14.3137149Z [32m- 90[0m
+test (20.x)	Unit tests	2026-12-21T09:19:14.4155317Z [31m+ 89.99[0m
+test (20.x)	Unit tests	2026-12-21T09:19:14.6896953Z 
+test (20.x)	Unit tests	2026-12-21T09:19:14.8121012Z [36m ❯ [0msrc/pricing/discount.test.ts:42:28
+test (20.x)	Unit tests	2026-12-21T09:19:14.8727599Z     [90m 40| [0m    const total = applyCoupon(cart, { code: 'SAVE10', percent: 10 });
+test (20.x)	Unit tests	2026-12-21T09:19:15.2288438Z     [90m 41| [0m
+test (20.x)	Unit tests	2026-12-21T09:19:15.6041054Z     [90m 42| [0m    expect(total).toBe(90);
+test (20.x)	Unit tests	2026-12-21T09:19:15.9437311Z     [90m   | [0m                           [31m^[0m
+test (20.x)	Unit tests	2026-12-21T09:19:16.2867180Z     [90m 43| [0m  });
+test (20.x)	Unit tests	2026-12-21T09:19:16.6834873Z     [90m 44| [0m
+test (20.x)	Unit tests	2026-12-21T09:19:16.9323839Z [90m ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[0m
+test (20.x)	Unit tests	2026-12-21T09:19:17.1333262Z 
+test (20.x)	Unit tests	2026-12-21T09:19:17.3166530Z [41;1m FAIL [0m src/pricing/discount.test.ts[2m > [0mdiscount rules[2m > [0mstacks a fixed coupon after the percentage discount
+test (20.x)	Unit tests	2026-12-21T09:19:17.7161867Z [31;1mAssertionError[0m: expected 74.99 to be 75 // Object.is equality
+test (20.x)	Unit tests	2026-12-21T09:19:18.0026352Z 
+test (20.x)	Unit tests	2026-12-21T09:19:18.0532032Z - Expected
+test (20.x)	Unit tests	2026-12-21T09:19:18.3711204Z + Received
+test (20.x)	Unit tests	2026-12-21T09:19:18.4825469Z 
+test (20.x)	Unit tests	2026-12-21T09:19:18.8619955Z [32m- 75[0m
+test (20.x)	Unit tests	2026-12-21T09:19:19.2386964Z [31m+ 74.99[0m
+test (20.x)	Unit tests	2026-12-21T09:19:19.3272839Z 
+test (20.x)	Unit tests	2026-12-21T09:19:19.7581296Z [36m ❯ [0msrc/pricing/discount.test.ts:58:28
+test (20.x)	Unit tests	2026-12-21T09:19:20.1218469Z     [90m 56| [0m    const total = applyCoupon(applyCoupon(cart, pct10), { code: 'MINUS5', amount: 5 });
+test (20.x)	Unit tests	2026-12-21T09:19:20.4648936Z     [90m 57| [0m
+test (20.x)	Unit tests	2026-12-21T09:19:20.5333025Z     [90m 58| [0m    expect(total).toBe(75);
+test (20.x)	Unit tests	2026-12-21T09:19:20.6515537Z     [90m   | [0m                           [31m^[0m
+test (20.x)	Unit tests	2026-12-21T09:19:20.8879534Z     [90m 59| [0m  });
+test (20.x)	Unit tests	2026-12-21T09:19:20.9457417Z [90m ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[0m
+test (20.x)	Unit tests	2026-12-21T09:19:21.1791090Z 
+test (20.x)	Unit tests	2026-12-21T09:19:21.2981221Z [33mstderr[0m | src/pricing/discount.test.ts
+test (20.x)	Unit tests	2026-12-21T09:19:21.6252100Z Error: rounding mismatch while finalizing order
+test (20.x)	Unit tests	2026-12-21T09:19:21.7905348Z     at finalizeOrder (/home/runner/work/checkout-service/checkout-service/src/orders/finalize.ts:31:11)
+test (20.x)	Unit tests	2026-12-21T09:19:22.0816440Z     at applyCoupon (/home/runner/work/checkout-service/checkout-service/src/pricing/rules.ts:88:18)
+test (20.x)	Unit tests	2026-12-21T09:19:22.1535479Z     at /home/runner/work/checkout-service/checkout-service/node_modules/@vitest/runner/dist/index.js:145:14
+test (20.x)	Unit tests	2026-12-21T09:19:22.5082727Z     at runTest (/home/runner/work/checkout-service/checkout-service/node_modules/@vitest/runner/dist/index.js:812:17)
+test (20.x)	Unit tests	2026-12-21T09:19:22.9085234Z     at runSuite (/home/runner/work/checkout-service/checkout-service/node_modules/@vitest/runner/dist/index.js:933:15)
+test (20.x)	Unit tests	2026-12-21T09:19:23.1976023Z     at runFiles (/home/runner/work/checkout-service/checkout-service/node_modules/@vitest/runner/dist/index.js:991:5)
+test (20.x)	Unit tests	2026-12-21T09:19:23.5397045Z     at processTicksAndRejections (node:internal/process/task_queues:95:5)
+test (20.x)	Unit tests	2026-12-21T09:19:23.6351630Z     at ModuleJob.run (node:internal/modules/esm/module_job:263:25)
+test (20.x)	Unit tests	2026-12-21T09:19:23.7362963Z 
+test (20.x)	Unit tests	2026-12-21T09:19:23.9652156Z [2m Test Files [0m [1;31m1 failed[0m[2m | [0m[1;32m9 passed[0m[90m (10)[0m
+test (20.x)	Unit tests	2026-12-21T09:19:24.1887579Z [2m      Tests [0m [1;31m2 failed[0m[2m | [0m[1;32m211 passed[0m[90m (213)[0m
+test (20.x)	Unit tests	2026-12-21T09:19:24.6035970Z [2m   Start at [0m 09:15:41
+test (20.x)	Unit tests	2026-12-21T09:19:24.7875767Z [2m   Duration [0m 12.84s[90m (transform 1.92s, setup 0ms, collect 4.11s, tests 3.02s, environment 3ms, prepare 1.41s)[0m
+test (20.x)	Unit tests	2026-12-21T09:19:25.0594792Z 
+test (20.x)	Unit tests	2026-12-21T09:19:25.2692891Z % Coverage report from v8
+test (20.x)	Unit tests	2026-12-21T09:19:25.7126864Z -------------------|---------|----------|---------|---------|
+test (20.x)	Unit tests	2026-12-21T09:19:25.7961735Z File               | % Stmts | % Branch | % Funcs | % Lines |
+test (20.x)	Unit tests	2026-12-21T09:19:25.9108917Z -------------------|---------|----------|---------|---------|
+test (20.x)	Unit tests	2026-12-21T09:19:26.0364196Z All files          |   81.42 |    74.10 |   79.55 |   81.42 |
+test (20.x)	Unit tests	2026-12-21T09:19:26.0866089Z  pricing           |   76.19 |    66.67 |   71.43 |   76.19 |
+test (20.x)	Unit tests	2026-12-21T09:19:26.2295467Z -------------------|---------|----------|---------|---------|
+test (20.x)	Unit tests	2026-12-21T09:19:26.3173855Z ##[error]AssertionError: expected 89.99 to be 90 // Object.is equality
+test (20.x)	Unit tests	2026-12-21T09:19:26.3765043Z ##[error]Process completed with exit code 1.
+test (20.x)	Post Setup Node	2026-12-21T09:19:26.8208725Z Post job cleanup.
+test (20.x)	Post Checkout	2026-12-21T09:19:27.0702640Z Post job cleanup.
+test (20.x)	Complete job	2026-12-21T09:19:27.4439800Z Cleaning up orphan processes

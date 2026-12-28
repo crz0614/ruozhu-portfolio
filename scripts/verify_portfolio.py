@@ -7,6 +7,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
+DEMO = ROOT / "failpack-demo" / "index.html"
 CANONICAL_REPOS = {
     "remote-gig-desk-vercel",
     "ruozhu-deploy-doctor",
@@ -14,6 +15,8 @@ CANONICAL_REPOS = {
     "ai-freelance-workbench",
     "multilingual-support-copilot",
     "marketplace-payment-loop",
+    "failpack",
+    "wt-slot",
 }
 
 
@@ -29,28 +32,49 @@ class Links(HTMLParser):
             self.values.append(values[key] or "")
 
 
-def main() -> None:
-    source = INDEX.read_text(encoding="utf-8")
-    lowered = source.lower()
-    forbidden = ("open demo · 打开演示", "stores sample activity locally", "six bilingual product demos")
-    for phrase in forbidden:
-        assert phrase not in lowered, f"browser-only demo claim returned: {phrase}"
-
+def collect_links(path: Path) -> tuple[str, list[str]]:
+    source = path.read_text(encoding="utf-8")
     parser = Links()
     parser.feed(source)
+    return source, parser.values
+
+
+def resolve_local(page: Path, link: str) -> Path:
+    clean = link.split("#", 1)[0].split("?", 1)[0]
+    if clean.endswith("/"):
+        clean = clean + "index.html"
+    return (page.parent / clean).resolve()
+
+
+def main() -> None:
+    assert DEMO.exists(), "failpack playground page is missing"
+    pages = [INDEX, DEMO]
     github_repos: set[str] = set()
-    for link in parser.values:
-        parsed = urlparse(link)
-        if parsed.scheme in {"http", "https", "mailto"} or link.startswith("#"):
-            if parsed.netloc == "github.com" and parsed.path.startswith("/crz0614/"):
-                github_repos.add(parsed.path.strip("/").split("/")[1])
-            continue
-        target = ROOT / link.split("#", 1)[0].split("?", 1)[0]
-        assert target.exists(), f"broken local link: {link}"
+    link_count = 0
+    forbidden = ("open demo · 打开演示", "stores sample activity locally", "six bilingual product demos")
+
+    for page in pages:
+        source, links = collect_links(page)
+        lowered = source.lower()
+        for phrase in forbidden:
+            assert phrase not in lowered, f"browser-only demo claim returned: {phrase}"
+        if page == INDEX:
+            assert "failpack-demo/" in source, "homepage must link the failpack playground"
+            assert "github.com/crz0614/failpack" in source
+            assert "github.com/crz0614/wt-slot" in source
+        link_count += len(links)
+        for link in links:
+            parsed = urlparse(link)
+            if parsed.scheme in {"http", "https", "mailto"} or link.startswith("#"):
+                if parsed.netloc == "github.com" and parsed.path.startswith("/crz0614/"):
+                    github_repos.add(parsed.path.strip("/").split("/")[1])
+                continue
+            target = resolve_local(page, link)
+            assert target.exists(), f"broken local link on {page.relative_to(ROOT)}: {link}"
 
     missing = CANONICAL_REPOS - github_repos
     assert not missing, f"missing canonical repository links: {sorted(missing)}"
-    print(f"verified {len(parser.values)} links and {len(github_repos)} project repositories")
+    print(f"verified {link_count} links and {len(github_repos)} project repositories")
 
 
 if __name__ == "__main__":

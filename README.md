@@ -8,6 +8,8 @@ Public engineering profile focused on AI workflows, developer tooling, automatio
 
 | Project | What it demonstrates | Links |
 |---|---|---|
+| failpack | Zero-dependency Node.js CLI that compresses noisy CI logs into compact, secret-redacted debug packets for Claude Code and Cursor. Published benchmarks: Vitest 1,318 → 69 lines (~98.4% estimated token savings, fake `ghp_` token redacted); Docker 429 → 41 (~93.5%); Pytest 384 → 60 (~93.7%). 23/23 tests passing. | [Live playground](https://crz0614.github.io/ruozhu-portfolio/failpack-demo/) · [Source](https://github.com/crz0614/failpack) |
+| wt-slot | Zero-dependency Node.js CLI that isolates local ports, `.env.local` values and Docker Compose overrides across parallel git worktrees. 27/27 tests passing with real temporary git worktrees and live TCP port checks. | [Source](https://github.com/crz0614/wt-slot) |
 | Remote Gig Desk | Evidence-gated remote-work discovery, application execution and reply tracking | [Protected runtime (401 expected)](https://remote-gig-desk-vercel.vercel.app/) · [Source](https://github.com/crz0614/remote-gig-desk-vercel) |
 | Deploy Doctor | PostgreSQL queue, recoverable worker leases, disposable network-disabled Docker workspaces, Prometheus metrics and approval-gated fixes | [Protected control plane (401 expected)](https://ruozhu-deploy-doctor.lambdfefoazis.chatgpt.site) · [Source](https://github.com/crz0614/ruozhu-deploy-doctor) · [Worker milestone](https://github.com/crz0614/ruozhu-deploy-doctor/pull/3) |
 | Distributed Job Runner | Durable PostgreSQL execution, recovery, idempotency, authenticated rate limiting and Prometheus metrics | [Source](https://github.com/crz0614/distributed-job-runner) |
@@ -252,6 +254,8 @@ This portfolio is an index of inspectable engineering work, not a collection of 
 
 The former browser-only product mockups are intentionally excluded from the public portfolio. A project is listed only when its operational behavior is supported by a real backend, persistent storage, a third-party API, automated tests, or an explicit deployment boundary.
 
+The [`failpack-demo/`](failpack-demo/) playground is a client-side inspection surface for the published [failpack](https://github.com/crz0614/failpack) CLI. It vendors the same compaction and redaction modules, runs entirely in the browser, and does not present sample activity as a hosted product backend.
+
 The legacy `projects/` pages were removed from the published repository as well as the homepage. CI rejects any attempt to restore those browser-local mockups, so obsolete demo URLs cannot remain publicly accessible and contradict the evidence policy.
 
 原有的纯浏览器产品样例已从公开作品集中撤下。只有具备真实后端、持久化存储、第三方 API、自动化测试或明确部署边界的项目才会公开展示。
@@ -281,8 +285,8 @@ No database migration is needed; rollback restores the preceding checker.
 - **AI engineering:** structured generation, classification, translation and human approval flows
 - **Automation:** browser execution, APIs, resumable tasks and evidence-backed completion
 - **Backend:** typed APIs, PostgreSQL, queues, concurrency, retries and metrics
-- **Developer tooling:** deployment diagnosis, review-safe GitHub automation and explicit security boundaries
-- **Languages and platforms:** Python, C++, Rust, Go, TypeScript, Next.js, Playwright, Docker and cloud deployment
+- **Developer tooling:** CI log compaction, worktree isolation, deployment diagnosis, review-safe GitHub automation and explicit security boundaries
+- **Languages and platforms:** Python, C++, Rust, Go, TypeScript, Node.js, Next.js, Playwright, Docker and cloud deployment
 
 ## Evidence policy
 
