@@ -3,6 +3,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
+import re
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,6 +17,10 @@ COMMERCIAL_DEMOS = [
     ROOT / "lead-crm-desk" / "index.html",
     ROOT / "booking-checkout" / "index.html",
 ]
+EXTRA_PAGES = [
+    ROOT / "commerce-ops" / "index.html",
+    ROOT / "marketloop" / "index.html",
+]
 CANONICAL_REPOS = {
     "remote-gig-desk-vercel",
     "ruozhu-deploy-doctor",
@@ -25,7 +30,19 @@ CANONICAL_REPOS = {
     "marketplace-payment-loop",
     "failpack",
     "wt-slot",
+    "payout-reconciler",
+    "hookdiff",
 }
+CJK = re.compile(r"[\u3400-\u9fff]")
+ATTRIBUTION_MARKERS = (
+    "PROJECT INFO",
+    "Vesper Chen",
+    "Developer &amp; Maintainer of this",
+    "Contact: chenruozhu0614@gmail.com",
+    "mailto:chenruozhu0614@gmail.com",
+    "Designed &amp; Developed by Vesper Chen.",
+    "© 2026",
+)
 
 
 class Links(HTMLParser):
@@ -54,11 +71,23 @@ def resolve_local(page: Path, link: str) -> Path:
     return (page.parent / clean).resolve()
 
 
+def attribution_blocks(source: str) -> str:
+    chunks: list[str] = []
+    for pattern in (
+        r'<aside class="project-info[^"]*"[\s\S]*?</aside>',
+        r'<footer class="site-footer[^"]*"[\s\S]*?</footer>',
+    ):
+        chunks.extend(re.findall(pattern, source))
+    return "\n".join(chunks)
+
+
 def main() -> None:
     assert DEMO.exists(), "failpack playground page is missing"
     for demo in COMMERCIAL_DEMOS:
         assert demo.exists(), f"commercial demo page is missing: {demo.relative_to(ROOT)}"
-    pages = [INDEX, DEMO, *COMMERCIAL_DEMOS]
+    for extra in EXTRA_PAGES:
+        assert extra.exists(), f"published page is missing: {extra.relative_to(ROOT)}"
+    pages = [INDEX, DEMO, *COMMERCIAL_DEMOS, *EXTRA_PAGES]
     github_repos: set[str] = set()
     link_count = 0
     forbidden = ("open demo · 打开演示", "stores sample activity locally", "six bilingual product demos")
@@ -68,6 +97,12 @@ def main() -> None:
         lowered = source.lower()
         for phrase in forbidden:
             assert phrase not in lowered, f"browser-only demo claim returned: {phrase}"
+        for marker in ATTRIBUTION_MARKERS:
+            assert marker in source, f"missing attribution marker on {page.relative_to(ROOT)}: {marker}"
+        blocks = attribution_blocks(source)
+        assert blocks, f"missing PROJECT INFO card or footer on {page.relative_to(ROOT)}"
+        assert "Vesper Chen" in blocks, f"attribution must name Vesper Chen on {page.relative_to(ROOT)}"
+        assert not CJK.search(blocks), f"Chinese characters found in attribution on {page.relative_to(ROOT)}"
         if page == INDEX:
             assert "failpack-demo/" in source, "homepage must link the failpack playground"
             assert "ai-quote-portal/" in source, "homepage must link the quote portal demo"
@@ -78,6 +113,12 @@ def main() -> None:
             assert "booking-checkout/" in source, "homepage must link the booking checkout demo"
             assert "github.com/crz0614/failpack" in source
             assert "github.com/crz0614/wt-slot" in source
+            assert "https://crz0614.github.io/payout-reconciler/" in source
+            assert "https://github.com/crz0614/payout-reconciler" in source
+            assert "https://crz0614.github.io/hookdiff/" in source
+            assert "https://github.com/crz0614/hookdiff" in source
+            assert "Payout Reconciler" in source
+            assert "hookdiff" in source
         link_count += len(links)
         for link in links:
             parsed = urlparse(link)
