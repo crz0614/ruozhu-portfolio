@@ -1,0 +1,429 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.42kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:20-bookworm-slim
+#2 DONE 0.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 312B done
+#3 DONE 0.0s
+#4 [internal] load build context
+#4 transferring context: 38.21kB 0.0s done
+#4 DONE 0.0s
+
+#5 [deps 1/4] FROM docker.io/library/node:20-bookworm-slim@sha256:a548f0df73dcf03cb80e82fb2dc5e42acaa9c97db9247dc94a257dca673eeb90
+#5 sha256:6538e3a0869b5b555628e1b3afaea82d91820e180e99db59d67eacf9b661e6e6 15.16MB / 30.62MB 2.2s
+#5 sha256:8c43354838951c9d1945e6dda8dd70621d506f84ee10ef30e26de8d9a9505115 3.92MB / 7.59MB 2.4s
+#5 sha256:720a2ea99889a0ea36320561fe87fe403b7a736005f0fd864c3447d90ee75163 4.34MB / 5.30MB 2.6s
+#5 sha256:cf97b9e44397757f9defdd359402bc4ac60f5e73567b4dae784fdc125e0aa84d 5.05MB / 14.57MB 0.2s
+#5 sha256:a91ca8b51d2e5324f7f910c9429971a1581d5f6a330d3791b18c01ee751d0bbb 0.57MB / 5.45MB 2.6s
+#5 sha256:5e3067ad116c712e63ae7cb94194ccd78d92acd9e13cd540a3dc75a373b782d2 1.25MB / 1.55MB 0.2s
+#5 sha256:3b187c698e748c7999bdbbd661f239311bc422331dfa95a297cb4f8c7de68bf5 15.69MB / 29.47MB 0.1s
+#5 sha256:d91fd3b3395fb480977e17c0733fb7774db78c957782a3f6ab9cd42d6c34ecc9 1.00MB / 2.62MB 3.0s
+#5 sha256:a935532bdc2f63e95ed2460c77abea04fd772f8b69b9709c6391630e34eb2f62 0.63MB / 10.70MB 2.0s
+#5 sha256:a43282b3a46561567d57b581b5b95f4d71f2bc4e242760d6a678deac5a747292 3.56MB / 12.54MB 0.5s
+#5 sha256:253902f6ea7fd16d333b8e7a032ac025e073863ac521c2678cbc173e871b7120 5.78MB / 14.30MB 2.1s
+#5 sha256:497ed16d9e741334ca3b660d089f46c65b0a382e4b1e18bbd53f23660b42aaf6 0.15MB / 3.70MB 1.1s
+#5 extracting sha256:97502a825f1aca834c63f959dcf8ad23fa9771a365301f49617a3ec8ca92cbf6 0.0s done
+#5 extracting sha256:aa487f49e50303e5f6510e04d082246ce0cd25001770732de2c9eaa7a4a3ea8d 0.1s done
+#5 extracting sha256:6008b87517412461d9ea9855ede1cb7dcd936050c9d5757f49974b5096dacf56 0.2s done
+#5 extracting sha256:8fc53bdd3fe4687018e5ef3536ee6399e952e056e34f28e0f4b029fb24a8aa0f 0.3s done
+#5 extracting sha256:0d15a7d9f162afcee50ba827fdf979a897246fdea270af8409050d1dc0630674 0.4s done
+#5 extracting sha256:0b25f62f8f649666cd5c185d6530d23a79265833e4b8f5ad0c3f8ddcbd3c39f3 0.5s done
+#5 DONE 4.8s
+
+#6 [deps 2/4] WORKDIR /app
+#6 DONE 0.1s
+
+#7 [deps 3/4] COPY package.json package-lock.json ./
+#7 DONE 0.0s
+
+#8 [deps 4/4] RUN npm ci --omit=dev
+#8 14.7 npm http fetch GET 200 https://registry.npmjs.org/pino 120ms
+#8 17.7 npm http fetch GET 200 https://registry.npmjs.org/pino 120ms
+#8 6.0 npm http fetch GET 200 https://registry.npmjs.org/undici 120ms
+#8 11.5 npm http fetch GET 200 https://registry.npmjs.org/pg 120ms
+#8 2.3 npm http fetch GET 200 https://registry.npmjs.org/pino 120ms
+#8 9.6 npm http fetch GET 200 https://registry.npmjs.org/pg 120ms
+#8 11.9 npm http fetch GET 200 https://registry.npmjs.org/pino 120ms
+#8 13.3 npm http fetch GET 200 https://registry.npmjs.org/fastify 120ms
+#8 10.5 npm http fetch GET 200 https://registry.npmjs.org/zod 120ms
+#8 17.7 npm http fetch GET 200 https://registry.npmjs.org/undici 120ms
+#8 17.1 npm http fetch GET 200 https://registry.npmjs.org/pino 120ms
+#8 13.3 npm http fetch GET 200 https://registry.npmjs.org/pino 120ms
+#8 4.2 npm http fetch GET 200 https://registry.npmjs.org/pg 120ms
+#8 3.0 npm http fetch GET 200 https://registry.npmjs.org/pino 120ms
+#8 11.3 npm http fetch GET 200 https://registry.npmjs.org/undici 120ms
+#8 5.1 npm http fetch GET 200 https://registry.npmjs.org/pg 120ms
+#8 16.5 npm http fetch GET 200 https://registry.npmjs.org/zod 120ms
+#8 11.4 npm http fetch GET 200 https://registry.npmjs.org/pg 120ms
+#8 1.2 npm http fetch GET 200 https://registry.npmjs.org/fastify 120ms
+#8 7.6 npm http fetch GET 200 https://registry.npmjs.org/zod 120ms
+#8 15.2 npm http fetch GET 200 https://registry.npmjs.org/zod 120ms
+#8 14.9 npm http fetch GET 200 https://registry.npmjs.org/pino 120ms
+#8 0.8 npm http fetch GET 200 https://registry.npmjs.org/undici 120ms
+#8 2.9 npm http fetch GET 200 https://registry.npmjs.org/undici 120ms
+#8 5.0 npm http fetch GET 200 https://registry.npmjs.org/zod 120ms
+#8 16.6 npm http fetch GET 200 https://registry.npmjs.org/undici 120ms
+#8 19.4 npm http fetch GET 200 https://registry.npmjs.org/zod 120ms
+#8 12.3 npm http fetch GET 200 https://registry.npmjs.org/pg 120ms
+#8 19.3 npm http fetch GET 200 https://registry.npmjs.org/fastify 120ms
+#8 4.7 npm http fetch GET 200 https://registry.npmjs.org/zod 120ms
+#8 15.0 npm http fetch GET 200 https://registry.npmjs.org/undici 120ms
+#8 3.6 npm http fetch GET 200 https://registry.npmjs.org/pg 120ms
+#8 6.2 npm http fetch GET 200 https://registry.npmjs.org/fastify 120ms
+#8 19.1 npm http fetch GET 200 https://registry.npmjs.org/zod 120ms
+#8 15.4 npm http fetch GET 200 https://registry.npmjs.org/fastify 120ms
+#8 14.2 npm http fetch GET 200 https://registry.npmjs.org/fastify 120ms
+#8 18.7 npm http fetch GET 200 https://registry.npmjs.org/zod 120ms
+#8 11.9 npm http fetch GET 200 https://registry.npmjs.org/pino 120ms
+#8 8.4 npm http fetch GET 200 https://registry.npmjs.org/pino 120ms
+#8 18.4 npm http fetch GET 200 https://registry.npmjs.org/undici 120ms
+#8 17.0 npm http fetch GET 200 https://registry.npmjs.org/pg 120ms
+#8 12.6 npm http fetch GET 200 https://registry.npmjs.org/undici 120ms
+#8 14.0 npm http fetch GET 200 https://registry.npmjs.org/pg 120ms
+#8 13.5 npm http fetch GET 200 https://registry.npmjs.org/fastify 120ms
+#8 10.4 npm http fetch GET 200 https://registry.npmjs.org/zod 120ms
+#8 8.7 npm http fetch GET 200 https://registry.npmjs.org/pino 120ms
+#8 9.2 npm http fetch GET 200 https://registry.npmjs.org/fastify 120ms
+#8 5.1 npm http fetch GET 200 https://registry.npmjs.org/fastify 120ms
+#8 1.4 npm http fetch GET 200 https://registry.npmjs.org/pino 120ms
+#8 14.7 npm http fetch GET 200 https://registry.npmjs.org/pg 120ms
+#8 11.0 npm http fetch GET 200 https://registry.npmjs.org/fastify 120ms
+#8 13.7 npm http fetch GET 200 https://registry.npmjs.org/fastify 120ms
+#8 14.6 npm http fetch GET 200 https://registry.npmjs.org/pg 120ms
+#8 15.1 npm http fetch GET 200 https://registry.npmjs.org/zod 120ms
+#8 7.7 npm http fetch GET 200 https://registry.npmjs.org/undici 120ms
+#8 8.6 npm http fetch GET 200 https://registry.npmjs.org/fastify 120ms
+#8 1.9 npm http fetch GET 200 https://registry.npmjs.org/undici 120ms
+#8 12.5 npm http fetch GET 200 https://registry.npmjs.org/pino 120ms
+#8 10.2 npm http fetch GET 200 https://registry.npmjs.org/pino 120ms
+#8 15.9 npm http fetch GET 200 https://registry.npmjs.org/zod 120ms
+#8 21.3 
+#8 21.3 added 214 packages, and audited 215 packages in 21s
+#8 DONE 21.9s
+
+#9 [build 1/5] COPY tsconfig.json ./
+#9 DONE 0.0s
+
+#10 [build 2/5] COPY src ./src
+#10 DONE 0.1s
+
+#11 [build 3/5] RUN npm ci
+#5 6.0 npm timing idealTree:zod Completed in 0ms
+#6 7.0 npm timing idealTree:zod Completed in 26ms
+#7 15.8 npm timing idealTree:vite Completed in 11ms
+#8 15.0 npm timing idealTree:vite Completed in 22ms
+#9 2.4 npm timing idealTree:rollup Completed in 17ms
+#10 4.9 npm timing idealTree:vite Completed in 25ms
+#11 11.1 npm timing idealTree:rollup Completed in 24ms
+#5 12.3 npm timing idealTree:vite Completed in 6ms
+#6 5.2 npm timing idealTree:pino Completed in 13ms
+#7 11.9 npm timing idealTree:pino Completed in 4ms
+#8 19.3 npm timing idealTree:rollup Completed in 12ms
+#9 6.8 npm timing idealTree:pino Completed in 5ms
+#10 19.2 npm timing idealTree:zod Completed in 22ms
+#11 9.9 npm timing idealTree:vite Completed in 14ms
+#5 17.2 npm timing idealTree:pino Completed in 2ms
+#6 3.0 npm timing idealTree:pino Completed in 7ms
+#7 0.2 npm timing idealTree:zod Completed in 25ms
+#8 3.0 npm timing idealTree:zod Completed in 17ms
+#9 5.7 npm timing idealTree:pino Completed in 14ms
+#10 7.9 npm timing idealTree:pino Completed in 25ms
+#11 4.8 npm timing idealTree:rollup Completed in 16ms
+#5 19.3 npm timing idealTree:pino Completed in 28ms
+#6 9.5 npm timing idealTree:rollup Completed in 16ms
+#7 3.7 npm timing idealTree:vite Completed in 6ms
+#8 6.8 npm timing idealTree:rollup Completed in 0ms
+#9 7.0 npm timing idealTree:vite Completed in 12ms
+#10 18.9 npm timing idealTree:vite Completed in 28ms
+#11 4.6 npm timing idealTree:zod Completed in 2ms
+#5 11.5 npm timing idealTree:vite Completed in 29ms
+#6 8.5 npm timing idealTree:rollup Completed in 25ms
+#7 1.5 npm timing idealTree:rollup Completed in 1ms
+#8 17.0 npm timing idealTree:vite Completed in 7ms
+#9 19.4 npm timing idealTree:pino Completed in 8ms
+#10 9.6 npm timing idealTree:rollup Completed in 29ms
+#11 17.1 npm timing idealTree:vite Completed in 17ms
+#5 10.0 npm timing idealTree:pino Completed in 20ms
+#6 15.1 npm timing idealTree:zod Completed in 4ms
+#7 17.3 npm timing idealTree:rollup Completed in 18ms
+#8 3.4 npm timing idealTree:pino Completed in 14ms
+#9 13.9 npm timing idealTree:vite Completed in 18ms
+#10 4.5 npm timing idealTree:rollup Completed in 19ms
+#11 10.5 npm timing idealTree:vite Completed in 17ms
+#5 14.1 npm timing idealTree:rollup Completed in 14ms
+#6 19.7 npm timing idealTree:rollup Completed in 4ms
+#7 14.0 npm timing idealTree:pino Completed in 8ms
+#8 10.7 npm timing idealTree:zod Completed in 3ms
+#9 4.4 npm timing idealTree:rollup Completed in 27ms
+#10 3.7 npm timing idealTree:pino Completed in 12ms
+#11 19.4 npm timing idealTree:rollup Completed in 26ms
+#5 18.7 npm timing idealTree:vite Completed in 20ms
+#6 16.5 npm timing idealTree:zod Completed in 24ms
+#7 13.2 npm timing idealTree:vite Completed in 6ms
+#8 11.4 npm timing idealTree:zod Completed in 26ms
+#9 4.1 npm timing idealTree:pino Completed in 29ms
+#10 4.1 npm timing idealTree:vite Completed in 12ms
+#11 9.9 npm timing idealTree:rollup Completed in 9ms
+#5 18.5 npm timing idealTree:zod Completed in 13ms
+#6 6.8 npm timing idealTree:rollup Completed in 15ms
+#7 18.9 npm timing idealTree:vite Completed in 8ms
+#8 10.6 npm timing idealTree:vite Completed in 25ms
+#9 9.8 npm timing idealTree:zod Completed in 15ms
+#10 1.1 npm timing idealTree:vite Completed in 21ms
+#11 15.9 npm timing idealTree:pino Completed in 0ms
+#5 16.1 npm timing idealTree:vite Completed in 1ms
+#6 13.9 npm timing idealTree:zod Completed in 24ms
+#7 12.9 npm timing idealTree:vite Completed in 24ms
+#8 10.9 npm timing idealTree:rollup Completed in 22ms
+#9 8.5 npm timing idealTree:pino Completed in 11ms
+#10 12.4 npm timing idealTree:vite Completed in 9ms
+#11 2.1 npm timing idealTree:zod Completed in 10ms
+#5 14.0 npm timing idealTree:vite Completed in 2ms
+#6 7.9 npm timing idealTree:pino Completed in 16ms
+#7 19.4 npm timing idealTree:pino Completed in 23ms
+#8 16.4 npm timing idealTree:vite Completed in 3ms
+#9 18.0 npm timing idealTree:pino Completed in 5ms
+#10 9.9 npm timing idealTree:zod Completed in 14ms
+#11 1.6 npm timing idealTree:pino Completed in 24ms
+#5 8.2 npm timing idealTree:zod Completed in 3ms
+#6 1.2 npm timing idealTree:pino Completed in 28ms
+#7 5.4 npm timing idealTree:zod Completed in 28ms
+#8 1.7 npm timing idealTree:pino Completed in 4ms
+#9 14.0 npm timing idealTree:pino Completed in 9ms
+#10 6.4 npm timing idealTree:zod Completed in 15ms
+#11 16.8 npm timing idealTree:zod Completed in 8ms
+#5 15.6 npm timing idealTree:pino Completed in 17ms
+#6 4.5 npm timing idealTree:rollup Completed in 26ms
+#7 2.7 npm timing idealTree:zod Completed in 25ms
+#8 6.5 npm timing idealTree:vite Completed in 16ms
+#9 3.7 npm timing idealTree:pino Completed in 2ms
+#10 8.0 npm timing idealTree:vite Completed in 22ms
+#11 7.4 npm timing idealTree:vite Completed in 27ms
+#5 5.7 npm timing idealTree:vite Completed in 7ms
+#6 8.8 npm timing idealTree:rollup Completed in 11ms
+#7 6.7 npm timing idealTree:pino Completed in 10ms
+#8 9.1 npm timing idealTree:zod Completed in 18ms
+#9 11.3 npm timing idealTree:vite Completed in 20ms
+#10 8.5 npm timing idealTree:zod Completed in 11ms
+#11 18.8 npm timing idealTree:vite Completed in 19ms
+#5 4.6 npm timing idealTree:rollup Completed in 14ms
+#6 1.1 npm timing idealTree:zod Completed in 16ms
+#7 4.5 npm timing idealTree:pino Completed in 21ms
+#8 17.5 npm timing idealTree:zod Completed in 1ms
+#9 3.4 npm timing idealTree:rollup Completed in 3ms
+#10 19.5 npm timing idealTree:zod Completed in 5ms
+#11 7.9 npm timing idealTree:rollup Completed in 20ms
+#5 17.2 npm timing idealTree:zod Completed in 24ms
+#6 17.4 npm timing idealTree:rollup Completed in 20ms
+#7 16.8 npm timing idealTree:zod Completed in 12ms
+#8 1.1 npm timing idealTree:pino Completed in 6ms
+#9 8.7 npm timing idealTree:rollup Completed in 10ms
+#10 5.2 npm timing idealTree:rollup Completed in 24ms
+#11 4.4 npm timing idealTree:zod Completed in 19ms
+#5 3.5 npm timing idealTree:vite Completed in 4ms
+#6 7.0 npm timing idealTree:rollup Completed in 0ms
+#7 8.1 npm timing idealTree:rollup Completed in 9ms
+#8 10.5 npm timing idealTree:rollup Completed in 2ms
+#9 14.8 npm timing idealTree:rollup Completed in 23ms
+#10 19.0 npm timing idealTree:zod Completed in 23ms
+#11 4.5 npm timing idealTree:vite Completed in 23ms
+#5 0.4 npm timing idealTree:zod Completed in 25ms
+#6 18.6 npm timing idealTree:zod Completed in 10ms
+#7 6.7 npm timing idealTree:pino Completed in 18ms
+#8 4.2 npm timing idealTree:rollup Completed in 11ms
+#9 4.2 npm timing idealTree:pino Completed in 18ms
+#10 1.2 npm timing idealTree:zod Completed in 27ms
+#11 11.3 npm timing idealTree:zod Completed in 0ms
+#5 8.9 npm timing idealTree:rollup Completed in 16ms
+#6 1.0 npm timing idealTree:rollup Completed in 21ms
+#7 2.5 npm timing idealTree:pino Completed in 19ms
+#8 2.2 npm timing idealTree:zod Completed in 16ms
+#9 10.9 npm timing idealTree:rollup Completed in 8ms
+#10 1.0 npm timing idealTree:pino Completed in 2ms
+#11 11.3 npm timing idealTree:pino Completed in 20ms
+#5 12.7 npm timing idealTree:vite Completed in 12ms
+#6 3.9 npm timing idealTree:vite Completed in 20ms
+#7 3.4 npm timing idealTree:zod Completed in 6ms
+#8 11.1 npm timing idealTree:rollup Completed in 16ms
+#9 7.1 npm timing idealTree:vite Completed in 12ms
+#10 9.8 npm timing idealTree:zod Completed in 3ms
+#11 0.2 npm timing idealTree:vite Completed in 13ms
+#5 11.1 npm timing idealTree:pino Completed in 28ms
+#6 3.9 npm timing idealTree:rollup Completed in 18ms
+#7 3.9 npm timing idealTree:pino Completed in 12ms
+#8 12.0 npm timing idealTree:rollup Completed in 18ms
+#9 13.6 npm timing idealTree:pino Completed in 28ms
+#10 14.8 npm timing idealTree:vite Completed in 0ms
+#11 16.2 npm timing idealTree:vite Completed in 10ms
+#5 4.1 npm timing idealTree:rollup Completed in 21ms
+#6 11.9 npm timing idealTree:rollup Completed in 3ms
+#7 0.3 npm timing idealTree:zod Completed in 20ms
+#8 10.2 npm timing idealTree:zod Completed in 28ms
+#9 0.5 npm timing idealTree:rollup Completed in 10ms
+#10 12.5 npm timing idealTree:pino Completed in 25ms
+#11 5.0 npm timing idealTree:zod Completed in 19ms
+#5 0.6 npm timing idealTree:pino Completed in 25ms
+#6 10.5 npm timing idealTree:pino Completed in 4ms
+#7 15.4 npm timing idealTree:pino Completed in 23ms
+#8 1.0 npm timing idealTree:zod Completed in 17ms
+#9 17.0 npm timing idealTree:pino Completed in 8ms
+#10 14.4 npm timing idealTree:pino Completed in 3ms
+#11 9.6 npm timing idealTree:rollup Completed in 18ms
+#5 9.3 npm timing idealTree:pino Completed in 22ms
+#6 4.0 npm timing idealTree:pino Completed in 23ms
+#7 2.2 npm timing idealTree:vite Completed in 18ms
+#8 5.9 npm timing idealTree:rollup Completed in 15ms
+#9 13.4 npm timing idealTree:vite Completed in 6ms
+#10 3.1 npm timing idealTree:vite Completed in 21ms
+#11 0.5 npm timing idealTree:vite Completed in 23ms
+#5 14.6 npm timing idealTree:zod Completed in 23ms
+#6 11.5 npm timing idealTree:zod Completed in 6ms
+#7 19.2 npm timing idealTree:rollup Completed in 5ms
+#8 3.5 npm timing idealTree:pino Completed in 26ms
+#9 3.8 npm timing idealTree:rollup Completed in 25ms
+#10 17.4 npm timing idealTree:pino Completed in 10ms
+#11 11.7 npm timing idealTree:rollup Completed in 6ms
+#5 0.2 npm timing idealTree:rollup Completed in 29ms
+#6 2.3 npm timing idealTree:rollup Completed in 9ms
+#7 17.5 npm timing idealTree:zod Completed in 10ms
+#8 7.5 npm timing idealTree:zod Completed in 9ms
+#9 4.5 npm timing idealTree:pino Completed in 26ms
+#10 1.9 npm timing idealTree:vite Completed in 7ms
+#11 15.3 npm timing idealTree:rollup Completed in 1ms
+#5 0.3 npm timing idealTree:pino Completed in 11ms
+#6 8.2 npm timing idealTree:pino Completed in 5ms
+#7 5.9 npm timing idealTree:zod Completed in 5ms
+#8 5.6 npm timing idealTree:zod Completed in 21ms
+#9 17.8 npm timing idealTree:rollup Completed in 28ms
+#10 11.6 npm timing idealTree:zod Completed in 0ms
+#11 14.7 npm timing idealTree:rollup Completed in 5ms
+#5 4.6 npm timing idealTree:pino Completed in 11ms
+#11 23.2 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 22.8 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 11.0 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 4.2 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 3.5 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 7.1 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 7.5 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 21.7 npm http fetch GET 200 https://registry.npmjs.org/eslint 80ms (cache hit)
+#11 13.4 npm http fetch GET 200 https://registry.npmjs.org/eslint 80ms (cache hit)
+#11 16.5 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 16.2 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 0.6 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 1.3 npm http fetch GET 200 https://registry.npmjs.org/eslint 80ms (cache hit)
+#11 9.8 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 17.0 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 1.6 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 7.2 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 0.6 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 18.7 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 20.5 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 19.9 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 3.4 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 14.3 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 11.4 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 13.8 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 8.3 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 10.4 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 20.6 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 6.1 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 7.6 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 12.5 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 4.7 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 3.6 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 8.7 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 7.0 npm http fetch GET 200 https://registry.npmjs.org/eslint 80ms (cache hit)
+#11 3.1 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 7.2 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 0.2 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 23.6 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 0.1 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 5.8 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 7.4 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 20.6 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 20.9 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 5.3 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 15.7 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 16.8 npm http fetch GET 200 https://registry.npmjs.org/eslint 80ms (cache hit)
+#11 12.9 npm http fetch GET 200 https://registry.npmjs.org/eslint 80ms (cache hit)
+#11 12.6 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 14.4 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 23.0 npm http fetch GET 200 https://registry.npmjs.org/eslint 80ms (cache hit)
+#11 20.4 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 19.7 npm http fetch GET 200 https://registry.npmjs.org/eslint 80ms (cache hit)
+#11 14.2 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 20.6 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 15.7 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 8.2 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 19.4 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 23.6 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 8.2 npm http fetch GET 200 https://registry.npmjs.org/eslint 80ms (cache hit)
+#11 23.3 npm http fetch GET 200 https://registry.npmjs.org/eslint 80ms (cache hit)
+#11 14.6 npm http fetch GET 200 https://registry.npmjs.org/eslint 80ms (cache hit)
+#11 3.9 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 12.7 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 8.7 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 12.1 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 0.9 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 21.3 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 14.3 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 23.9 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 18.4 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 5.6 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 7.8 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 18.4 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 9.9 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 8.5 npm http fetch GET 200 https://registry.npmjs.org/eslint 80ms (cache hit)
+#11 1.8 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 13.3 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 5.5 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 10.0 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 24.4 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 23.7 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 3.9 npm http fetch GET 200 https://registry.npmjs.org/@types/node 80ms (cache hit)
+#11 6.5 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 18.3 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 10.1 npm http fetch GET 200 https://registry.npmjs.org/vitest 80ms (cache hit)
+#11 11.4 npm http fetch GET 200 https://registry.npmjs.org/eslint 80ms (cache hit)
+#11 20.8 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 24.7 npm http fetch GET 200 https://registry.npmjs.org/vite 80ms (cache hit)
+#11 0.0 npm http fetch GET 200 https://registry.npmjs.org/typescript 80ms (cache hit)
+#11 26.1 added 612 packages, and audited 613 packages in 26s
+#11 DONE 26.7s
+
+#12 [build 4/5] RUN npm run build
+#12 0.412 
+#12 0.412 > checkout-service@2.4.0 build
+#12 0.412 > tsc -p tsconfig.build.json
+#12 0.412 
+#12 4.882 src/pricing/rules.ts(88,7): error TS2322: Type 'string' is not assignable to type 'number'.
+#12 4.883 src/pricing/rules.ts(91,24): error TS2345: Argument of type 'number | undefined' is not assignable to parameter of type 'number'.
+#12 4.901 src/orders/finalize.ts(31,18): error TS2554: Expected 2 arguments, but got 1.
+#12 ERROR: process "/bin/sh -c npm run build" did not complete successfully: exit code: 2
+
+#13 [runtime 2/5] RUN apt-get update && apt-get install -y --no-install-recommends tini ca-certificates
+#13 CANCELED
+------
+ > [build 4/5] RUN npm run build:
+0.412 
+0.412 > checkout-service@2.4.0 build
+0.412 > tsc -p tsconfig.build.json
+0.412 
+4.882 src/pricing/rules.ts(88,7): error TS2322: Type 'string' is not assignable to type 'number'.
+4.883 src/pricing/rules.ts(91,24): error TS2345: Argument of type 'number | undefined' is not assignable to parameter of type 'number'.
+4.901 src/orders/finalize.ts(31,18): error TS2554: Expected 2 arguments, but got 1.
+------
+Dockerfile:17
+--------------------
+  15 |     COPY src ./src
+  16 |     RUN npm ci
+  17 | >>> RUN npm run build
+  18 |     
+  19 |     # ---------- runtime ----------
+--------------------
+ERROR: failed to solve: process "/bin/sh -c npm run build" did not complete successfully: exit code: 2

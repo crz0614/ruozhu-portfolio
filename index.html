@@ -17,13 +17,16 @@
   <style>
     .status-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.status-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#ffffff08}.status-card b{display:block;font-size:13px}.status-card span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.status{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:850}.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#21b573}.status.pending::before{background:#e7ad36}.project-shot{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:top;border-radius:14px;border:1px solid #cadbd2;margin:22px 0 4px}.featured .project-shot{border-color:#ffffff24}.outcome{font-weight:800;color:#213c30!important;margin-bottom:9px!important}.featured .outcome{color:#e8fff3!important}.more-work{margin-top:22px;padding:20px 22px;border:1px dashed #a9c2b5;border-radius:16px;color:#557065}.more-work a{font-weight:800}.quote-note{font-size:13px;color:var(--muted)}.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.offer{border:1px solid var(--line);border-radius:18px;padding:25px;background:linear-gradient(145deg,#11251d,#0b1914)}.offer h3{font-size:21px;margin:10px 0 7px}.offer p,.offer li{color:var(--muted);font-size:14px}.offer ul{padding-left:18px}.offer .fit{color:var(--mint);font-weight:850;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
     @media(max-width:700px){.status-strip,.offers{grid-template-columns:1fr}}
+    .tools{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.tool{border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(145deg,#11251d,#0b1914);display:flex;flex-direction:column;min-height:280px}.tool.live{background:#102a20;border-color:#1d4a38}.tool .project-type{color:var(--mint)}.tool h3{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.04em;margin:14px 0 10px}.tool p{color:var(--muted);margin:0}.tool .outcome{color:#e8fff3!important}.tool .project-tags span{background:#ffffff12;color:#dff5e9}.tool .project-links a:hover{color:var(--mint)}.bench{display:grid;gap:8px;margin:18px 0 0;padding:0;list-style:none}.bench li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;border-top:1px solid var(--line);padding-top:8px;color:#c7d8d0;font-size:13px}.bench b{color:var(--mint);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+    .commercial{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.demo-card{border:1px solid var(--line);border-radius:22px;padding:24px;background:linear-gradient(145deg,#11251d,#0b1914);display:flex;flex-direction:column;min-height:260px}.demo-card h3{font-size:clamp(24px,2.6vw,32px);line-height:1.08;letter-spacing:-.04em;margin:12px 0 10px}.demo-card p{color:var(--muted);margin:0}.demo-card .project-type{color:var(--mint)}.demo-card .project-links{margin-top:auto}
+    @media(max-width:900px){.tools,.commercial{grid-template-columns:1fr}}
   </style>
   </head>
 <body>
   <header class="wrap nav">
     <a class="brand" href="#top">Vesper Chen</a>
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#capabilities">Capabilities</a><a href="#projects">Projects</a><a href="#evidence">Approach</a><a href="https://github.com/crz0614">GitHub ↗</a>
+      <a href="#capabilities">Capabilities</a><a href="#commercial">Demos</a><a href="#tools">Tools</a><a href="failpack-demo/">Playground</a><a href="#projects">Projects</a><a href="#evidence">Approach</a><a href="https://github.com/crz0614">GitHub ↗</a>
     </nav>
   </header>
   <main id="top">
@@ -33,8 +36,8 @@
         <h1>I build systems that <span>do the work.</span></h1>
         <p class="lead">I build payment flows, CRM/data integrations and operational automation with real backends, persistent state, tests, monitoring and explicit failure paths.</p>
         <p class="cn">交付支付闭环、CRM／数据集成与业务自动化：真实后端、持久化数据、测试、监控及明确的失败恢复路径。</p>
-        <div class="actions"><a class="button" href="#projects">Inspect the strongest systems</a><a class="button secondary" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a project brief ↗</a></div>
-        <div class="status-strip" aria-label="Verifiable delivery status"><div class="status-card"><b><span class="status">4 evidence-led systems</span></b><span>Source, tests and operational boundaries</span></div><div class="status-card"><b><span class="status">Commerce Ops deployed</span></b><span>Seven-channel exports → PostgreSQL</span></div><div class="status-card"><b><span class="status pending">Live Stripe pending</span></b><span>Test keys required for payment verification</span></div></div>
+        <div class="actions"><a class="button" href="ai-quote-portal/">Try the quote portal</a><a class="button secondary" href="#commercial">See commercial demos</a><a class="button secondary" href="failpack-demo/">CI log playground</a><a class="button secondary" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a project brief ↗</a></div>
+        <div class="status-strip" aria-label="Verifiable delivery status"><div class="status-card"><b><span class="status">failpack + wt-slot published</span></b><span>23/23 and 27/27 automated tests passing</span></div><div class="status-card"><b><span class="status">Commerce Ops deployed</span></b><span>Seven-channel exports → PostgreSQL</span></div><div class="status-card"><b><span class="status pending">Live Stripe pending</span></b><span>Test keys required for payment verification</span></div></div>
       </div>
       <aside class="availability" aria-label="Current focus">
         <div><span class="dot"></span><b>Available for focused remote projects</b></div>
@@ -63,6 +66,57 @@
       </div>
     </section>
 
+    <section class="wrap section" id="commercial">
+      <div class="section-head"><div><div class="kicker">Commercial interactive demos</div><h2>See the business workflow before a kickoff call</h2></div><p>Three client-side demos for founders and operators. Sample data stays in the browser and is labeled as demo data, not a live customer system.</p></div>
+      <div class="commercial">
+        <article class="demo-card">
+          <div class="project-top"><span class="project-type">Intake & scoping</span><span class="status">Client-side demo</span></div>
+          <h3>AI Quote & Scope Intake Portal</h3>
+          <p>A business owner picks a project type, describes the outcome, toggles integrations, and gets a scope breakdown, milestone timeline and labeled estimate range.</p>
+          <div class="project-links"><a href="ai-quote-portal/">Open quote portal ↗</a></div>
+        </article>
+        <article class="demo-card">
+          <div class="project-top"><span class="project-type">Store operations</span><span class="status">Client-side demo</span></div>
+          <h3>E-commerce AI Support & Order Ops Desk</h3>
+          <p>Sample multilingual tickets for damaged items, shipping delays, refunds and VIP exchanges, with intent triage, reply drafts and a refund/exchange audit trail.</p>
+          <div class="project-links"><a href="ai-support-desk/">Open support desk ↗</a></div>
+        </article>
+        <article class="demo-card">
+          <div class="project-top"><span class="project-type">Delivery workspace</span><span class="status">Client-side demo</span></div>
+          <h3>Client Delivery & Milestone Portal</h3>
+          <p>A sample agency workspace with phase toggles, deliverable sign-off, a change-request log and a multi-currency invoice schedule preview.</p>
+          <div class="project-links"><a href="client-portal/">Open client portal ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="tools">
+      <div class="section-head"><div><div class="kicker">Published developer tools</div><h2>Inspect the CLI, then try failpack live</h2></div><p>Two zero-dependency Node.js tools for AI coding workflows. Open the public source, check the tests, and compact a real CI log in the browser.</p></div>
+      <div class="tools">
+        <article class="tool live">
+          <div class="project-top"><span class="project-type">CI log compaction</span><span class="status">23/23 tests passing</span></div>
+          <h3>failpack</h3>
+          <p class="outcome">Zero-dependency Node.js CLI that compresses noisy CI logs into compact, secret-redacted debug packets for Claude Code and Cursor.</p>
+          <p>It strips ANSI codes, timestamps and install chatter, keeps the failing step and primary error, and redacts common tokens before a packet is pasted into an agent. Token estimates use <code>ceil(UTF-8 bytes / 3.7)</code>.</p>
+          <ul class="bench">
+            <li><span>Vitest CI log, fake <code>ghp_</code> token redacted</span><b>1,318 → 69 lines · ~98.4% saved</b></li>
+            <li><span>Docker build failure</span><b>429 → 41 lines · ~93.5% saved</b></li>
+            <li><span>Pytest failure</span><b>384 → 60 lines · ~93.7% saved</b></li>
+          </ul>
+          <div class="project-tags"><span>Node.js CLI</span><span>Zero dependencies</span><span>Secret redaction</span><span>Claude Code</span><span>Cursor</span></div>
+          <div class="project-links"><a href="failpack-demo/">Open live playground ↗</a><a href="https://github.com/crz0614/failpack">Source &amp; tests ↗</a></div>
+        </article>
+        <article class="tool">
+          <div class="project-top"><span class="project-type">Worktree isolation</span><span class="status">27/27 tests passing</span></div>
+          <h3>wt-slot</h3>
+          <p class="outcome">Zero-dependency Node.js CLI that isolates local ports, <code>.env.local</code> values, and Docker Compose overrides across parallel git worktrees for AI coding agents.</p>
+          <p>Each worktree gets a numbered slot, derived ports and a database suffix, so parallel Claude Code, Cursor or Codex sessions stop colliding on <code>EADDRINUSE</code>, missing env files and shared Compose projects. The published suite uses real temporary git worktrees and live TCP port checks.</p>
+          <div class="project-tags"><span>git worktree</span><span>Ports</span><span>.env.local</span><span>Docker Compose</span><span>Node.js CLI</span></div>
+          <div class="project-links"><a href="https://github.com/crz0614/wt-slot">Source &amp; tests ↗</a></div>
+        </article>
+      </div>
+    </section>
+
     <section class="projects" id="projects"><div class="wrap section">
       <div class="section-head"><div><div class="kicker">Selected work</div><h2>Inspectable projects</h2></div><p>No invented clients or vanity metrics. Open the product, inspect the source and check the engineering decisions.</p></div>
       <div class="project-grid">
@@ -71,16 +125,16 @@
         <article class="project"><div class="project-top"><span class="project-type">WordPress → CRM operations</span><span class="status pending">Connector + watcher/HTTP reliability gates merged · live E2E pending</span></div><h3>SyncBridge</h3><p class="outcome">Turns WordPress leads and CSV records into CRM-ready data without duplicate contacts or silent failures.</p><p>Contact Form 7 mapping, HTTPS/HMAC verification, collision-safe idempotency, bounded retries, database readiness, a non-root PostgreSQL container gate and native install checks across Linux, Windows and macOS. Concurrent CSV watchers now atomically claim inputs, keep collision-free archives, quarantine malformed files without stopping later work and preserve original idempotency keys across safe retry. Operator endpoints and signed webhooks return structured 401/400/503 responses for malformed credentials, invalid encoding and storage outages without leaking provider details. External WordPress-to-CRM acceptance still requires owner-provided staging credentials.</p><div class="project-tags"><span>WordPress</span><span>PostgreSQL</span><span>HMAC</span><span>Retries</span><span>Docker</span></div><div class="project-links"><a href="https://github.com/crz0614/syncbridge">Source & setup ↗</a><a href="https://github.com/crz0614/syncbridge/pull/3">Connector evidence ↗</a><a href="https://github.com/crz0614/syncbridge/pull/10">Configuration reliability ↗</a><a href="https://github.com/crz0614/syncbridge/actions/runs/33541380494">Configuration CI ↗</a><a href="https://github.com/crz0614/syncbridge/pull/11">CSV watcher evidence ↗</a><a href="https://github.com/crz0614/syncbridge/pull/12">HTTP failure evidence ↗</a><a href="https://github.com/crz0614/syncbridge/actions/runs/33547111760">Watcher CI ↗</a><a href="https://github.com/crz0614/syncbridge/actions/runs/33554481384">HTTP CI ↗</a></div></article>
         <article class="project"><div class="project-top"><span class="project-type">Opportunity operations</span><span class="status">Live read-only</span></div><h3>AI Freelance Workbench</h3><p class="outcome">Converts scattered public opportunities into a durable, auditable application pipeline.</p><img class="project-shot" src="assets/ai-workbench.jpg" alt="AI Freelance Workbench live opportunity dashboard" loading="lazy"><p>Server persistence, stage transitions, bounded audit history and privacy-safe aggregate monitoring.</p><div class="project-tags"><span>Next.js</span><span>TypeScript</span><span>SQLite</span><span>Audit trail</span><span>Prometheus</span></div><div class="project-links"><a href="https://ai-freelance-workbench.vercel.app">Open live preview ↗</a><a href="https://github.com/crz0614/ai-freelance-workbench">Source & tests ↗</a></div></article>
       </div>
-      <div class="more-work">Additional evidence: <a href="https://github.com/crz0614/multilingual-support-copilot">Multilingual Support Copilot</a>, <a href="https://github.com/crz0614/remote-gig-desk-vercel">Remote Gig Desk</a>, <a href="https://github.com/crz0614/ruozhu-deploy-doctor">Deploy Doctor</a> and <a href="https://github.com/crz0614/distributed-job-runner">Distributed Job Runner</a>.</div>
+      <div class="more-work">Additional evidence: <a href="https://github.com/crz0614/failpack">failpack</a>, <a href="https://github.com/crz0614/wt-slot">wt-slot</a>, <a href="https://github.com/crz0614/multilingual-support-copilot">Multilingual Support Copilot</a>, <a href="https://github.com/crz0614/remote-gig-desk-vercel">Remote Gig Desk</a>, <a href="https://github.com/crz0614/ruozhu-deploy-doctor">Deploy Doctor</a> and <a href="https://github.com/crz0614/distributed-job-runner">Distributed Job Runner</a>.</div>
     </div></section>
 
     <section class="wrap section evidence" id="evidence">
-      <div><div class="kicker">How I work</div><h2>Evidence before claims.</h2><p class="lead">A feature is complete only when its behavior can be inspected. Private credentials and personal records stay outside public repositories.</p><div class="stack"><span>Python</span><span>C++</span><span>Rust</span><span>Go</span><span>TypeScript</span><span>Next.js</span><span>PostgreSQL</span><span>Playwright</span><span>Docker</span><span>Cloud deployment</span></div></div>
+      <div><div class="kicker">How I work</div><h2>Evidence before claims.</h2><p class="lead">A feature is complete only when its behavior can be inspected. Private credentials and personal records stay outside public repositories.</p><div class="stack"><span>Python</span><span>C++</span><span>Rust</span><span>Go</span><span>TypeScript</span><span>Node.js</span><span>Next.js</span><span>PostgreSQL</span><span>Playwright</span><span>Docker</span><span>Cloud deployment</span></div></div>
       <div class="principles"><div class="principle"><strong>Define the boundary</strong><span>State what the system does, what it cannot do and where human approval remains required.</span></div><div class="principle"><strong>Make failure observable</strong><span>Source health, logs, status transitions and evidence are part of the product—not hidden implementation detail.</span></div><div class="principle"><strong>Ship reviewable work</strong><span>Deliver source, documentation, automated checks and a working surface whenever the project supports one.</span></div></div>
     </section>
 
-    <section class="wrap contact"><div><div class="kicker">Build something useful</div><h2>Bring the business problem. Get a scoped milestone.</h2></div><div><p>Send the current system, desired outcome, deadline and budget range. I will respond with scope boundaries, milestones, acceptance criteria and the safest payment structure.</p><div class="actions"><a class="button" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a project brief ↗</a><a class="button secondary" href="https://github.com/crz0614/ruozhu-portfolio/issues/new?template=project-inquiry.yml">Private-data-free quote form ↗</a></div><p class="quote-note">Do not send credentials or production records. Paid milestones only; no unpaid trials.</p></div></section>
+    <section class="wrap contact"><div><div class="kicker">Build something useful</div><h2>Bring the business problem. Get a scoped milestone.</h2></div><div><p>River studio takes custom developer tooling, AI workflow automation, web and app builds, bug fixes and rapid MVPs. Send the current system, desired outcome, deadline and budget range. I will respond with scope boundaries, milestones, acceptance criteria and the safest payment structure.</p><div class="actions"><a class="button" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a project brief ↗</a><a class="button secondary" href="https://github.com/crz0614/ruozhu-portfolio/issues/new?template=project-inquiry.yml">Private-data-free quote form ↗</a></div><p class="quote-note">Do not send credentials or production records. Paid milestones only; no unpaid trials.</p></div></section>
   </main>
-  <footer class="wrap footer"><span>Vesper Chen</span><span>Four outcome-led systems · 四个业务结果导向项目</span></footer>
+  <footer class="wrap footer"><span>Vesper Chen · River studio</span><span>Inspectable systems and developer tools · 可核验系统与开发者工具</span></footer>
 </body>
 </html>

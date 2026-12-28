@@ -1,0 +1,103 @@
+import subprocess
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class PortfolioShowcaseTests(unittest.TestCase):
+    def test_homepage_showcases_failpack_and_wt_slot(self):
+        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="tools"', homepage)
+        self.assertIn("https://github.com/crz0614/failpack", homepage)
+        self.assertIn("https://github.com/crz0614/wt-slot", homepage)
+        self.assertIn('href="failpack-demo/"', homepage)
+        self.assertIn("1,318 → 69 lines", homepage)
+        self.assertIn("~98.4% saved", homepage)
+        self.assertIn("429 → 41 lines", homepage)
+        self.assertIn("~93.5% saved", homepage)
+        self.assertIn("384 → 60 lines", homepage)
+        self.assertIn("~93.7% saved", homepage)
+        self.assertIn("23/23", homepage)
+        self.assertIn("27/27", homepage)
+        self.assertIn("ghp_", homepage)
+        self.assertIn("River studio", homepage)
+        self.assertIn("chenruozhu0614@gmail.com", homepage)
+        self.assertIn('id="commercial"', homepage)
+        self.assertIn('href="ai-quote-portal/"', homepage)
+        self.assertIn('href="ai-support-desk/"', homepage)
+        self.assertIn('href="client-portal/"', homepage)
+        self.assertIn("AI Quote & Scope Intake Portal", homepage)
+        self.assertIn("E-commerce AI Support & Order Ops Desk", homepage)
+        self.assertIn("Client Delivery & Milestone Portal", homepage)
+
+    def test_playground_is_client_side_and_exposes_required_controls(self):
+        page = (ROOT / "failpack-demo" / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "failpack-demo" / "playground.js").read_text(encoding="utf-8")
+        self.assertIn('id="logInput"', page)
+        self.assertIn('id="budget"', page)
+        self.assertIn('min="500"', page)
+        self.assertIn('max="3000"', page)
+        self.assertIn('id="redact"', page)
+        self.assertIn('id="copyPacket"', page)
+        self.assertIn("data-sample=\"vitest\"", page)
+        self.assertIn("data-sample=\"docker\"", page)
+        self.assertIn("data-sample=\"pytest\"", page)
+        self.assertIn("ceil(UTF-8 bytes / 3.7)", page)
+        self.assertIn("chenruozhu0614@gmail.com", page)
+        self.assertIn("packLog", script)
+        self.assertIn("sourceText", script)
+        self.assertIn("examples/github-actions-vitest.log", script)
+        self.assertIn("examples/docker-build-fail.log", script)
+        self.assertIn("examples/pytest-fail.log", script)
+        self.assertNotIn("fetch(\"/api", script)
+        for name in (
+            "github-actions-vitest.log",
+            "docker-build-fail.log",
+            "pytest-fail.log",
+        ):
+            self.assertTrue((ROOT / "failpack-demo" / "examples" / name).is_file())
+        pytest_log = (ROOT / "failpack-demo" / "examples" / "pytest-fail.log").read_text(encoding="utf-8")
+        self.assertIn("sk-demoFakePlaygroundKeyOnly1234567890abcd", pytest_log)
+        vitest_log = (ROOT / "failpack-demo" / "examples" / "github-actions-vitest.log").read_text(encoding="utf-8")
+        self.assertIn("ghp_R4nD0mFakeTokenForDemoOnly1234567xyz", vitest_log)
+
+    def test_playground_engine_matches_published_compaction_behavior(self):
+        completed = subprocess.run(
+            ["node", str(ROOT / "scripts" / "test_failpack_demo.mjs")],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+        self.assertIn("failpack playground engine checks passed", completed.stdout)
+
+    def test_commercial_demos_are_labeled_client_side_and_interactive(self):
+        pages = {
+            "ai-quote-portal": ["Interactive demo estimate, not a binding quote", "Copy proposal brief", "Web App", "1-Week MVP"],
+            "ai-support-desk": ["Interactive demo data only", "Damaged item on arrival", "VIP exchange request", "audit trail"],
+            "client-portal": ["Interactive demo data only", "Deliverable sign-off", "Change-request log", "USD", "CNY", "EUR"],
+        }
+        for folder, markers in pages.items():
+            page = (ROOT / folder / "index.html").read_text(encoding="utf-8")
+            script = (ROOT / folder / "app.js").read_text(encoding="utf-8")
+            self.assertIn("chenruozhu0614@gmail.com", page)
+            self.assertIn('type="module"', page)
+            self.assertNotIn("fetch(\"/api", script)
+            for marker in markers:
+                self.assertIn(marker, page)
+        completed = subprocess.run(
+            ["node", str(ROOT / "scripts" / "test_commercial_demos.mjs")],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+        self.assertIn("commercial demo engine checks passed", completed.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()
