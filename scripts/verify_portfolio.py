@@ -12,6 +12,9 @@ COMMERCIAL_DEMOS = [
     ROOT / "ai-quote-portal" / "index.html",
     ROOT / "ai-support-desk" / "index.html",
     ROOT / "client-portal" / "index.html",
+    ROOT / "contract-reviewer" / "index.html",
+    ROOT / "lead-crm-desk" / "index.html",
+    ROOT / "booking-checkout" / "index.html",
 ]
 CANONICAL_REPOS = {
     "remote-gig-desk-vercel",
@@ -70,6 +73,9 @@ def main() -> None:
             assert "ai-quote-portal/" in source, "homepage must link the quote portal demo"
             assert "ai-support-desk/" in source, "homepage must link the support desk demo"
             assert "client-portal/" in source, "homepage must link the client portal demo"
+            assert "contract-reviewer/" in source, "homepage must link the contract reviewer demo"
+            assert "lead-crm-desk/" in source, "homepage must link the lead CRM desk demo"
+            assert "booking-checkout/" in source, "homepage must link the booking checkout demo"
             assert "github.com/crz0614/failpack" in source
             assert "github.com/crz0614/wt-slot" in source
         link_count += len(links)

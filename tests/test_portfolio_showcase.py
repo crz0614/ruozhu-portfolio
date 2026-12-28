@@ -28,9 +28,18 @@ class PortfolioShowcaseTests(unittest.TestCase):
         self.assertIn('href="ai-quote-portal/"', homepage)
         self.assertIn('href="ai-support-desk/"', homepage)
         self.assertIn('href="client-portal/"', homepage)
+        self.assertIn('href="contract-reviewer/"', homepage)
+        self.assertIn('href="lead-crm-desk/"', homepage)
+        self.assertIn('href="booking-checkout/"', homepage)
         self.assertIn("AI Quote & Scope Intake Portal", homepage)
         self.assertIn("E-commerce AI Support & Order Ops Desk", homepage)
         self.assertIn("Client Delivery & Milestone Portal", homepage)
+        self.assertIn("AI Contract & PDF Risk Reviewer", homepage)
+        self.assertIn("AI Lead Scoring & Outreach CRM Desk", homepage)
+        self.assertIn("Booking Calendar & Checkout Conversion Flow", homepage)
+        self.assertIn("mailto:chenruozhu0614@gmail.com?subject=Contract%20reviewer%20build", homepage)
+        self.assertIn("mailto:chenruozhu0614@gmail.com?subject=Lead%20CRM%20desk%20build", homepage)
+        self.assertIn("mailto:chenruozhu0614@gmail.com?subject=Booking%20checkout%20build", homepage)
 
     def test_playground_is_client_side_and_exposes_required_controls(self):
         page = (ROOT / "failpack-demo" / "index.html").read_text(encoding="utf-8")
@@ -79,6 +88,9 @@ class PortfolioShowcaseTests(unittest.TestCase):
             "ai-quote-portal": ["Interactive demo estimate, not a binding quote", "Copy proposal brief", "Web App", "1-Week MVP"],
             "ai-support-desk": ["Interactive demo data only", "Damaged item on arrival", "VIP exchange request", "audit trail"],
             "client-portal": ["Interactive demo data only", "Deliverable sign-off", "Change-request log", "USD", "CNY", "EUR"],
+            "contract-reviewer": ["Interactive demo data only", "Sample SaaS Master Services Agreement", "Copy review memo", "Export Markdown memo", "not legal advice"],
+            "lead-crm-desk": ["Interactive demo data only", "Sample lead table", "Minimum fit score", "Copy sequence", "Export sequence CSV"],
+            "booking-checkout": ["Simulated demo checkout", "No credit card fields", "Download calendar invite (.ics)", "Confirm simulated booking"],
         }
         for folder, markers in pages.items():
             page = (ROOT / folder / "index.html").read_text(encoding="utf-8")
@@ -97,6 +109,26 @@ class PortfolioShowcaseTests(unittest.TestCase):
         )
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
         self.assertIn("commercial demo engine checks passed", completed.stdout)
+
+    def test_new_commercial_demos_engines_and_honesty_labels(self):
+        booking = (ROOT / "booking-checkout" / "index.html").read_text(encoding="utf-8").lower()
+        for forbidden in ('autocomplete="cc-', 'name="card', 'id="card', 'id="cvv"', 'id="cvc"', "name on card"):
+            self.assertNotIn(forbidden, booking)
+        self.assertNotIn('type="tel"', booking)
+        self.assertIn("no credit card fields", booking)
+        contract = (ROOT / "contract-reviewer" / "index.html").read_text(encoding="utf-8")
+        leads = (ROOT / "lead-crm-desk" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Sample contracts are fictional", contract)
+        self.assertIn("Sample companies, contacts and scores are fictional", leads)
+        completed = subprocess.run(
+            ["node", str(ROOT / "scripts" / "test_new_commercial_demos.mjs")],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+        self.assertIn("new commercial demo engine checks passed", completed.stdout)
 
 
 if __name__ == "__main__":

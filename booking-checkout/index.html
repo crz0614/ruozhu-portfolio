@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07130f">
+  <meta name="description" content="Mobile-first booking calendar and simulated checkout demo for clinics, studios, consultants and local services.">
+  <title>Booking Calendar & Checkout Conversion Flow · River studio</title>
+  <link rel="canonical" href="https://crz0614.github.io/ruozhu-portfolio/booking-checkout/">
+  <link rel="stylesheet" href="../assets/commercial-demo.css">
+  <style>
+    #serviceList .item{width:100%;text-align:left;justify-content:stretch;align-items:stretch;flex-direction:column;min-height:auto;padding:12px}
+    #serviceList .item[aria-pressed="true"]{border-color:var(--mint);background:#143026}
+    .booking-shell .panel{margin-bottom:16px}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="../">Vesper Chen</a>
+    <nav class="nav-links" aria-label="Booking checkout navigation">
+      <a href="../#commercial">Commercial demos</a>
+      <a href="../ai-quote-portal/">Quote portal</a>
+      <a href="../ai-support-desk/">Support desk</a>
+      <a href="../client-portal/">Client portal</a>
+      <a href="../contract-reviewer/">Contract reviewer</a>
+      <a href="../lead-crm-desk/">Lead CRM desk</a>
+      <a href="mailto:chenruozhu0614@gmail.com?subject=Booking%20checkout%20build">Email River studio ↗</a>
+    </nav>
+  </header>
+  <main class="wrap booking-shell">
+    <section class="hero">
+      <div class="kicker">Interactive commercial demo</div>
+      <h1>Book a sample service and confirm a simulated checkout.</h1>
+      <p class="lead">Choose a service, pick a date and time, add optional extras, then review a simulated checkout. The confirmation includes a calendar invite download.</p>
+      <p class="note">面向诊所、工作室、顾问与本地服务的预约演示：选择服务与时段，完成模拟结账，并下载日历邀请。</p>
+      <p class="banner">Simulated demo checkout. Zero real card or payment collection. No credit card fields are shown on this page.</p>
+    </section>
+    <div class="steps" aria-label="Booking steps">
+      <span data-step-label="1" aria-current="step">1 · Service</span>
+      <span data-step-label="2">2 · Time</span>
+      <span data-step-label="3">3 · Add-ons</span>
+      <span data-step-label="4">4 · Simulated checkout</span>
+      <span data-step-label="5">5 · Receipt</span>
+    </div>
+    <section class="panel" data-step="1">
+      <h2>Service selector</h2>
+      <div class="list" id="serviceList"></div>
+      <div class="actions" style="margin-top:14px">
+        <button type="button" class="primary" id="toCalendar">Continue to calendar</button>
+      </div>
+    </section>
+    <section class="panel" data-step="2" hidden>
+      <h2>Date and time</h2>
+      <div class="toolbar">
+        <button type="button" class="secondary" id="prevMonth">Previous month</button>
+        <b id="monthLabel">Month</b>
+        <button type="button" class="secondary" id="nextMonth">Next month</button>
+      </div>
+      <div class="calendar" id="calendar" role="grid" aria-label="Sample booking calendar"></div>
+      <h2 style="margin-top:18px">Available sample slots</h2>
+      <div class="choices" id="slotList"></div>
+      <div class="actions" style="margin-top:14px">
+        <button type="button" class="secondary" id="backService">Back</button>
+        <button type="button" class="primary" id="toAddons">Continue to add-ons</button>
+      </div>
+    </section>
+    <section class="panel" data-step="3" hidden>
+      <h2>Optional add-ons</h2>
+      <div class="stack" id="addonList"></div>
+      <div class="actions" style="margin-top:14px">
+        <button type="button" class="secondary" id="backCalendar">Back</button>
+        <button type="button" class="primary" id="toCheckout">Review simulated checkout</button>
+      </div>
+    </section>
+    <section class="panel" data-step="4" hidden>
+      <h2>Simulated checkout review</h2>
+      <p class="banner">This checkout is simulated. It does not collect a card number, CVV, billing address or any real payment.</p>
+      <div class="list" id="checkoutSummary"></div>
+      <label class="field" for="guestName" style="margin-top:12px">Sample guest name
+        <input id="guestName" value="Sample guest" maxlength="80">
+      </label>
+      <label class="field" for="guestEmail" style="margin-top:12px">Sample guest email
+        <input id="guestEmail" value="demo-guest@example.com" maxlength="80">
+      </label>
+      <div class="actions" style="margin-top:14px">
+        <button type="button" class="secondary" id="backAddons">Back</button>
+        <button type="button" class="primary" id="confirmBooking">Confirm simulated booking</button>
+      </div>
+    </section>
+    <section class="panel" data-step="5" hidden>
+      <h2>Booking confirmation receipt</h2>
+      <pre id="receipt" tabindex="0"></pre>
+      <div class="actions" style="margin-top:12px">
+        <button type="button" class="primary" id="downloadIcs">Download calendar invite (.ics)</button>
+        <button type="button" class="secondary" id="restartFlow">Book another sample slot</button>
+        <a class="button secondary" href="mailto:chenruozhu0614@gmail.com?subject=Booking%20checkout%20build">Email River studio ↗</a>
+      </div>
+    </section>
+    <p id="status" role="status">Select a sample service to start the booking flow.</p>
+    <section class="contact">
+      <div>
+        <div class="kicker">River studio</div>
+        <h2>Need a real booking and checkout flow?</h2>
+      </div>
+      <div>
+        <p>River studio can scope a booking flow with availability, deposits and confirmation mail. This demo never collects card details.</p>
+        <div class="actions">
+          <a class="button" href="mailto:chenruozhu0614@gmail.com?subject=Booking%20checkout%20build">Email chenruozhu0614@gmail.com ↗</a>
+          <a class="button secondary" href="../">Back to portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>Client-side booking demo · GitHub Pages</span>
+    <span>Simulated checkout · no payment processor connected</span>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
