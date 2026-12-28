@@ -40,6 +40,14 @@ class PortfolioShowcaseTests(unittest.TestCase):
         self.assertIn("mailto:chenruozhu0614@gmail.com?subject=Contract%20reviewer%20build", homepage)
         self.assertIn("mailto:chenruozhu0614@gmail.com?subject=Lead%20CRM%20desk%20build", homepage)
         self.assertIn("mailto:chenruozhu0614@gmail.com?subject=Booking%20checkout%20build", homepage)
+        self.assertIn("https://crz0614.github.io/payout-reconciler/", homepage)
+        self.assertIn("https://github.com/crz0614/payout-reconciler", homepage)
+        self.assertIn("https://crz0614.github.io/hookdiff/", homepage)
+        self.assertIn("https://github.com/crz0614/hookdiff", homepage)
+        self.assertIn("Payout Reconciler", homepage)
+        self.assertIn("hookdiff", homepage)
+        self.assertIn("PROJECT INFO", homepage)
+        self.assertIn("Designed &amp; Developed by Vesper Chen.", homepage)
 
     def test_playground_is_client_side_and_exposes_required_controls(self):
         page = (ROOT / "failpack-demo" / "index.html").read_text(encoding="utf-8")
@@ -129,6 +137,22 @@ class PortfolioShowcaseTests(unittest.TestCase):
         )
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
         self.assertIn("new commercial demo engine checks passed", completed.stdout)
+
+    def test_every_html_page_has_english_attribution(self):
+        pages = sorted(ROOT.glob("**/index.html"))
+        self.assertGreaterEqual(len(pages), 10)
+        for page in pages:
+            source = page.read_text(encoding="utf-8")
+            self.assertIn("PROJECT INFO", source, page)
+            self.assertIn("Vesper Chen", source, page)
+            self.assertIn("Contact: chenruozhu0614@gmail.com", source, page)
+            self.assertIn("Designed &amp; Developed by Vesper Chen.", source, page)
+            self.assertIn("mailto:chenruozhu0614@gmail.com", source, page)
+            card = source.split('class="project-info', 1)[1].split("</aside>", 1)[0]
+            footer = source.split('class="site-footer', 1)[1].split("</footer>", 1)[0]
+            for block in (card, footer):
+                self.assertNotRegex(block, r"[\u3400-\u9fff]", page)
+                self.assertIn("Vesper Chen", block, page)
 
 
 if __name__ == "__main__":
