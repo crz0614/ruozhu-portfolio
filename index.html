@@ -508,6 +508,71 @@
     .svc-actions .btn{width:100%}
     .svc-actions{align-items:stretch}
   }
+
+  /* Interactive project-type selector */
+  .svc-picker{position:relative;z-index:1;margin-top:32px}
+  .svc-picker-label{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+  .svc-picker-label span{font-family:var(--sans);font-size:13.5px;letter-spacing:0;text-transform:none;color:rgba(218,215,205,.62)}
+  .svc-pills{display:flex;flex-wrap:wrap;gap:8px}
+  .svc-pill-btn{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid rgba(243,240,232,.18);background:rgba(243,240,232,.04);color:rgba(242,240,234,.86);font:500 14px/1.2 var(--sans);transition:background-color .22s,border-color .22s,color .22s,box-shadow .22s,transform .18s}
+  .svc-pill-btn::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sage);transition:background-color .22s}
+  .svc-pill-btn:hover{border-color:rgba(201,246,105,.5);background:rgba(243,240,232,.08);color:#fff}
+  .svc-pill-btn:active{transform:scale(.97)}
+  .svc-pill-btn[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--lime-ink);font-weight:600;box-shadow:0 0 0 4px rgba(201,246,105,.14)}
+  .svc-pill-btn[aria-pressed="true"]::before{background:var(--lime-ink)}
+  .svc-pill-btn:focus-visible,.svc-item:focus-visible,.svc-any:focus-visible{outline:2px solid #C9F669;outline-offset:3px}
+  .svc-grid{margin-top:18px}
+  .svc-item{cursor:pointer;border-color:rgba(243,240,232,.08);transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .22s,background-color .22s,box-shadow .25s}
+  .svc-item[aria-pressed="true"]{border-color:#C9F669;background:var(--card-dark-2);box-shadow:0 0 0 1px #C9F669,0 0 30px -6px rgba(201,246,105,.42)}
+  .svc-item[aria-pressed="true"]:hover{transform:translateY(-2px)}
+  .svc-item .no{transition:opacity .2s}
+  .svc-check{position:absolute;top:22px;right:20px;display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;background:#C9F669;color:var(--lime-ink);font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:0;transform:scale(.85);transition:opacity .22s,transform .22s cubic-bezier(.2,.7,.2,1)}
+  .svc-check svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .svc-item[aria-pressed="true"] .svc-check,.svc-any[aria-pressed="true"] .svc-check{opacity:1;transform:none}
+  .svc-item[aria-pressed="true"] .no{opacity:0}
+  .svc-any{cursor:pointer;position:relative;padding:12px 110px 12px 14px;border-radius:16px;border:1px dashed rgba(243,240,232,.18);transition:border-color .22s,background-color .22s,box-shadow .25s}
+  .svc-any:hover{border-color:rgba(201,246,105,.45);background:rgba(243,240,232,.03)}
+  .svc-any[aria-pressed="true"]{border-style:solid;border-color:#C9F669;background:rgba(201,246,105,.06);box-shadow:0 0 0 1px #C9F669,0 0 26px -8px rgba(201,246,105,.4)}
+  .svc-any .svc-check{top:50%;right:14px;margin-top:-11px}
+
+  .svc-preview{position:relative;z-index:1;margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;padding:24px 26px;border-radius:22px;background:linear-gradient(135deg,rgba(201,246,105,.08),rgba(243,240,232,.03) 55%);border:1px solid rgba(201,246,105,.22)}
+  .svc-preview-kicker{margin:0 0 6px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+  .svc-preview h3{margin:0;font-size:21px;font-weight:600;letter-spacing:-.02em;color:var(--offwhite);line-height:1.25}
+  .svc-preview-rows{display:grid;gap:10px;margin-top:16px}
+  .svc-preview-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}
+  .svc-preview-row .lbl{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(218,215,205,.62);padding-top:6px}
+  .svc-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+  .svc-tags li{display:inline-flex;align-items:center;min-height:30px;padding:4px 11px;border-radius:999px;font-size:13.5px;line-height:1.3;background:rgba(243,240,232,.07);border:1px solid rgba(243,240,232,.12);color:rgba(242,240,234,.9)}
+  .svc-tags.stack li{background:transparent;border-style:dashed;border-color:rgba(181,196,156,.38);color:var(--sage);font-family:var(--mono);font-size:12.5px}
+  .svc-preview-cta{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:230px}
+  .svc-preview-cta .btn{height:52px}
+  .svc-preview-cta .svc-mail{justify-content:center}
+  .svc-preview-note{margin:0;text-align:center;font-size:12.5px;color:rgba(218,215,205,.62)}
+  /* Keep the preview height stable across project types (no layout jump) */
+  .svc-preview{min-height:300px}
+  @media (max-width:1200px){.svc-preview{min-height:380px}}
+  @media (max-width:1000px){.svc-preview{min-height:500px}}
+  @media (max-width:900px){.svc-preview{min-height:500px}}
+  @media (max-width:700px){.svc-preview{min-height:680px}}
+  .svc-swap{transition:opacity .22s ease,translate .22s cubic-bezier(.2,.7,.2,1)}
+  .svc-preview.is-swapping .svc-swap{opacity:0;translate:0 6px}
+  @media (max-width:900px){
+    .svc-preview{grid-template-columns:1fr;gap:20px}
+    .svc-preview-cta{min-width:0}
+    .svc-preview-row{grid-template-columns:1fr;gap:6px}
+    .svc-preview-row .lbl{padding-top:0}
+  }
+  @media (max-width:640px){
+    .svc-preview{padding:20px 18px;border-radius:18px}
+    .svc-preview-cta .btn{width:100%}
+    .svc-any{padding:14px 14px 44px}
+    .svc-any .svc-check{top:auto;bottom:12px;margin-top:0}
+    .svc-pill-btn{font-size:13.5px;padding:6px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .svc-swap,.svc-check{transition:none!important}
+    .svc-preview.is-swapping .svc-swap{opacity:1;translate:0 0}
+  }
 </style>
 </head>
 <body id="top">
@@ -755,50 +820,81 @@
               <p class="svc-lead">I take on custom software projects for founders, teams and independent businesses: from a new website or app to backend systems, integrations and fixes on an existing codebase. Tell me what you want to build or improve, and I will reply with a clear view of scope and next steps.</p>
             </div>
             <div class="svc-actions">
-              <a class="btn btn-lime" href="mailto:chenruozhu0614@gmail.com?subject=Custom%20Development%20Inquiry">Discuss your project <span class="arr" aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-lime" id="svc-top-btn" href="mailto:chenruozhu0614@gmail.com?subject=Inquiry%3A%20Custom%20Website%20or%20Storefront&amp;body=Hi%20Vesper%2C%0D%0A%0D%0AProject%20type%3A%20Custom%20websites%20%26%20storefronts%0D%0AWhat%20I%20want%20to%20build%20or%20fix%3A%0D%0ATimeline%3A%0D%0ALinks%20or%20current%20setup%3A%0D%0A%0D%0AThanks%21">Discuss your project <span class="arr" aria-hidden="true">&rarr;</span></a>
               <div class="svc-mail"><a href="mailto:chenruozhu0614@gmail.com?subject=Custom%20Development%20Inquiry">chenruozhu0614@gmail.com</a><button type="button" class="copy-btn" aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>Copy</button><span class="copy-pill" role="status" aria-live="polite"></span></div>
             </div>
           </div>
 
-          <div class="svc-grid">
-            <article class="svc-item">
+                    <div class="svc-picker">
+            <p class="svc-picker-label" id="svc-picker-label">Choose a project type <span>Pick one to preview typical deliverables and pre-fill your inquiry email.</span></p>
+            <div class="svc-pills" role="group" aria-labelledby="svc-picker-label">
+              <button type="button" class="svc-pill-btn" data-track="websites" aria-pressed="true">Websites</button>
+              <button type="button" class="svc-pill-btn" data-track="apps" aria-pressed="false">Web &amp; mobile apps</button>
+              <button type="button" class="svc-pill-btn" data-track="backend" aria-pressed="false">Backend &amp; APIs</button>
+              <button type="button" class="svc-pill-btn" data-track="integrations" aria-pressed="false">Integrations</button>
+              <button type="button" class="svc-pill-btn" data-track="proxy" aria-pressed="false">Proxy tooling</button>
+              <button type="button" class="svc-pill-btn" data-track="automation" aria-pressed="false">Automation &amp; fixes</button>
+              <button type="button" class="svc-pill-btn" data-track="other" aria-pressed="false">Other / Custom coding</button>
+            </div>
+          </div>
+
+<div class="svc-grid">
+            <article class="svc-item" role="button" tabindex="0" aria-pressed="true" data-track="websites">
               <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
-              <span class="no">01</span>
+              <span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Selected</span><span class="no">01</span>
               <h3>Custom websites &amp; storefronts</h3>
               <p>Marketing sites, landing pages, product and proxy storefronts, and portfolio or business sites that load fast and are easy to maintain.</p>
             </article>
-            <article class="svc-item">
+            <article class="svc-item" role="button" tabindex="0" aria-pressed="false" data-track="apps">
               <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M3 17h13"/><rect x="17" y="8" width="4" height="12" rx="1"/></svg></span>
-              <span class="no">02</span>
+              <span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Selected</span><span class="no">02</span>
               <h3>Web &amp; mobile apps</h3>
               <p>Full-stack web apps, dashboards, client portals and mobile-friendly app experiences built with React, Next.js and TypeScript.</p>
             </article>
-            <article class="svc-item">
+            <article class="svc-item" role="button" tabindex="0" aria-pressed="false" data-track="backend">
               <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span>
-              <span class="no">03</span>
+              <span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Selected</span><span class="no">03</span>
               <h3>Backend, APIs &amp; databases</h3>
               <p>REST APIs, authentication, background jobs and data models on Node.js, PostgreSQL and Supabase, with explicit error and failure handling.</p>
             </article>
-            <article class="svc-item">
+            <article class="svc-item" role="button" tabindex="0" aria-pressed="false" data-track="integrations">
               <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7V4M15 7V4M7 7h10v4a5 5 0 0 1-10 0z"/><path d="M12 16v4"/></svg></span>
-              <span class="no">04</span>
+              <span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Selected</span><span class="no">04</span>
               <h3>Integrations &amp; payments</h3>
               <p>Third-party API integrations, webhooks, payment and checkout flows, CRM and data sync between the tools your business already uses.</p>
             </article>
-            <article class="svc-item">
+            <article class="svc-item" role="button" tabindex="0" aria-pressed="false" data-track="proxy">
               <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
-              <span class="no">05</span>
+              <span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Selected</span><span class="no">05</span>
               <h3>Proxy &amp; network tooling</h3>
               <p>Proxy management dashboards, HTTP and SOCKS5 tooling, diagnostics and internal admin panels for network-heavy products.</p>
             </article>
-            <article class="svc-item">
+            <article class="svc-item" role="button" tabindex="0" aria-pressed="false" data-track="automation">
               <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.3-.6-.6-2.3z"/></svg></span>
-              <span class="no">06</span>
+              <span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Selected</span><span class="no">06</span>
               <h3>Automation, fixes &amp; deployment</h3>
               <p>Automation scripts, workflow tooling, bug fixes, performance work, CI setup and deployments for projects that are already running.</p>
             </article>
           </div>
-          <p class="svc-any"><span class="pill">Any coding work</span><span><strong>Something not listed?</strong> If your project involves writing, shipping or fixing production code, feel free to reach out and describe it.</span></p>
+          <div class="svc-any" role="button" tabindex="0" aria-pressed="false" data-track="other"><span class="pill">Any coding work</span><span><strong>Something not listed?</strong> If your project involves writing, shipping or fixing production code, feel free to reach out and describe it.</span><span class="svc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Selected</span></div>
+
+          <div class="svc-preview" id="svc-preview">
+            <div class="svc-preview-main">
+              <p class="svc-preview-kicker">Selected project type</p>
+              <h3 id="svc-preview-title" class="svc-swap">Custom websites &amp; storefronts</h3>
+              <div class="svc-preview-rows svc-swap">
+                <div class="svc-preview-row"><span class="lbl">Typical deliverables</span><ul class="svc-tags" id="svc-deliverables" aria-label="Typical deliverables"><li>Responsive page layouts</li><li>CMS or static site setup</li><li>Storefront &amp; product pages</li><li>Performance tuning &amp; deployment</li></ul></div>
+                <div class="svc-preview-row"><span class="lbl">Typical stack</span><ul class="svc-tags stack" id="svc-stack" aria-label="Typical stack"><li>Next.js</li><li>TypeScript</li><li>Static or managed hosting</li></ul></div>
+              </div>
+            </div>
+            <div class="svc-preview-cta">
+              <a class="btn btn-lime" id="svc-preview-btn" href="mailto:chenruozhu0614@gmail.com?subject=Inquiry%3A%20Custom%20Website%20or%20Storefront&amp;body=Hi%20Vesper%2C%0D%0A%0D%0AProject%20type%3A%20Custom%20websites%20%26%20storefronts%0D%0AWhat%20I%20want%20to%20build%20or%20fix%3A%0D%0ATimeline%3A%0D%0ALinks%20or%20current%20setup%3A%0D%0A%0D%0AThanks%21">Discuss your project <span class="arr" aria-hidden="true">&rarr;</span></a>
+              <div class="svc-mail"><a href="mailto:chenruozhu0614@gmail.com">chenruozhu0614@gmail.com</a><button type="button" class="copy-btn" aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>Copy</button><span class="copy-pill" role="status" aria-live="polite"></span></div>
+              <p class="svc-preview-note">Opens your email app with this project type filled in.</p>
+            </div>
+            <p class="sr-only" id="svc-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"></p>
+          </div>
+
 
           <div class="svc-process">
             <h3>How a project starts</h3>
@@ -1100,6 +1196,63 @@
     });
   }
   });
+
+  /* Services: project-type selector */
+  (function(){
+    var shell=document.querySelector('#services .svc-shell');
+    if(!shell) return;
+    var tracks={
+      websites:{title:'Custom websites & storefronts',subject:'Inquiry: Custom Website or Storefront',deliver:['Responsive page layouts','CMS or static site setup','Storefront & product pages','Performance tuning & deployment'],stack:['Next.js','TypeScript','Static or managed hosting']},
+      apps:{title:'Web & mobile apps',subject:'Inquiry: Web & Mobile App',deliver:['Product UI & dashboards','Accounts & permissions','API & persistent data','Mobile-friendly flows'],stack:['React','Next.js','TypeScript','Node.js','PostgreSQL / Supabase']},
+      backend:{title:'Backend, APIs & databases',subject:'Inquiry: Backend, APIs & Databases',deliver:['REST API endpoints','Authentication & access control','Database schema & migrations','Background jobs & error handling'],stack:['Node.js','TypeScript','PostgreSQL','Supabase']},
+      integrations:{title:'Integrations & payments',subject:'Inquiry: Integrations & Payments',deliver:['Third-party API connections','Webhook handling & retries','Payment or checkout flows','CRM & data sync'],stack:['Node.js','REST APIs','Webhooks','PostgreSQL']},
+      proxy:{title:'Proxy & network tooling',subject:'Inquiry: Proxy & Network Tooling',deliver:['Proxy management dashboard','HTTP / SOCKS5 tooling','Diagnostics & log views','Admin operations panel'],stack:['Python','Node.js','Linux networking']},
+      automation:{title:'Automation, fixes & deployment',subject:'Inquiry: Automation, Fixes & Deployment',deliver:['Automation scripts & workflows','Bug fixes & regression checks','CI setup','Deployment & handoff notes'],stack:['Python','TypeScript','Playwright','Docker','GitHub Actions']},
+      other:{title:'Other / Custom coding',subject:'Inquiry: Other Custom Coding',deliver:['Scope review of your coding task','Implementation, fix or feature work','Tests where the project supports them','Source & documented handoff'],stack:['Chosen to fit the project']}
+    };
+    var preview=shell.querySelector('#svc-preview');
+    var title=shell.querySelector('#svc-preview-title');
+    var deliv=shell.querySelector('#svc-deliverables');
+    var stack=shell.querySelector('#svc-stack');
+    var live=shell.querySelector('#svc-live');
+    var ctas=[shell.querySelector('#svc-top-btn'),shell.querySelector('#svc-preview-btn')].filter(Boolean);
+    var options=[].slice.call(shell.querySelectorAll('[data-track]'));
+    var current='websites',swapT=null;
+    function href(t){
+      var body=['Hi Vesper,','','Project type: '+t.title,'What I want to build or fix:','Timeline:','Links or current setup:','','Thanks!'].join('\r\n');
+      return 'mailto:chenruozhu0614@gmail.com?subject='+encodeURIComponent(t.subject)+'&body='+encodeURIComponent(body);
+    }
+    function fill(list,items){
+      list.textContent='';
+      items.forEach(function(x){var li=document.createElement('li');li.textContent=x;list.appendChild(li);});
+    }
+    function render(key){
+      var t=tracks[key];
+      title.textContent=t.title;
+      fill(deliv,t.deliver);
+      fill(stack,t.stack);
+      ctas.forEach(function(a){a.setAttribute('href',href(t));});
+      if(live) live.textContent=t.title+' selected. Typical deliverables: '+t.deliver.join(', ')+'.';
+    }
+    function select(key){
+      if(!tracks[key]||key===current) return;
+      current=key;
+      options.forEach(function(o){o.setAttribute('aria-pressed',o.getAttribute('data-track')===key?'true':'false');});
+      if(reduce){render(key);return;}
+      preview.classList.add('is-swapping');
+      clearTimeout(swapT);
+      swapT=setTimeout(function(){render(key);preview.classList.remove('is-swapping');},180);
+    }
+    options.forEach(function(o){
+      o.addEventListener('click',function(){select(o.getAttribute('data-track'));});
+      if(o.tagName!=='BUTTON'){
+        o.addEventListener('keydown',function(e){
+          if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();select(o.getAttribute('data-track'));}
+        });
+      }
+    });
+    render(current);
+  })();
 
   /* Mobile menu */
   var menu=document.querySelector('details.menu');

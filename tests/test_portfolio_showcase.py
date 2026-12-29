@@ -252,7 +252,7 @@ class PortfolioShowcaseTests(unittest.TestCase):
         self.assertEqual(len(services.find_all("li", cls="svc-step")), 3)
         inquiry = f"mailto:{email}?subject=Custom%20Development%20Inquiry"
         self.assertIn(inquiry, services.links())
-        self.assertEqual(len(services.find_all("button", cls="copy-btn")), 1)
+        self.assertEqual(len(services.find_all("button", cls="copy-btn")), 2)
         self.assertNotRegex(text, r"[\u3400-\u9fff]")
 
         # Placed directly after Selected Work, and reachable from header, mobile menu and footer.
@@ -266,6 +266,58 @@ class PortfolioShowcaseTests(unittest.TestCase):
         self.assertIn("#services", menu.links())
         self.assertIn("#services", self.home.one("footer", cls="site-footer").links())
         self.assertIn("#services", self.home.one("p", cls="hero-note").links())
+
+    def test_services_project_type_selector_is_interactive_and_accessible(self):
+        from urllib.parse import parse_qs, urlsplit
+
+        services = self.home.one("section", id="services")
+        tracks = ["websites", "apps", "backend", "integrations", "proxy", "automation", "other"]
+
+        cards = services.find_all("article", cls="svc-item")
+        self.assertEqual([c.attrs.get("data-track") for c in cards], tracks[:6])
+        for card in cards:
+            self.assertEqual(card.attrs.get("role"), "button")
+            self.assertEqual(card.attrs.get("tabindex"), "0")
+            self.assertIn(card.attrs.get("aria-pressed"), {"true", "false"})
+            self.assertEqual(len(card.find_all("span", cls="svc-check")), 1)
+        self.assertEqual([c.attrs.get("aria-pressed") for c in cards].count("true"), 1)
+
+        pills = services.find_all("button", cls="svc-pill-btn")
+        self.assertEqual([b.attrs.get("data-track") for b in pills], tracks)
+        for pill in pills:
+            self.assertEqual(pill.attrs.get("type"), "button")
+            self.assertIn(pill.attrs.get("aria-pressed"), {"true", "false"})
+
+        other = services.one(cls="svc-any")
+        self.assertEqual(other.attrs.get("data-track"), "other")
+        self.assertEqual(other.attrs.get("role"), "button")
+        self.assertEqual(other.attrs.get("tabindex"), "0")
+
+        preview = services.one(id="svc-preview")
+        self.assertTrue(preview.one(id="svc-preview-title").text())
+        self.assertGreaterEqual(len(preview.one(id="svc-deliverables").find_all("li")), 3)
+        self.assertGreaterEqual(len(preview.one(id="svc-stack").find_all("li")), 2)
+        self.assertEqual(preview.one(id="svc-live").attrs.get("aria-live"), "polite")
+
+        # Both "Discuss your project" buttons carry a pre-filled subject and starter body.
+        for cta_id in ("svc-top-btn", "svc-preview-btn"):
+            href = services.one("a", id=cta_id).attrs.get("href")
+            parsed = urlsplit(href)
+            self.assertEqual(parsed.scheme, "mailto")
+            self.assertEqual(parsed.path, "chenruozhu0614@gmail.com")
+            query = parse_qs(parsed.query)
+            self.assertTrue(query["subject"][0].startswith("Inquiry: "))
+            body = query["body"][0]
+            for prompt in ("Project type:", "What I want to build or fix:", "Timeline:", "Links or current setup:"):
+                self.assertIn(prompt, body)
+
+        source = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Services: project-type selector", source)
+        for key in tracks:
+            self.assertIn(f"{key}:{{title:", source)
+        self.assertIn("encodeURIComponent(t.subject)", source)
+        self.assertIn("encodeURIComponent(body)", source)
+        self.assertIn("aria-pressed", source)
 
     def test_homepage_links_are_valid(self):
         elements = self.home.find_all()
