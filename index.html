@@ -1,189 +1,974 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#07130f">
-  <meta name="description" content="Vesper Chen builds dependable AI systems, developer tools, automation workflows and backend infrastructure.">
-  <meta property="og:title" content="Vesper Chen · Software & AI Engineer">
-  <meta property="og:description" content="AI systems, developer tooling, automation and backend infrastructure—built with verifiable engineering evidence.">
-  <meta property="og:url" content="https://crz0614.github.io/ruozhu-portfolio/">
-  <link rel="canonical" href="https://crz0614.github.io/ruozhu-portfolio/">
-  <title>Vesper Chen · Software & AI Engineer</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/project-info.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vesper Chen","url":"https://crz0614.github.io/ruozhu-portfolio/","sameAs":["https://github.com/crz0614"],"knowsAbout":["API integration","workflow automation","Stripe payments","WordPress","PostgreSQL","backend engineering"]}</script>
-  <style>
-    :root{--bg:#07130f;--surface:#0d1d17;--card:#11251d;--line:#244237;--text:#f2f7f4;--muted:#a7bbb1;--mint:#62e6ae;--mint2:#baf7da;--paper:#eaf3ee;--ink:#10231a;--shadow:0 28px 80px #0007}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:4px}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16}.brand{font-weight:850;letter-spacing:-.02em;text-decoration:none}.nav-links{display:flex;gap:22px}.nav-links a{text-decoration:none;color:var(--muted);font-weight:700;font-size:14px}.nav-links a:hover{color:var(--text)}.hero{min-height:650px;padding:86px 0 72px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.7fr);gap:58px;align-items:center}.eyebrow,.kicker{color:var(--mint);font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(54px,8.5vw,104px);line-height:.93;letter-spacing:-.065em;margin:17px 0 28px;max-width:900px}.hero h1 span{color:var(--mint)}.lead{max-width:780px;color:var(--muted);font-size:clamp(18px,2.2vw,23px);line-height:1.55}.cn{color:#c5d7ce;margin-top:12px;max-width:730px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:850;background:var(--mint);color:#062017;border:1px solid var(--mint);transition:.2s transform,.2s background}.button:hover{transform:translateY(-2px);background:var(--mint2)}.button.secondary{background:transparent;color:var(--text);border-color:var(--line)}.button.secondary:hover{background:#ffffff0b}.availability{border:1px solid var(--line);background:linear-gradient(145deg,#10271e,#0b1a14);border-radius:22px;padding:28px;box-shadow:var(--shadow)}.availability .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 18px var(--mint);margin-right:9px}.availability h2{font-size:24px;line-height:1.2;margin:17px 0 10px}.availability p{color:var(--muted);margin:0}.quick-facts{display:grid;gap:12px;margin-top:24px}.fact{padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px}.fact span{color:var(--muted)}.section{padding:84px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:28px}.section h2{font-size:clamp(34px,5vw,56px);line-height:1;letter-spacing:-.045em;margin:9px 0 0}.section-head p{max-width:480px;color:var(--muted);margin:0}.services{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.service{padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}.service strong{display:block;font-size:19px;margin:14px 0 7px}.service p{color:var(--muted);font-size:14px;margin:0}.num{color:var(--mint);font:800 12px/1 ui-monospace,SFMono-Regular,monospace}.projects{background:var(--paper);color:var(--ink)}.projects .kicker{color:#087551}.projects .section-head p{color:#557065}.project-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.project{grid-column:span 6;min-height:340px;border:1px solid #cadbd2;border-radius:22px;background:#fff;padding:30px;display:flex;flex-direction:column;box-shadow:0 18px 45px #173b2a0b}.project.featured{grid-column:span 12;min-height:390px;background:#102a20;color:#eef8f3;border-color:#102a20}.project.deploy{grid-column:span 7}.project.runner{grid-column:span 5}.project-top{display:flex;justify-content:space-between;gap:20px}.project-type{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#177b5b}.featured .project-type{color:var(--mint)}.project h3{font-size:clamp(26px,3.6vw,42px);line-height:1.05;letter-spacing:-.04em;margin:16px 0 12px}.project p{color:#5a7066;max-width:800px;margin:0}.featured p{color:#b7cec2}.project-tags{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0}.project-tags span{font-size:12px;font-weight:800;padding:6px 9px;border-radius:99px;background:#e7f3ed}.featured .project-tags span{background:#ffffff12;color:#dff5e9}.project-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:24px}.project-links a{font-weight:850;text-decoration:none;border-bottom:1px solid currentColor}.project-links a:hover{color:#087551}.featured .project-links a:hover{color:var(--mint)}.evidence{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}.evidence h2{margin-top:10px}.principles{display:grid;gap:14px}.principle{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--surface)}.principle strong{display:block;margin-bottom:5px}.principle span{color:var(--muted);font-size:14px}.stack{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}.stack span{padding:8px 11px;border:1px solid var(--line);border-radius:99px;color:#c7d8d0;font-weight:750;font-size:13px}.contact{padding:75px 0 88px;border-top:1px solid #ffffff15;display:flex;align-items:end;justify-content:space-between;gap:34px}.contact h2{font-size:clamp(38px,6vw,72px);line-height:1;letter-spacing:-.05em;margin:10px 0 0;max-width:760px}.contact p{color:var(--muted);max-width:430px}.footer{border-top:1px solid #ffffff15;padding:24px 0 38px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:13px}@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:64px}.availability{max-width:560px}.services{grid-template-columns:repeat(2,1fr)}.project,.project.deploy,.project.runner{grid-column:span 12}.evidence{grid-template-columns:1fr}.section-head,.contact{align-items:start;flex-direction:column}}@media(max-width:620px){.wrap{width:min(100% - 24px,1180px)}.nav{height:auto;padding:18px 0;align-items:flex-start}.nav-links{gap:13px;flex-wrap:wrap;justify-content:flex-end}.nav-links a{font-size:12px}.hero{padding:54px 0}.hero h1{font-size:50px}.services{grid-template-columns:1fr}.section{padding:64px 0}.project{padding:23px;min-height:auto}.project-links{padding-top:20px}.footer{flex-direction:column}}
-  </style>
-  <style>
-    .status-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.status-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#ffffff08}.status-card b{display:block;font-size:13px}.status-card span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.status{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:850}.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#21b573}.status.pending::before{background:#e7ad36}.project-shot{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:top;border-radius:14px;border:1px solid #cadbd2;margin:22px 0 4px}.featured .project-shot{border-color:#ffffff24}.outcome{font-weight:800;color:#213c30!important;margin-bottom:9px!important}.featured .outcome{color:#e8fff3!important}.more-work{margin-top:22px;padding:20px 22px;border:1px dashed #a9c2b5;border-radius:16px;color:#557065}.more-work a{font-weight:800}.quote-note{font-size:13px;color:var(--muted)}.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.offer{border:1px solid var(--line);border-radius:18px;padding:25px;background:linear-gradient(145deg,#11251d,#0b1914)}.offer h3{font-size:21px;margin:10px 0 7px}.offer p,.offer li{color:var(--muted);font-size:14px}.offer ul{padding-left:18px}.offer .fit{color:var(--mint);font-weight:850;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
-    @media(max-width:700px){.status-strip,.offers{grid-template-columns:1fr}}
-    .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tool{border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(145deg,#11251d,#0b1914);display:flex;flex-direction:column;min-height:280px}.tool.live{background:#102a20;border-color:#1d4a38}.tool .project-type{color:var(--mint)}.tool h3{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.04em;margin:14px 0 10px}.tool p{color:var(--muted);margin:0}.tool .outcome{color:#e8fff3!important}.tool .project-tags span{background:#ffffff12;color:#dff5e9}.tool .project-links a:hover{color:var(--mint)}.bench{display:grid;gap:8px;margin:18px 0 0;padding:0;list-style:none}.bench li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;border-top:1px solid var(--line);padding-top:8px;color:#c7d8d0;font-size:13px}.bench b{color:var(--mint);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-    .commercial{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.demo-card{border:1px solid var(--line);border-radius:22px;padding:24px;background:linear-gradient(145deg,#11251d,#0b1914);display:flex;flex-direction:column;min-height:260px}.demo-card h3{font-size:clamp(24px,2.6vw,32px);line-height:1.08;letter-spacing:-.04em;margin:12px 0 10px}.demo-card p{color:var(--muted);margin:0}.demo-card .project-type{color:var(--mint)}.demo-card .project-links{margin-top:auto}
-    @media(max-width:900px){.tools,.commercial{grid-template-columns:1fr}}
-  </style>
-  </head>
-<body>
-  <header class="wrap nav">
-    <a class="brand" href="#top">Vesper Chen</a>
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#capabilities">Capabilities</a><a href="#commercial">Demos</a><a href="#tools">Tools</a><a href="failpack-demo/">Playground</a><a href="#projects">Projects</a><a href="#evidence">Approach</a><a href="https://github.com/crz0614">GitHub ↗</a>
-    </nav>
-  </header>
-  <main id="top">
-    <section class="wrap hero">
-      <div>
-        <div class="eyebrow">Software & AI Engineer</div>
-        <h1>I build systems that <span>do the work.</span></h1>
-        <p class="lead">I build payment flows, CRM/data integrations and operational automation with real backends, persistent state, tests, monitoring and explicit failure paths.</p>
-        <p class="cn">交付支付闭环、CRM／数据集成与业务自动化：真实后端、持久化数据、测试、监控及明确的失败恢复路径。</p>
-        <div class="actions"><a class="button" href="ai-quote-portal/">Try the quote portal</a><a class="button secondary" href="#commercial">See commercial demos</a><a class="button secondary" href="failpack-demo/">CI log playground</a><a class="button secondary" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a project brief ↗</a></div>
-        <div class="status-strip" aria-label="Verifiable delivery status"><div class="status-card"><b><span class="status">failpack + wt-slot published</span></b><span>23/23 and 27/27 automated tests passing</span></div><div class="status-card"><b><span class="status">Commerce Ops deployed</span></b><span>Seven-channel exports → PostgreSQL</span></div><div class="status-card"><b><span class="status pending">Live Stripe pending</span></b><span>Test keys required for payment verification</span></div></div>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1F3329">
+<meta name="description" content="Vesper Chen builds developer tools, payment flows, data integrations and operational automation, with source and tests you can inspect.">
+<title>Vesper Chen · Software &amp; AI Engineer</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1F3329;
+    --forest-deep:#13261D;
+    --forest-mid:#27473A;
+    --green:#344E41;
+    --green-soft:#4E665A;
+    --card-dark:#2A4337;
+    --card-dark-2:#2F4A3C;
+    --stone:#DAD7CD;
+    --stone-2:#D2D0C6;
+    --cream:#F3F0E8;
+    --cream-2:#EEECE8;
+    --white:#FBFAF7;
+    --offwhite:#F2F0EA;
+    --sage:#B5C49C;
+    --sage-2:#A3B18A;
+    --lime:#C5F06A;
+    --lime-ink:#14241B;
+    --ink:#1D1D1F;
+    --muted:#56544F;
+    --line:rgba(52,78,65,.12);
+    --line-dark:rgba(243,240,232,.10);
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+    --plus-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cpath d='M17 12.5v9M12.5 17h9' stroke='%23B5C49C' stroke-opacity='.13' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+    --plus-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cpath d='M17 12.5v9M12.5 17h9' stroke='%23344E41' stroke-opacity='.11' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+    --shadow-card:0 1px 0 rgba(255,255,255,.6) inset, 0 18px 40px -28px rgba(19,38,29,.35);
+    --shadow-float:0 30px 60px -30px rgba(8,20,14,.55), 0 2px 6px rgba(8,20,14,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--stone);color:var(--green);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+  a{color:inherit}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
+  code{font-family:var(--mono);font-size:.86em;color:var(--forest);background:rgba(52,78,65,.07);padding:1px 5px;border-radius:5px}
+  .wrap{width:min(1120px,calc(100% - 64px));margin:0 auto}
+  .mono{font-family:var(--mono);font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+  .arr{display:inline-block;transition:transform .2s ease}
+  a:hover .arr{transform:translateX(3px)}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;line-height:1;border-radius:14px;padding:0 24px;height:56px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease;white-space:nowrap}
+  .btn-lime{background:var(--lime);color:var(--lime-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 28px -12px rgba(197,240,106,.45)}
+  .btn-lime:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 32px -12px rgba(197,240,106,.6)}
+  .btn-lime .sep{opacity:.45;font-weight:400}
+  .btn-ghost-dark{color:var(--offwhite);border:1px solid rgba(243,240,232,.22);background:rgba(243,240,232,.04)}
+  .btn-ghost-dark:hover{border-color:rgba(243,240,232,.45);background:rgba(243,240,232,.08)}
+  .btn-green{background:var(--green);color:var(--cream);border-radius:10px;height:44px;font-size:15px;padding:0 18px}
+  .btn-green:hover{background:var(--forest)}
+  .btn-pill{border-radius:999px;background:var(--forest);color:var(--cream);height:50px;padding:0 24px}
+  .btn-pill:hover{background:var(--forest-deep)}
+  .btn-outline{border:1px solid rgba(52,78,65,.35);color:var(--green);border-radius:10px;height:44px;font-size:15px;font-weight:500;padding:0 16px}
+  .btn-outline:hover{border-color:var(--green);background:rgba(52,78,65,.05)}
+
+  /* Header */
+  .site-head{position:sticky;top:0;z-index:50;background:rgba(31,51,41,.92);backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid rgba(243,240,232,.07)}
+  .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--offwhite);font-weight:800;font-size:17px;letter-spacing:.02em;text-transform:uppercase}
+  .mark{width:34px;height:34px;border-radius:10px;background:var(--green);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(181,196,156,.25)}
+  .mark svg{display:block}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{color:rgba(242,240,234,.82);text-decoration:none;font-size:15px;font-weight:500;transition:color .18s}
+  .nav-links a:hover{color:#fff}
+  .nav-actions{display:flex;align-items:center;gap:18px}
+  .nav-actions .talk{color:rgba(242,240,234,.86);text-decoration:none;font-size:15px;font-weight:500}
+  .nav-actions .talk:hover{color:#fff}
+  .nav-btn{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:10px;border:1px solid rgba(243,240,232,.28);color:var(--offwhite);text-decoration:none;font-size:15px;font-weight:600;transition:background .18s,border-color .18s}
+  .nav-btn:hover{background:rgba(243,240,232,.08);border-color:rgba(243,240,232,.5)}
+  .menu{display:none;position:relative}
+  .menu summary{list-style:none;width:44px;height:42px;border-radius:10px;border:1px solid rgba(243,240,232,.22);display:grid;place-items:center;cursor:pointer}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu summary span,.menu summary span::before,.menu summary span::after{display:block;width:18px;height:1.6px;background:var(--offwhite);border-radius:2px;position:relative}
+  .menu summary span::before,.menu summary span::after{content:"";position:absolute;left:0}
+  .menu summary span::before{top:-6px}
+  .menu summary span::after{top:6px}
+  .menu-panel{position:absolute;right:0;top:52px;width:220px;background:var(--cream);border-radius:16px;padding:10px;box-shadow:var(--shadow-float);display:flex;flex-direction:column}
+  .menu:not([open]) .menu-panel{display:none}
+  .menu-panel a{padding:11px 12px;border-radius:10px;text-decoration:none;color:var(--green);font-weight:500;font-size:15px}
+  .menu-panel a:hover{background:rgba(52,78,65,.07)}
+
+  /* Hero */
+  .hero{position:relative;background:var(--forest);color:var(--offwhite);overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background-image:var(--plus-dark);background-size:34px 34px;background-position:0 0;pointer-events:none;
+    -webkit-mask-image:radial-gradient(ellipse 760px 560px at 62% 42%, #000 0%, rgba(0,0,0,.35) 70%, rgba(0,0,0,.2) 100%);
+    mask-image:radial-gradient(ellipse 760px 560px at 62% 42%, #000 0%, rgba(0,0,0,.35) 70%, rgba(0,0,0,.2) 100%)}
+  .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(180deg,rgba(31,51,41,0),rgba(19,38,29,.35));pointer-events:none}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:56px;align-items:center;padding:84px 0 64px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin:0 0 26px}
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(197,240,106,.14)}
+  h1{margin:0 0 26px;font-weight:800;font-size:clamp(46px,5.3vw,74px);line-height:.98;letter-spacing:-.05em;color:var(--offwhite)}
+  h1 .accent{display:block;color:var(--sage)}
+  .lead{margin:0;max-width:520px;font-size:18px;line-height:1.62;color:rgba(218,215,205,.86)}
+  .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:36px}
+  .hero-note{margin:18px 0 0;font-size:14.5px;color:rgba(218,215,205,.7)}
+  .hero-note a{color:var(--offwhite);text-underline-offset:3px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;padding:0;list-style:none}
+  .chips li{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;border-radius:999px;border:1px solid rgba(243,240,232,.14);background:rgba(243,240,232,.05);font-size:13.5px;color:rgba(242,240,234,.86)}
+  .chips li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sage)}
+
+  /* Hero panel */
+  .panel-wrap{position:relative;padding:10px 0 0}
+  .panel{position:relative;background:var(--cream);color:var(--green);border-radius:22px;padding:22px 22px 20px;box-shadow:var(--shadow-float)}
+  .panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--green-soft);padding:0 4px 16px}
+  .panel-top .dots{display:inline-flex;gap:5px}
+  .panel-top .dots i{width:8px;height:8px;border-radius:50%;background:#D6D2C8;display:block}
+  .panel h2{margin:0 4px 14px;font-size:15px;font-weight:600;color:var(--green);letter-spacing:0}
+  .plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .plist a{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--white);border:1px solid rgba(52,78,65,.08);text-decoration:none;transition:border-color .18s,transform .18s}
+  .plist a:hover{border-color:rgba(52,78,65,.28);transform:translateY(-1px)}
+  .plist .n{font-family:var(--mono);font-size:12px;color:var(--green-soft);white-space:nowrap}
+  .plist strong{display:block;font-size:15px;font-weight:600;color:var(--forest);line-height:1.3}
+  .plist small{display:block;font-size:12.5px;color:var(--green-soft);line-height:1.35;margin-top:1px}
+  .tag{font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:4px 8px;border-radius:999px;background:rgba(197,240,106,.38);color:var(--forest);white-space:nowrap}
+  .tag.alt{background:rgba(52,78,65,.08);color:var(--green)}
+  .float{position:relative;margin:14px 0 0 22px;width:max-content;max-width:calc(100% - 44px);background:var(--forest-deep);color:var(--offwhite);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow-float);border:1px solid rgba(181,196,156,.16);min-width:250px}
+  .float .k{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage)}
+  .float .k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
+  .float p{margin:6px 0 0;font-size:14.5px;line-height:1.45;color:rgba(242,240,234,.9)}
+  .float b{color:#fff;font-weight:600}
+
+  /* Strip */
+  .strip-zone{background:var(--forest);padding:0 0 0}
+  .strip{position:relative;z-index:2;background:var(--cream);border-radius:22px;padding:22px 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;box-shadow:0 24px 50px -34px rgba(19,38,29,.45);margin-top:-8px}
+  .strip .lbl{font-size:14px;color:var(--green-soft);white-space:nowrap}
+  .strip ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:flex-end}
+  .strip li{font-weight:600;font-size:15px;color:var(--green);letter-spacing:-.01em}
+  .strip li span{color:var(--sage-2);margin-right:8px;font-weight:500}
+
+  /* Sections */
+  .section{padding:104px 0}
+  .sec-head{text-align:center;max-width:720px;margin:0 auto 52px}
+  .sec-kicker{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-soft);margin:0 0 16px}
+  .sec-kicker::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--green);transform:rotate(45deg)}
+  h2{margin:0;font-weight:400;font-size:clamp(32px,3.4vw,44px);line-height:1.1;letter-spacing:-.025em;color:var(--green)}
+  .sec-sub{margin:14px auto 0;font-size:17px;line-height:1.6;color:var(--green-soft);max-width:600px}
+  .on-dark h2{color:var(--offwhite)}
+  .on-dark .sec-kicker{color:var(--sage)}
+  .on-dark .sec-kicker::before{background:var(--lime)}
+  .on-dark .sec-sub{color:rgba(218,215,205,.78)}
+
+  .stone{background-color:var(--stone);background-image:var(--plus-light);background-size:34px 34px}
+  .dark{position:relative;background-color:var(--forest);background-image:var(--plus-dark);background-size:34px 34px;color:var(--offwhite)}
+  .curve-top{border-radius:56px 56px 0 0}
+  .dark + .stone.curve-top, .stone + .dark.curve-top{margin-top:-56px;position:relative;z-index:1}
+  .dark{padding-bottom:56px}
+  .stone.curve-top{padding-top:96px}
+
+  /* Group label */
+  .group{display:flex;align-items:center;gap:14px;margin:0 0 18px;color:var(--green-soft);font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+  .group::after{content:"";flex:1;height:1px;background:rgba(52,78,65,.14)}
+  .group + .cards{margin-bottom:44px}
+  .on-dark .group{color:var(--sage)}
+  .on-dark .group::after{background:rgba(243,240,232,.12)}
+
+  /* Project cards */
+  .cards{display:grid;gap:18px}
+  .cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards.four .pcard{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:20px;align-items:start;padding:28px 30px}
+  .cards.four .pcard .icon{grid-column:1;grid-row:1 / span 5;margin:0}
+  .cards.four .pcard .kind,.cards.four .pcard h3,.cards.four .pcard > p:not(.kind),.cards.four .pcard .plinks{grid-column:2}
+  .cards.four .pcard .kind{margin-bottom:6px}
+  .cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pcard{position:relative;display:flex;flex-direction:column;background:var(--cream);border-radius:22px;padding:26px 26px 24px;border:1px solid rgba(52,78,65,.06);box-shadow:var(--shadow-card);min-width:0}
+  .pcard.feature{background:var(--white)}
+  .icon{width:46px;height:46px;border-radius:13px;background:var(--green);display:grid;place-items:center;margin-bottom:22px;color:var(--sage)}
+  .icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .pcard .num{position:absolute;top:28px;right:26px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--green-soft)}
+  .pcard h3{margin:0 0 10px;font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.3;color:var(--forest)}
+  .pcard h3 a{text-decoration:none}
+  .pcard h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+  .pcard h3 .go{color:var(--green-soft);font-weight:400;margin-left:4px}
+  .kind{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--green-soft);margin:0 0 8px}
+  .pcard p{margin:0;font-size:15px;line-height:1.62;color:#4A5F54}
+  .state{display:block;margin-top:12px;padding:9px 12px;border-radius:10px;background:rgba(52,78,65,.06);border:1px dashed rgba(52,78,65,.22);font-size:13.5px;line-height:1.5;color:var(--green)}
+  .state::before{content:"Status: ";font-weight:600}
+  .plinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:22px}
+  .plinks a{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:background .18s,border-color .18s}
+  .plinks .live{background:var(--green);color:var(--cream)}
+  .plinks .live:hover{background:var(--forest)}
+  .plinks .src{border:1px solid rgba(52,78,65,.22);color:var(--green)}
+  .plinks .src:hover{border-color:var(--green);background:rgba(52,78,65,.05)}
+  .url{display:block;margin-top:12px;font-family:var(--mono);font-size:11.5px;color:var(--green-soft);text-decoration:none;overflow-wrap:anywhere;line-height:1.5}
+  .url:hover{color:var(--forest);text-decoration:underline}
+
+  .also{margin:8px auto 0;text-align:center;font-size:15px;color:var(--green-soft)}
+  .also a{color:var(--green);font-weight:500;text-underline-offset:3px}
+
+  /* Demos on dark */
+  .demo{display:flex;flex-direction:column;background:var(--cream);border-radius:22px;padding:24px;min-width:0;text-decoration:none;transition:transform .18s ease}
+  .demo:hover{transform:translateY(-2px)}
+  .demo .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .demo .icon{margin:0;width:42px;height:42px;border-radius:12px}
+  .demo .icon svg{width:20px;height:20px}
+  .demo .num{font-family:var(--mono);font-size:12px;color:var(--green-soft)}
+  .demo h3{margin:0 0 8px;font-size:18px;font-weight:600;letter-spacing:-.015em;color:var(--forest);line-height:1.3}
+  .demo p{margin:0 0 18px;font-size:14.5px;line-height:1.6;color:#4A5F54}
+  .demo .open{margin-top:auto;font-size:14px;font-weight:600;color:var(--green)}
+  .demo .url{margin-top:8px}
+
+  /* Practice */
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+  .block{background:var(--cream);border-radius:22px;padding:30px 30px 26px;border:1px solid rgba(52,78,65,.06);box-shadow:var(--shadow-card)}
+  .block h3{margin:0 0 8px;font-size:20px;font-weight:600;letter-spacing:-.015em;color:var(--forest)}
+  .cap,.svc{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid rgba(52,78,65,.10)}
+  .cap:first-of-type,.svc:first-of-type{margin-top:12px}
+  .cap .no,.svc .no{font-family:var(--mono);font-size:12px;color:var(--green-soft);padding-top:4px}
+  .cap strong,.svc strong{display:block;font-size:16px;font-weight:600;color:var(--forest)}
+  .cap p,.svc p{margin:4px 0 0;font-size:14.5px;line-height:1.6;color:#4A5F54}
+  .svc{grid-template-columns:minmax(0,1fr)}
+  .svc-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .dur{font-family:var(--mono);font-size:12px;color:var(--forest);background:rgba(197,240,106,.42);padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .svc-note{margin:16px 0 0;font-size:13.5px;color:var(--green-soft)}
+
+  /* Approach */
+  .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .principle{background:var(--card-dark);border:1px solid rgba(243,240,232,.08);border-radius:22px;padding:28px 26px}
+  .principle .no{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--sage)}
+  .principle strong{display:block;margin:14px 0 8px;font-size:19px;font-weight:600;color:var(--offwhite);letter-spacing:-.015em}
+  .principle p{margin:0;font-size:15px;line-height:1.62;color:rgba(218,215,205,.8)}
+  .stack-row{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .stack-row span{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;border-radius:999px;border:1px solid rgba(243,240,232,.14);font-size:13.5px;color:rgba(242,240,234,.86)}
+  .stack-row span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sage)}
+
+  /* Contact */
+  .contact-card{background:var(--cream);border-radius:28px;padding:56px 56px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;box-shadow:var(--shadow-card)}
+  .contact-card h2{text-align:left}
+  .contact-card .sec-kicker{margin-bottom:16px}
+  .contact-side p{margin:0 0 22px;font-size:16px;line-height:1.65;color:#4A5F54}
+  .mail-big{display:inline-block;font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.02em;color:var(--forest);text-decoration:none;border-bottom:2px solid var(--lime);padding-bottom:2px;overflow-wrap:anywhere}
+  .contact-side .small{margin:20px 0 0;font-size:13.5px;color:var(--green-soft)}
+  .contact-side .small a{color:var(--green)}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+
+  /* Project info */
+  .project-info{background:var(--stone);padding:0 0 72px}
+  .pi-card{width:min(520px,100%);margin:0 auto;background:var(--white);border-radius:20px;padding:24px 26px;border:1px solid rgba(52,78,65,.08);box-shadow:var(--shadow-card);text-align:left}
+  .pi-label{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--green-soft)}
+  .pi-dot{width:8px;height:8px;border-radius:50%;background:#3FAE62;box-shadow:0 0 0 4px rgba(63,174,98,.16)}
+  .pi-name{display:block;margin-top:12px;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--forest)}
+  .pi-role{margin:4px 0 0;font-size:14.5px;color:var(--green-soft)}
+  .pi-contact{margin-top:14px;padding-top:14px;border-top:1px solid rgba(52,78,65,.10)}
+  .pi-contact a{font-size:14.5px;font-weight:500;color:var(--green);text-decoration:none}
+  .pi-contact a:hover{text-decoration:underline}
+
+  /* Footer */
+  .site-footer{background:var(--green);color:rgba(218,215,205,.86);background-image:var(--plus-dark);background-size:34px 34px}
+  .foot-top{padding:64px 0 40px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
+  .foot-brand p{margin:16px 0 22px;max-width:300px;font-size:14.5px;line-height:1.6;color:rgba(218,215,205,.75)}
+  .foot-col h4{margin:0 0 14px;font-size:14px;font-weight:600;color:var(--offwhite)}
+  .foot-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .foot-col a{font-size:14px;color:rgba(218,215,205,.74);text-decoration:none}
+  .foot-col a:hover{color:#fff}
+  .foot-bar{border-top:1px solid rgba(243,240,232,.12);padding:20px 0 24px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+  .foot-bar p{margin:0;font-size:13.5px;color:rgba(218,215,205,.8)}
+  .foot-bar a{color:var(--offwhite);text-underline-offset:3px}
+  .foot-bar .top{font-size:13.5px;color:rgba(218,215,205,.8);text-decoration:none}
+
+
+  @media (max-width:1080px){
+    .cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards.four .pcard{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:20px;align-items:start;padding:28px 30px}
+  .cards.four .pcard .icon{grid-column:1;grid-row:1 / span 5;margin:0}
+  .cards.four .pcard .kind,.cards.four .pcard h3,.cards.four .pcard > p:not(.kind),.cards.four .pcard .plinks{grid-column:2}
+  .cards.four .pcard .kind{margin-bottom:6px}
+    .hero-grid{gap:36px}
+  }
+  @media (max-width:900px){
+    .cards.four{grid-template-columns:1fr}
+    .nav-links,.nav-actions .talk{display:none}
+    .menu{display:block}
+    .hero-grid{grid-template-columns:1fr;padding:56px 0 48px;gap:44px}
+    .panel-wrap{max-width:620px}
+    .cards.three{grid-template-columns:1fr}
+    .split,.contact-card{grid-template-columns:1fr}
+    .principles{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr 1fr}
+    .strip{grid-template-columns:1fr;gap:12px}
+    .strip ul{justify-content:flex-start}
+    .contact-card{padding:40px 32px}
+    .curve-top{border-radius:36px 36px 0 0}
+    .dark + .stone.curve-top,.stone + .dark.curve-top{margin-top:-36px}
+  }
+  @media (max-width:640px){
+    .cards.four .pcard{display:flex;padding:22px 20px}
+    .cards.four .pcard .icon{margin-bottom:18px}
+    .wrap{width:min(1120px,calc(100% - 36px))}
+    .nav{height:68px}
+    .section{padding:76px 0}
+    .stone.curve-top{padding-top:72px}
+    h1{font-size:46px;letter-spacing:-.045em}
+    .lead{font-size:16.5px}
+    .hero-cta{flex-direction:column;align-items:stretch}
+    .hero-cta .btn{width:100%}
+    .cards.four,.cards.two{grid-template-columns:1fr}
+    .pcard,.demo,.block{padding:22px 20px}
+    .float{margin:12px 0 0;width:auto;max-width:none;min-width:0}
+    .panel-wrap{padding-bottom:0}
+    .foot-top{grid-template-columns:1fr;padding-top:48px}
+    .contact-card{padding:32px 22px;border-radius:22px}
+    .sec-head{margin-bottom:36px}
+    .plist a{grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:12px}
+    .plist .tag{font-size:10.5px;padding:4px 7px}
+  }
+  @media (max-width:380px){
+    h1{font-size:40px}
+    .brand{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+
+  /* ===== Motion: HypeProxies-style dynamics ===== */
+  @keyframes hpbcIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+  @keyframes hpbcLift{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+  @keyframes hpbUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes hpbPulse{0%,100%{box-shadow:0 0 0 0 rgba(197,240,106,.55)}50%{box-shadow:0 0 0 6px rgba(197,240,106,0)}}
+  @keyframes hpbFlow{to{background-position:-200% 0}}
+  @keyframes hpbCopied{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+  @keyframes hpuTick{from{opacity:0;transform:translateY(6px) scale(.94)}to{opacity:1;transform:none}}
+  @keyframes hbhFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes hbhCatch{0%{opacity:.55}100%{opacity:1}}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes filterIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+
+  .hero .eyebrow{animation:hpbcIn .5s cubic-bezier(.2,.7,.2,1) .05s backwards}
+  .hero h1{animation:hpbcIn .6s cubic-bezier(.2,.7,.2,1) .14s backwards}
+  .hero .lead{animation:hpbcIn .6s cubic-bezier(.2,.7,.2,1) .26s backwards}
+  .hero .hero-cta{animation:hpbcIn .55s cubic-bezier(.2,.7,.2,1) .38s backwards}
+  .hero .hero-note{animation:hpbcIn .55s cubic-bezier(.2,.7,.2,1) .48s backwards}
+  .hero .chips{animation:hpbcIn .55s cubic-bezier(.2,.7,.2,1) .56s backwards}
+  .hero .panel{animation:hpbcLift .6s cubic-bezier(.2,.7,.2,1) .3s backwards}
+  .hero .float{animation:hpbcLift .55s cubic-bezier(.2,.7,.2,1) .62s backwards}
+  .hero .strip{animation:hpbUp .55s ease-out .7s backwards}
+  .eyebrow::before{animation:hpbPulse 2.4s ease-in-out infinite}
+  .float .k::before{animation:hpbPulse 2.4s ease-in-out .6s infinite}
+  .pi-dot{animation:hpbPulse 2.8s ease-in-out infinite}
+
+  .float-inner{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .float{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .35s}
+  .float:hover{transform:translateY(-4px);border-color:rgba(197,240,106,.4)}
+  .panel-wrap .float .bob{animation:hbhFloat 6s ease-in-out infinite}
+
+  .panel-flow{height:3px;border-radius:999px;margin:0 4px 14px;background:linear-gradient(90deg,rgba(52,78,65,.08) 0%,rgba(52,78,65,.08) 35%,var(--lime) 50%,rgba(52,78,65,.08) 65%,rgba(52,78,65,.08) 100%);background-size:200% 100%;animation:hpbFlow 6s linear infinite}
+  .plist a{position:relative;transition:border-color .22s cubic-bezier(.22,1,.36,1),background-color .22s cubic-bezier(.22,1,.36,1),transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s}
+  .plist a::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--lime);transform:scaleY(0);transform-origin:center;transition:transform .28s cubic-bezier(.23,1,.32,1)}
+  .plist a.is-active{border-color:rgba(52,78,65,.22);background:#fff;transform:translateY(-1px);box-shadow:0 10px 22px -16px rgba(19,38,29,.45)}
+  .plist a.is-active::before{transform:scaleY(1)}
+  .plist a.is-active .n{color:var(--forest)}
+  .plist a:hover{transform:translateX(3px)}
+  .plist .tag{transition:background-color .2s,transform .2s}
+  .plist a.is-active .tag{background:var(--lime)}
+  .plist a:hover .tag{transform:translateX(1px)}
+  .panel-progress{display:flex;gap:5px;margin:14px 4px 0}
+  .panel-progress i{flex:1;height:3px;border-radius:999px;background:rgba(52,78,65,.12);overflow:hidden;position:relative}
+  .panel-progress i::after{content:"";position:absolute;inset:0;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .panel-progress i.done::after{transform:scaleX(1)}
+  .panel-progress i.now::after{transform:scaleX(1);background:linear-gradient(90deg,var(--green),#7fae4a);animation:segFill var(--cycle,3.2s) linear both}
+  @keyframes segFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  /* Scroll reveals */
+  .js .rv{opacity:0;translate:0 18px;transition:opacity .6s cubic-bezier(.2,.7,.2,1),translate .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+  .js .rv.in{opacity:1;translate:0 0}
+  .js .rv.done{transition-delay:0ms}
+
+  /* Card hover */
+  .pcard,.demo,.block,.principle{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s cubic-bezier(.2,.7,.2,1),border-color .22s}
+  .pcard{border-color:rgba(52,78,65,.06)}
+  .pcard:hover,.block:hover{transform:translateY(-4px);border-color:rgba(78,102,90,.32);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 26px 44px -26px rgba(19,38,29,.42)}
+  .demo:hover{transform:translateY(-4px);box-shadow:0 26px 44px -24px rgba(8,20,14,.6)}
+  .principle{transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .22s,background-color .22s}
+  .principle:hover{transform:translateY(-3px);border-color:rgba(197,240,106,.35);background:var(--card-dark-2)}
+  .pcard .icon,.demo .icon{transition:transform .3s cubic-bezier(.23,1,.32,1),background-color .25s}
+  .pcard:hover .icon,.demo:hover .icon{transform:translateY(-2px) rotate(-3deg)}
+  .pcard h3 .go,.demo .open .arr{display:inline-block;transition:transform .25s cubic-bezier(.23,1,.32,1),color .2s}
+  .pcard:hover h3 .go{transform:translateX(4px);color:var(--forest)}
+  .demo .open .arr{margin-left:2px}
+  .demo:hover .open .arr{transform:translateX(4px)}
+  .pcard.is-filtered,.group.is-filtered,.cards.is-filtered{animation:filterIn .42s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--fd,0ms)}
+  .is-hidden{display:none!important}
+
+  /* Filter tabs */
+  .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:-18px auto 40px;padding:6px;width:max-content;max-width:100%;border-radius:999px;background:rgba(52,78,65,.07);border:1px solid rgba(52,78,65,.08)}
+  .filters button{appearance:none;border:0;cursor:pointer;font:600 14px/1 var(--sans);color:var(--green);background:transparent;height:40px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;transition:background-color .2s cubic-bezier(.22,1,.36,1),color .2s,box-shadow .2s,transform .18s}
+  .filters button:hover{background:rgba(52,78,65,.08)}
+  .filters button[aria-selected="true"]{background:var(--forest);color:var(--offwhite);box-shadow:0 8px 18px -10px rgba(19,38,29,.6)}
+  .filters button:active{transform:scale(.97)}
+  .filters button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .filters .c{font-family:var(--mono);font-size:11px;font-weight:500;padding:2px 6px;border-radius:999px;background:rgba(52,78,65,.1);color:var(--green-soft)}
+  .filters button[aria-selected="true"] .c{background:rgba(197,240,106,.22);color:var(--lime)}
+  .filter-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  /* Copy email */
+  .mail-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .copy-btn{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:999px;border:1px solid rgba(52,78,65,.28);background:transparent;color:var(--green);font:600 13px/1 var(--sans);transition:background-color .18s,border-color .18s,transform .18s}
+  .copy-btn:hover{background:rgba(52,78,65,.06);border-color:var(--green)}
+  .copy-btn:active{transform:scale(.96)}
+  .copy-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .copy-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .copy-pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:999px;background:var(--lime);color:var(--lime-ink);font:600 12.5px/1 var(--sans);opacity:0;transform:scale(.9);pointer-events:none;transition:opacity .2s}
+  .copy-pill.show{animation:hpbCopied .45s cubic-bezier(.2,.7,.2,1) both;opacity:1;transform:none}
+  .copy-pill.fail{background:#f1d7c8}
+
+  /* Mobile menu */
+  .menu summary span,.menu summary span::before,.menu summary span::after{transition:transform .25s cubic-bezier(.23,1,.32,1),opacity .2s,top .25s}
+  .menu[open] summary span{background:transparent}
+  .menu[open] summary span::before{top:0;transform:rotate(45deg)}
+  .menu[open] summary span::after{top:0;transform:rotate(-45deg)}
+  .menu[open] .menu-panel{animation:menuIn .28s cubic-bezier(.23,1,.32,1) both;transform-origin:top right}
+  .nav-links a{position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:2px;background:var(--lime);transform:scaleX(0);transition:transform .25s cubic-bezier(.23,1,.32,1)}
+  .nav-links a:hover::after,.nav-links a.is-current::after{transform:scaleX(1)}
+  .site-head.is-scrolled{box-shadow:0 10px 30px -22px rgba(0,0,0,.7)}
+
+  @media (max-width:640px){
+    .filters{width:100%;border-radius:18px;justify-content:flex-start;margin-bottom:32px}
+    .filters button{height:38px;padding:0 13px;font-size:13.5px}
+    .menu-panel{width:min(280px,calc(100vw - 36px))}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .js .rv{opacity:1;translate:0 0}
+    .panel-flow{background:rgba(52,78,65,.12)}
+  }
+</style>
+</head>
+<body id="top">
+  <header class="site-head">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Vesper Chen, back to top">
+        <span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 5.5h10M4 9h7M4 12.5h10" stroke="#C5F06A" stroke-width="1.8" stroke-linecap="round"/><circle cx="13.2" cy="9" r="1.5" fill="#B5C49C"/></svg></span>
+        Vesper Chen
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#demos">Demos</a>
+        <a href="#practice">Practice</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="talk" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a brief</a>
+        <a class="nav-btn" href="https://github.com/crz0614">GitHub</a>
+        <details class="menu">
+          <summary aria-label="Open menu"><span></span></summary>
+          <div class="menu-panel">
+            <a href="#work">Work</a>
+            <a href="#demos">Demos</a>
+            <a href="#practice">Practice</a>
+            <a href="#approach">Approach</a>
+            <a href="#contact">Contact</a>
+            <a href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a brief</a>
+          </div>
+        </details>
       </div>
-      <aside class="availability" aria-label="Current focus">
-        <div><span class="dot"></span><b>Available for focused remote projects</b></div>
-        <h2>From unclear workflow to working software.</h2>
-        <p>I can scope, build, test and deploy small-to-medium technical projects independently.</p>
-        <div class="quick-facts"><div class="fact"><span>Focus</span><b>AI + Automation</b></div><div class="fact"><span>Delivery</span><b>Source + Tests</b></div><div class="fact"><span>Work style</span><b>Remote / Async</b></div></div>
-      </aside>
-    </section>
-
-    <section class="wrap section" id="offers">
-      <div class="section-head"><div><div class="kicker">Easy first engagement</div><h2>Scoped service packages</h2></div><p>Start with one funded milestone, objective acceptance criteria and a documented handoff. No unpaid trials.</p></div>
-      <div class="offers">
-        <article class="offer"><span class="fit">2–4 day milestone</span><h3>Integration rescue</h3><p>Fix a broken API, webhook, WordPress connector or deployment without rewriting the whole system.</p><ul><li>Reproduce and isolate the failure</li><li>Patch plus regression tests</li><li>Rollback and handoff notes</li></ul></article>
-        <article class="offer"><span class="fit">5–10 day milestone</span><h3>Workflow automation</h3><p>Replace repeated spreadsheet, CRM, email or file-handling work with a persistent, observable flow.</p><ul><li>Data mapping and idempotency</li><li>Retries, logs and alerts</li><li>Deployment documentation</li></ul></article>
-        <article class="offer"><span class="fit">7–14 day milestone</span><h3>Payment/API foundation</h3><p>Build a bounded first release around authentication, orders, Stripe, webhooks and admin operations.</p><ul><li>Server-priced transactions</li><li>Signed payment events</li><li>Refund and failure paths</li></ul></article>
-      </div>
-    </section>
-
-    <section class="wrap section" id="capabilities">
-      <div class="section-head"><div><div class="kicker">What I deliver</div><h2>Engineering capabilities</h2></div><p>Practical systems with explicit boundaries, observable behavior and a clear path from requirement to verification.</p></div>
-      <div class="services">
-        <article class="service"><span class="num">01</span><strong>AI workflows</strong><p>Structured generation, classification, translation, retrieval-oriented flows and human approval gates.</p></article>
-        <article class="service"><span class="num">02</span><strong>Automation</strong><p>Browser execution, API integrations, resumable tasks and evidence-backed completion checks.</p></article>
-        <article class="service"><span class="num">03</span><strong>Backend systems</strong><p>Typed APIs, PostgreSQL state, task queues, concurrency, retries and operational metrics.</p></article>
-        <article class="service"><span class="num">04</span><strong>Developer tooling</strong><p>CI diagnosis, policy enforcement, security boundaries and review-safe GitHub automation.</p></article>
-      </div>
-    </section>
-
-    <section class="wrap section" id="commercial">
-      <div class="section-head"><div><div class="kicker">Commercial interactive demos</div><h2>See the business workflow before a kickoff call</h2></div><p>Six client-side demos for founders, operators and service businesses. Sample data stays in the browser and is labeled as demo data, not a live customer system.</p></div>
-      <p class="cn" style="margin:-8px 0 22px">六个可交互商务演示：报价、客服、交付、合同审阅、线索评分与预约结账。样例数据仅用于演示，并明确标注。</p>
-      <div class="commercial">
-        <article class="demo-card">
-          <div class="project-top"><span class="project-type">Intake & scoping</span><span class="status">Client-side demo</span></div>
-          <h3>AI Quote & Scope Intake Portal</h3>
-          <p>A business owner picks a project type, describes the outcome, toggles integrations, and gets a scope breakdown, milestone timeline and labeled estimate range.</p>
-          <div class="project-links"><a href="ai-quote-portal/">Open quote portal ↗</a><a href="mailto:chenruozhu0614@gmail.com?subject=Quote%20portal%20build">Email a quote-portal brief ↗</a></div>
-        </article>
-        <article class="demo-card">
-          <div class="project-top"><span class="project-type">Store operations</span><span class="status">Client-side demo</span></div>
-          <h3>E-commerce AI Support & Order Ops Desk</h3>
-          <p>Sample multilingual tickets for damaged items, shipping delays, refunds and VIP exchanges, with intent triage, reply drafts and a refund/exchange audit trail.</p>
-          <div class="project-links"><a href="ai-support-desk/">Open support desk ↗</a><a href="mailto:chenruozhu0614@gmail.com?subject=Support%20desk%20build">Email a support-desk brief ↗</a></div>
-        </article>
-        <article class="demo-card">
-          <div class="project-top"><span class="project-type">Delivery workspace</span><span class="status">Client-side demo</span></div>
-          <h3>Client Delivery & Milestone Portal</h3>
-          <p>A sample agency workspace with phase toggles, deliverable sign-off, a change-request log and a multi-currency invoice schedule preview.</p>
-          <div class="project-links"><a href="client-portal/">Open client portal ↗</a><a href="mailto:chenruozhu0614@gmail.com?subject=Client%20portal%20build">Email a client-portal brief ↗</a></div>
-        </article>
-        <article class="demo-card">
-          <div class="project-top"><span class="project-type">Legal & ops review</span><span class="status">Client-side demo</span></div>
-          <h3>AI Contract & PDF Risk Reviewer</h3>
-          <p>Pick a sample SaaS MSA, freelance agreement or vendor NDA, or paste clause text. The reviewer highlights risky terms, extracts dates and amounts, and drafts side-by-side redlines.</p>
-          <div class="project-links"><a href="contract-reviewer/">Open contract reviewer ↗</a><a href="mailto:chenruozhu0614@gmail.com?subject=Contract%20reviewer%20build">Email a contract-review brief ↗</a></div>
-        </article>
-        <article class="demo-card">
-          <div class="project-top"><span class="project-type">Growth & outreach</span><span class="status">Client-side demo</span></div>
-          <h3>AI Lead Scoring & Outreach CRM Desk</h3>
-          <p>Filter fictional B2B sample leads by industry, budget signal and fit score, inspect a profile drawer, and generate a customizable 3-step outreach sequence.</p>
-          <div class="project-links"><a href="lead-crm-desk/">Open lead CRM desk ↗</a><a href="mailto:chenruozhu0614@gmail.com?subject=Lead%20CRM%20desk%20build">Email a lead-CRM brief ↗</a></div>
-        </article>
-        <article class="demo-card">
-          <div class="project-top"><span class="project-type">Booking conversion</span><span class="status">Client-side demo</span></div>
-          <h3>Booking Calendar & Checkout Conversion Flow</h3>
-          <p>A mobile-first sample flow for clinics, studios and consultants: service, calendar slot, add-ons, simulated checkout with no card fields, and a receipt with calendar invite.</p>
-          <div class="project-links"><a href="booking-checkout/">Open booking checkout ↗</a><a href="mailto:chenruozhu0614@gmail.com?subject=Booking%20checkout%20build">Email a booking-flow brief ↗</a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap section" id="tools">
-      <div class="section-head"><div><div class="kicker">Published developer tools</div><h2>Inspect the source, then try the live tools</h2></div><p>Four published tools for CI logs, worktrees, payout reconciliation and webhook debugging. Open the public source and try the browser labs.</p></div>
-      <div class="tools">
-        <article class="tool live">
-          <div class="project-top"><span class="project-type">CI log compaction</span><span class="status">23/23 tests passing</span></div>
-          <h3>failpack</h3>
-          <p class="outcome">Zero-dependency Node.js CLI that compresses noisy CI logs into compact, secret-redacted debug packets for Claude Code and Cursor.</p>
-          <p>It strips ANSI codes, timestamps and install chatter, keeps the failing step and primary error, and redacts common tokens before a packet is pasted into an agent. Token estimates use <code>ceil(UTF-8 bytes / 3.7)</code>.</p>
-          <ul class="bench">
-            <li><span>Vitest CI log, fake <code>ghp_</code> token redacted</span><b>1,318 → 69 lines · ~98.4% saved</b></li>
-            <li><span>Docker build failure</span><b>429 → 41 lines · ~93.5% saved</b></li>
-            <li><span>Pytest failure</span><b>384 → 60 lines · ~93.7% saved</b></li>
-          </ul>
-          <div class="project-tags"><span>Node.js CLI</span><span>Zero dependencies</span><span>Secret redaction</span><span>Claude Code</span><span>Cursor</span></div>
-          <div class="project-links"><a href="failpack-demo/">Open live playground ↗</a><a href="https://github.com/crz0614/failpack">Source &amp; tests ↗</a></div>
-        </article>
-        <article class="tool">
-          <div class="project-top"><span class="project-type">Worktree isolation</span><span class="status">27/27 tests passing</span></div>
-          <h3>wt-slot</h3>
-          <p class="outcome">Zero-dependency Node.js CLI that isolates local ports, <code>.env.local</code> values, and Docker Compose overrides across parallel git worktrees for AI coding agents.</p>
-          <p>Each worktree gets a numbered slot, derived ports and a database suffix, so parallel Claude Code, Cursor or Codex sessions stop colliding on <code>EADDRINUSE</code>, missing env files and shared Compose projects. The published suite uses real temporary git worktrees and live TCP port checks.</p>
-          <div class="project-tags"><span>git worktree</span><span>Ports</span><span>.env.local</span><span>Docker Compose</span><span>Node.js CLI</span></div>
-          <div class="project-links"><a href="https://github.com/crz0614/wt-slot">Source &amp; tests ↗</a></div>
-        </article>
-        <article class="tool live">
-          <div class="project-top"><span class="project-type">Payout reconciliation</span><span class="status">Live browser tool</span></div>
-          <h3>Payout Reconciler</h3>
-          <p class="outcome">100% local browser CSV reconciler for Stripe, PayPal and Wise payouts against invoices.</p>
-          <p>It detects duplicate charges, unmatched payouts, unpaid invoices and fee or FX discrepancies, then exports CSV and Markdown audit reports. Files stay in the browser; nothing is uploaded.</p>
-          <div class="project-tags"><span>Stripe</span><span>PayPal</span><span>Wise</span><span>CSV</span><span>Local-only</span></div>
-          <div class="project-links"><a href="https://crz0614.github.io/payout-reconciler/">Open live tool ↗</a><a href="https://github.com/crz0614/payout-reconciler">Source ↗</a></div>
-        </article>
-        <article class="tool live">
-          <div class="project-top"><span class="project-type">Webhook debugging</span><span class="status">Live browser lab</span></div>
-          <h3>hookdiff</h3>
-          <p class="outcome">Zero-dependency webhook sanitizer, structural JSON diff and reproducible <code>curl</code> generator.</p>
-          <p>A CLI plus a 100% local browser lab for Stripe, GitHub and Shopify webhooks. It redacts secrets, diffs payloads and builds a shell-safe replay command without sending captured traffic to a server.</p>
-          <div class="project-tags"><span>Webhooks</span><span>JSON diff</span><span>curl</span><span>Stripe</span><span>GitHub</span><span>Shopify</span></div>
-          <div class="project-links"><a href="https://crz0614.github.io/hookdiff/">Open live tool ↗</a><a href="https://github.com/crz0614/hookdiff">Source ↗</a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="projects" id="projects"><div class="wrap section">
-      <div class="section-head"><div><div class="kicker">Selected work</div><h2>Inspectable projects</h2></div><p>No invented clients or vanity metrics. Open the product, inspect the source and check the engineering decisions.</p></div>
-      <div class="project-grid">
-        <article class="project featured"><div class="project-top"><span class="project-type">Marketplace payments</span><span class="status">Live Edge + PostgreSQL · Payments disabled pending audit</span></div><h3>Marketplace Payment Loop</h3><p class="outcome">Provides persistent service publishing and discovery; the payment lifecycle remains under verification.</p><p>The live service now runs on Supabase Edge with persistent PostgreSQL, RLS-denied direct access, indexed marketplace tables and server-managed sessions. Registration, authentication, publishing and search have passed a deployed end-to-end check. The hosted page script, database health probes and session error handling are regression-tested. Checkout settlement is implemented as one restricted PostgreSQL transaction and has passed CI. On 2026-09-03, the migration was applied to hosted PostgreSQL and a disposable transaction verified initial settlement, duplicate suppression and rollback without retaining test records; Edge Function v4 was deployed. Registration and first-session creation are also atomic: a forced session conflict leaves no orphan user, verified against hosted PostgreSQL. Listing search now passes text to a restricted PostgreSQL function instead of PostgREST filter grammar; metacharacters and execution privileges were verified in a rollback-only hosted transaction. Current-session logout deletes the hashed server-side session before clearing browser state, and Edge Function v7 is deployed. External HTTP probing was blocked by the verification environment, so current uptime is not claimed. Payments remain disabled pending refund implementation and real Stripe tests—not just credentials.</p><div class="project-tags"><span>Stripe</span><span>Supabase Edge</span><span>PostgreSQL</span><span>Authentication</span><span>Orders</span><span>Webhooks</span><span>Refunds</span></div><div class="project-links"><a href="https://crz0614.github.io/ruozhu-portfolio/marketloop/">Open live service ↗</a><a href="https://github.com/crz0614/marketplace-payment-loop">Source & runbook ↗</a><a href="https://github.com/crz0614/marketplace-payment-loop/pull/3">Deployment evidence ↗</a><a href="https://github.com/crz0614/marketplace-payment-loop/pull/8">Atomic settlement evidence ↗</a><a href="https://github.com/crz0614/marketplace-payment-loop/pull/10">Atomic registration evidence ↗</a><a href="https://github.com/crz0614/marketplace-payment-loop/pull/12">Safe search evidence ↗</a><a href="https://github.com/crz0614/marketplace-payment-loop/pull/14">Session logout evidence ↗</a></div></article>
-        <article class="project"><div class="project-top"><span class="project-type">Omnichannel commerce operations</span><span class="status">Live bilingual console · reconciliation workflow verified</span></div><h3>Vesper Commerce Ops</h3><p class="outcome">Normalizes official order and inventory exports from seven commerce channels into one auditable workspace.</p><p>The Chinese/English console covers Amazon, Taobao/Tmall, Pinduoduo, Douyin Shop, Xiaohongshu, Shopify and WooCommerce. Deployed checks verified authenticated shop creation, transactional CSV import and owner-scoped history. Each order retains the platform's original status while PostgreSQL derives one of seven operational states. The ledger and safe CSV export combine shop, canonical status, original status and UTC dates. A restricted server-side summary covers all account rows beyond the 200-row ledger view without presenting imported amount as revenue. Official inventory exports atomically update each shop/SKU, retain source and capture evidence, and surface bounded low-stock alerts. An owner-scoped exact-SKU summary totals inventory and low-stock shop counts across channels. Low-stock rows can be handed to purchasing as a formula-safe UTF-8 CSV without inventing replenishment quantities. The account-isolated reconciliation workflow finds exact shop/SKU gaps, persists investigating or ignored status plus a bounded note, combines an owned-shop filter with open, investigating or ignored work, and exports the same filtered queue as a formula-safe UTF-8 handoff; importing the matching inventory removes the exception automatically. Direct channel APIs remain disabled until real merchant authorization.</p><div class="project-tags"><span>Amazon</span><span>淘宝 / Tmall</span><span>拼多多</span><span>抖音</span><span>小红书</span><span>Shopify</span><span>WooCommerce</span><span>PostgreSQL</span></div><div class="project-links"><a href="https://crz0614.github.io/ruozhu-portfolio/commerce-ops/">Open bilingual console ↗</a><a href="https://github.com/crz0614/marketplace-payment-loop">Source & rollback ↗</a><a href="https://github.com/crz0614/marketplace-payment-loop/pull/37">Shop filter evidence ↗</a><a href="https://github.com/crz0614/marketplace-payment-loop/pull/36">Exception export evidence ↗</a><a href="https://github.com/crz0614/marketplace-payment-loop/pull/34">Reconciliation workflow evidence ↗</a></div></article>
-        <article class="project"><div class="project-top"><span class="project-type">WordPress → CRM operations</span><span class="status pending">Connector + watcher/HTTP reliability gates merged · live E2E pending</span></div><h3>SyncBridge</h3><p class="outcome">Turns WordPress leads and CSV records into CRM-ready data without duplicate contacts or silent failures.</p><p>Contact Form 7 mapping, HTTPS/HMAC verification, collision-safe idempotency, bounded retries, database readiness, a non-root PostgreSQL container gate and native install checks across Linux, Windows and macOS. Concurrent CSV watchers now atomically claim inputs, keep collision-free archives, quarantine malformed files without stopping later work and preserve original idempotency keys across safe retry. Operator endpoints and signed webhooks return structured 401/400/503 responses for malformed credentials, invalid encoding and storage outages without leaking provider details. External WordPress-to-CRM acceptance still requires owner-provided staging credentials.</p><div class="project-tags"><span>WordPress</span><span>PostgreSQL</span><span>HMAC</span><span>Retries</span><span>Docker</span></div><div class="project-links"><a href="https://github.com/crz0614/syncbridge">Source & setup ↗</a><a href="https://github.com/crz0614/syncbridge/pull/3">Connector evidence ↗</a><a href="https://github.com/crz0614/syncbridge/pull/10">Configuration reliability ↗</a><a href="https://github.com/crz0614/syncbridge/actions/runs/33541380494">Configuration CI ↗</a><a href="https://github.com/crz0614/syncbridge/pull/11">CSV watcher evidence ↗</a><a href="https://github.com/crz0614/syncbridge/pull/12">HTTP failure evidence ↗</a><a href="https://github.com/crz0614/syncbridge/actions/runs/33547111760">Watcher CI ↗</a><a href="https://github.com/crz0614/syncbridge/actions/runs/33554481384">HTTP CI ↗</a></div></article>
-        <article class="project"><div class="project-top"><span class="project-type">Opportunity operations</span><span class="status">Live read-only</span></div><h3>AI Freelance Workbench</h3><p class="outcome">Converts scattered public opportunities into a durable, auditable application pipeline.</p><img class="project-shot" src="assets/ai-workbench.jpg" alt="AI Freelance Workbench live opportunity dashboard" loading="lazy"><p>Server persistence, stage transitions, bounded audit history and privacy-safe aggregate monitoring.</p><div class="project-tags"><span>Next.js</span><span>TypeScript</span><span>SQLite</span><span>Audit trail</span><span>Prometheus</span></div><div class="project-links"><a href="https://ai-freelance-workbench.vercel.app">Open live preview ↗</a><a href="https://github.com/crz0614/ai-freelance-workbench">Source & tests ↗</a></div></article>
-      </div>
-      <div class="more-work">Additional evidence: <a href="https://github.com/crz0614/failpack">failpack</a>, <a href="https://github.com/crz0614/wt-slot">wt-slot</a>, <a href="https://github.com/crz0614/payout-reconciler">Payout Reconciler</a>, <a href="https://github.com/crz0614/hookdiff">hookdiff</a>, <a href="https://github.com/crz0614/multilingual-support-copilot">Multilingual Support Copilot</a>, <a href="https://github.com/crz0614/remote-gig-desk-vercel">Remote Gig Desk</a>, <a href="https://github.com/crz0614/ruozhu-deploy-doctor">Deploy Doctor</a> and <a href="https://github.com/crz0614/distributed-job-runner">Distributed Job Runner</a>.</div>
-    </div></section>
-
-    <section class="wrap section evidence" id="evidence">
-      <div><div class="kicker">How I work</div><h2>Evidence before claims.</h2><p class="lead">A feature is complete only when its behavior can be inspected. Private credentials and personal records stay outside public repositories.</p><div class="stack"><span>Python</span><span>C++</span><span>Rust</span><span>Go</span><span>TypeScript</span><span>Node.js</span><span>Next.js</span><span>PostgreSQL</span><span>Playwright</span><span>Docker</span><span>Cloud deployment</span></div></div>
-      <div class="principles"><div class="principle"><strong>Define the boundary</strong><span>State what the system does, what it cannot do and where human approval remains required.</span></div><div class="principle"><strong>Make failure observable</strong><span>Source health, logs, status transitions and evidence are part of the product—not hidden implementation detail.</span></div><div class="principle"><strong>Ship reviewable work</strong><span>Deliver source, documentation, automated checks and a working surface whenever the project supports one.</span></div></div>
-    </section>
-
-    <section class="wrap contact"><div><div class="kicker">Build something useful</div><h2>Bring the business problem. Get a scoped milestone.</h2></div><div><p>River studio takes custom developer tooling, AI workflow automation, web and app builds, bug fixes and rapid MVPs. Send the current system, desired outcome, deadline and budget range. I will respond with scope boundaries, milestones, acceptance criteria and the safest payment structure.</p><div class="actions"><a class="button" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a project brief ↗</a><a class="button secondary" href="https://github.com/crz0614/ruozhu-portfolio/issues/new?template=project-inquiry.yml">Private-data-free quote form ↗</a></div><p class="quote-note">Do not send credentials or production records. Paid milestones only; no unpaid trials.</p></div></section>
-  </main>
-  <aside class="project-info" aria-label="Project info">
-    <div class="pi-card">
-      <div class="pi-label"><span class="pi-dot" aria-hidden="true"></span>PROJECT INFO</div>
-      <strong class="pi-name">Vesper Chen</strong>
-      <p class="pi-role">Developer &amp; Maintainer of this portfolio project.</p>
-      <div class="pi-contact"><svg class="pi-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 7 9-7"></path></svg><a href="mailto:chenruozhu0614@gmail.com">Contact: chenruozhu0614@gmail.com</a></div>
     </div>
-  </aside>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Software &amp; AI Engineer &middot; Remote</p>
+          <h1>Developer tools, payment flows and automation.<span class="accent">Built to be inspected.</span></h1>
+          <p class="lead">I build payment flows, CRM and data integrations, operational automation and small developer tools, with real backends, persistent state, tests and explicit failure paths. Every project below links to its source or a live demo.</p>
+          <div class="hero-cta">
+            <a class="btn btn-lime" href="#work">See selected work <span class="sep">&middot;</span> 11 projects <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-ghost-dark" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a project brief</a>
+          </div>
+          <p class="hero-note">or open the <a href="failpack-demo/">CI log playground</a> &rarr;</p>
+          <ul class="chips" aria-label="How I work">
+            <li>Independent developer</li>
+            <li>Source + tests</li>
+            <li>Remote / async</li>
+          </ul>
+        </div>
+
+        <div class="panel-wrap">
+          <div class="panel">
+            <div class="panel-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>vesper chen &middot; selected work</span></div>
+            <h2>New: proxy diagnostics</h2>
+            <div class="panel-flow" aria-hidden="true"></div>
+            <ul class="plist">
+              <li><a href="https://crz0614.github.io/proxy-error-explainer/"><span class="n">01</span><span><strong>Proxy Error Explainer</strong><small>Proxy log diagnosis</small></span><span class="tag">Live demo</span></a></li>
+              <li><a href="https://crz0614.github.io/proxyenv-matrix/"><span class="n">02</span><span><strong>ProxyEnv Matrix</strong><small>Proxy environment audit</small></span><span class="tag">Live demo</span></a></li>
+              <li><a href="https://crz0614.github.io/socks5-dns-witness/"><span class="n">03</span><span><strong>SOCKS5 DNS Witness</strong><small>SOCKS5 DNS leak check</small></span><span class="tag">Live demo</span></a></li>
+              <li><a href="#work"><span class="n">04&ndash;11</span><span><strong>Developer tools &amp; backend systems</strong><small>failpack, wt-slot, Payout Reconciler and more</small></span><span class="tag alt">See all</span></a></li>
+            </ul>
+            <div class="panel-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="float">
+            <div class="bob">
+            <span class="k">Handover</span>
+            <p><b>Source, tests and notes</b> for every project.</p>
+          </div>
+            </div>
+        </div>
+      </div>
+      <div class="wrap strip-zone" style="background:transparent;position:relative;z-index:2;padding-bottom:40px">
+        <div class="strip">
+          <span class="lbl">Working stack</span>
+          <ul>
+            <li><span>&middot;</span>Python</li>
+            <li><span>&middot;</span>TypeScript</li>
+            <li><span>&middot;</span>Node.js</li>
+            <li><span>&middot;</span>Go</li>
+            <li><span>&middot;</span>Rust</li>
+            <li><span>&middot;</span>Next.js</li>
+            <li><span>&middot;</span>PostgreSQL</li>
+            <li><span>&middot;</span>Playwright</li>
+            <li><span>&middot;</span>Docker</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="stone section" id="work" style="padding-top:88px">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">Selected work</p>
+          <h2>Tools and systems you can open and check</h2>
+          <p class="sec-sub">No invented clients or vanity metrics. Open the product, read the source and check the engineering decisions.</p>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Filter selected work">
+          <button type="button" role="tab" aria-selected="true" data-filter="all">All <span class="c">11</span></button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="proxy">Proxy diagnostics <span class="c">3</span></button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="devtools">Developer tools <span class="c">4</span></button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="backend">Backend &amp; automation <span class="c">4</span></button>
+        </div>
+        <p class="filter-status" id="filter-status" aria-live="polite"></p>
+
+        <div class="group" data-cat="proxy"><span>Proxy diagnostics &middot; new</span></div>
+        <div class="cards three" data-cat="proxy">
+          <article class="pcard feature" data-cat="proxy">
+            <span class="num">01</span>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M7 10l2.5 2L7 14"/><path d="M12 14h5"/></svg></div>
+            <p class="kind">Proxy log diagnosis</p>
+            <h3><a href="https://crz0614.github.io/proxy-error-explainer/">Proxy Error Explainer<span class="go">&nbsp;&rarr;</span></a></h3>
+            <p>Paste <code>curl -v</code> output or a proxy error log and see which of six connection stages failed, why, and what to try next. Passwords and tokens are masked before anything is shown or copied. Runs locally in the browser.</p>
+            <div class="plinks"><a class="live" href="https://crz0614.github.io/proxy-error-explainer/">Live demo <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/proxy-error-explainer">Source</a></div>
+          </article>
+
+          <article class="pcard feature" data-cat="proxy">
+            <span class="num">02</span>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9 9.5v10M12 13h5M12 16h3"/></svg></div>
+            <p class="kind">Proxy environment audit</p>
+            <h3><a href="https://crz0614.github.io/proxyenv-matrix/">ProxyEnv Matrix<span class="go">&nbsp;&rarr;</span></a></h3>
+            <p>Runs the HTTP clients installed on your machine against local test proxies and records which of <code>HTTP_PROXY</code>, <code>HTTPS_PROXY</code>, <code>ALL_PROXY</code> and <code>NO_PROXY</code> each client obeys or silently ignores.</p>
+            <div class="plinks"><a class="live" href="https://crz0614.github.io/proxyenv-matrix/">Live demo <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/proxyenv-matrix">Source</a></div>
+          </article>
+
+          <article class="pcard feature" data-cat="proxy">
+            <span class="num">03</span>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg></div>
+            <p class="kind">SOCKS5 DNS leak check</p>
+            <h3><a href="https://crz0614.github.io/socks5-dns-witness/">SOCKS5 DNS Witness<span class="go">&nbsp;&rarr;</span></a></h3>
+            <p>A local RFC 1928 witness that shows whether a SOCKS5 client resolved a hostname itself or handed it to the proxy, by reading the address type on the wire instead of trusting <code>socks5://</code> vs <code>socks5h://</code>.</p>
+            <div class="plinks"><a class="live" href="https://crz0614.github.io/socks5-dns-witness/">Live demo <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/socks5-dns-witness">Source</a></div>
+          </article>
+        </div>
+
+        <div class="group" data-cat="devtools"><span>Developer tools</span></div>
+        <div class="cards four" data-cat="devtools">
+          <article class="pcard" data-cat="devtools">
+            <span class="num">04</span>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><path d="M8 9h8M8 12h5M8 15h6"/></svg></div>
+            <p class="kind">CI log compaction</p>
+            <h3><a href="failpack-demo/">failpack<span class="go">&nbsp;&rarr;</span></a></h3>
+            <p>Zero-dependency Node.js CLI that compresses noisy CI logs into compact, secret-redacted debug packets for Claude Code and Cursor. Keeps the failing step and primary error.</p>
+            <div class="plinks"><a class="live" href="failpack-demo/">Playground <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/failpack">Source &amp; tests</a></div>
+          </article>
+
+          <article class="pcard" data-cat="devtools">
+            <span class="num">05</span>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="6" r="2"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="9" r="2"/><path d="M6.5 8v8M17.5 11c0 3.5-4 3-7.5 5"/></svg></div>
+            <p class="kind">Worktree isolation</p>
+            <h3><a href="https://github.com/crz0614/wt-slot">wt-slot<span class="go">&nbsp;&rarr;</span></a></h3>
+            <p>Zero-dependency Node.js CLI that gives each git worktree its own ports, <code>.env.local</code> values and Docker Compose overrides, so parallel coding-agent sessions stop colliding.</p>
+            <div class="plinks"><a class="src" href="https://github.com/crz0614/wt-slot">Source &amp; tests <span class="arr">&rarr;</span></a></div>
+          </article>
+
+          <article class="pcard" data-cat="devtools">
+            <span class="num">06</span>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M17 15.5l1.6 1.6 3-3.2"/></svg></div>
+            <p class="kind">Payout reconciliation</p>
+            <h3><a href="https://crz0614.github.io/payout-reconciler/">Payout Reconciler<span class="go">&nbsp;&rarr;</span></a></h3>
+            <p>Local browser tool that reconciles Stripe, PayPal and Wise payout CSVs against invoices, flags duplicates, unmatched payouts and fee or FX gaps, and exports audit reports. Files never leave the browser.</p>
+            <div class="plinks"><a class="live" href="https://crz0614.github.io/payout-reconciler/">Live tool <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/payout-reconciler">Source</a></div>
+          </article>
+
+          <article class="pcard" data-cat="devtools">
+            <span class="num">07</span>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7H5v10h3M16 7h3v10h-3"/><path d="M13.5 5.5l-3 13"/></svg></div>
+            <p class="kind">Webhook debugging</p>
+            <h3><a href="https://crz0614.github.io/hookdiff/">hookdiff<span class="go">&nbsp;&rarr;</span></a></h3>
+            <p>Zero-dependency webhook sanitizer, structural JSON diff and reproducible <code>curl</code> generator, as a CLI and a local browser lab for Stripe, GitHub and Shopify webhooks.</p>
+            <div class="plinks"><a class="live" href="https://crz0614.github.io/hookdiff/">Live lab <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/hookdiff">Source</a></div>
+          </article>
+        </div>
+
+        <div class="group" data-cat="backend"><span>Backend &amp; product systems</span></div>
+        <div class="cards four" data-cat="backend">
+          <article class="pcard" data-cat="backend">
+            <span class="num">08</span>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg></div>
+            <p class="kind">Marketplace payments</p>
+            <h3><a href="marketloop/">Marketplace Payment Loop<span class="go">&nbsp;&rarr;</span></a></h3>
+            <p>Service publishing, discovery and search on Supabase Edge with persistent PostgreSQL, row-level security and server-managed sessions.<span class="state">Payments stay disabled pending refund work and real Stripe tests.</span></p>
+            <div class="plinks"><a class="live" href="marketloop/">Live service <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/marketplace-payment-loop">Source &amp; runbook</a></div>
+          </article>
+
+          <article class="pcard" data-cat="backend">
+            <span class="num">09</span>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v4H4zM6 10v9h12v-9"/><path d="M10 14h4"/></svg></div>
+            <p class="kind">Commerce operations</p>
+            <h3><a href="commerce-ops/">Vesper Commerce Ops<span class="go">&nbsp;&rarr;</span></a></h3>
+            <p>Normalizes official order and inventory exports from seven commerce channels into one auditable workspace, with canonical order states, low-stock alerts and a reconciliation queue.<span class="state">Direct channel APIs stay disabled until real merchant authorization.</span></p>
+            <div class="plinks"><a class="live" href="commerce-ops/">Live console <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/marketplace-payment-loop">Source</a></div>
+          </article>
+
+          <article class="pcard" data-cat="backend">
+            <span class="num">10</span>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8h10M7 16h10"/><path d="M14 5l3 3-3 3M10 13l-3 3 3 3"/></svg></div>
+            <p class="kind">WordPress to CRM</p>
+            <h3><a href="https://github.com/crz0614/syncbridge">SyncBridge<span class="go">&nbsp;&rarr;</span></a></h3>
+            <p>Turns WordPress leads and CSV records into CRM-ready data without duplicate contacts or silent failures, with HMAC verification, idempotency and bounded retries.<span class="state">External WordPress-to-CRM acceptance still needs staging credentials.</span></p>
+            <div class="plinks"><a class="src" href="https://github.com/crz0614/syncbridge">Source &amp; setup <span class="arr">&rarr;</span></a></div>
+          </article>
+
+          <article class="pcard" data-cat="backend">
+            <span class="num">11</span>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h3v6H8zM13 9h3v4h-3z"/></svg></div>
+            <p class="kind">Opportunity pipeline</p>
+            <h3><a href="https://ai-freelance-workbench.vercel.app">AI Freelance Workbench<span class="go">&nbsp;&rarr;</span></a></h3>
+            <p>Converts scattered public opportunities into a durable, auditable application pipeline with server persistence, stage transitions and bounded audit history.</p>
+            <div class="plinks"><a class="live" href="https://ai-freelance-workbench.vercel.app">Live preview <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/ai-freelance-workbench">Source &amp; tests</a></div>
+          </article>
+        </div>
+
+        <p class="also">Also on GitHub: <a href="https://github.com/crz0614/multilingual-support-copilot">Multilingual Support Copilot</a>, <a href="https://github.com/crz0614/remote-gig-desk-vercel">Remote Gig Desk</a>, <a href="https://github.com/crz0614/ruozhu-deploy-doctor">Deploy Doctor</a> and <a href="https://github.com/crz0614/distributed-job-runner">Distributed Job Runner</a>.</p>
+      </div>
+    </section>
+
+    <section class="dark section curve-top on-dark" id="demos">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">Interactive demos</p>
+          <h2>Business workflows you can try before a call</h2>
+          <p class="sec-sub">Six client-side demos for founders, operators and service businesses. Sample data stays in the browser and is labeled as demo data.</p>
+        </div>
+        <div class="cards three">
+          <a class="demo" href="ai-quote-portal/">
+            <div class="top"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 14h4"/></svg></div><span class="num">01</span></div>
+            <h3>AI Quote &amp; Scope Intake Portal</h3>
+            <p>Pick a project type, describe the outcome and toggle integrations to get a scope breakdown, milestone timeline and labeled estimate range.</p>
+            <span class="open">Open demo <span class="arr">&rarr;</span></span>
+          </a>
+          <a class="demo" href="ai-support-desk/">
+            <div class="top"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14v9H9l-4 3z"/></svg></div><span class="num">02</span></div>
+            <h3>E-commerce AI Support &amp; Order Ops Desk</h3>
+            <p>Sample multilingual tickets with intent triage, reply drafts and a refund or exchange audit trail.</p>
+            <span class="open">Open demo <span class="arr">&rarr;</span></span>
+          </a>
+          <a class="demo" href="client-portal/">
+            <div class="top"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16M8 13h5"/></svg></div><span class="num">03</span></div>
+            <h3>Client Delivery &amp; Milestone Portal</h3>
+            <p>A sample agency workspace with phase toggles, deliverable sign-off, a change-request log and an invoice schedule preview.</p>
+            <span class="open">Open demo <span class="arr">&rarr;</span></span>
+          </a>
+          <a class="demo" href="contract-reviewer/">
+            <div class="top"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7z"/><path d="M10 13l2 2 3.5-4"/></svg></div><span class="num">04</span></div>
+            <h3>AI Contract &amp; PDF Risk Reviewer</h3>
+            <p>Highlights risky terms in sample agreements, extracts dates and amounts, and drafts side-by-side redlines.</p>
+            <span class="open">Open demo <span class="arr">&rarr;</span></span>
+          </a>
+          <a class="demo" href="lead-crm-desk/">
+            <div class="top"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M4 19c.6-3 2.6-4.5 5-4.5S13.4 16 14 19"/><path d="M16 8h4M16 12h4"/></svg></div><span class="num">05</span></div>
+            <h3>AI Lead Scoring &amp; Outreach CRM Desk</h3>
+            <p>Filter fictional sample leads by industry, budget signal and fit score, then generate a three-step outreach sequence.</p>
+            <span class="open">Open demo <span class="arr">&rarr;</span></span>
+          </a>
+          <a class="demo" href="booking-checkout/">
+            <div class="top"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></div><span class="num">06</span></div>
+            <h3>Booking Calendar &amp; Checkout Flow</h3>
+            <p>A mobile-first sample flow: service, calendar slot, add-ons, simulated checkout with no card fields, and a receipt.</p>
+            <span class="open">Open demo <span class="arr">&rarr;</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stone section curve-top" id="practice">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">Practice</p>
+          <h2>What I build, and how to start</h2>
+          <p class="sec-sub">Practical systems with explicit boundaries, observable behavior and a clear path from requirement to verification.</p>
+        </div>
+        <div class="split">
+          <div class="block">
+            <h3>Capabilities</h3>
+            <div class="cap"><span class="no">01</span><div><strong>Developer tooling</strong><p>CI diagnosis, proxy and environment debugging, policy boundaries and review-safe GitHub automation.</p></div></div>
+            <div class="cap"><span class="no">02</span><div><strong>Backend systems</strong><p>Typed APIs, PostgreSQL state, task queues, concurrency, retries and operational metrics.</p></div></div>
+            <div class="cap"><span class="no">03</span><div><strong>Automation</strong><p>API integrations, browser execution, resumable tasks and evidence-backed completion checks.</p></div></div>
+            <div class="cap"><span class="no">04</span><div><strong>AI workflows</strong><p>Structured generation, classification, translation, retrieval-oriented flows and human approval gates.</p></div></div>
+          </div>
+          <div class="block">
+            <h3>Scoped first milestones</h3>
+            <div class="svc"><div class="svc-top"><strong>Integration rescue</strong><span class="dur">2&ndash;4 days</span></div><p>Fix a broken API, webhook, WordPress connector or deployment without rewriting the whole system. Patch, regression tests and rollback notes.</p></div>
+            <div class="svc"><div class="svc-top"><strong>Workflow automation</strong><span class="dur">5&ndash;10 days</span></div><p>Replace repeated spreadsheet, CRM, email or file-handling work with a persistent, observable flow with retries, logs and alerts.</p></div>
+            <div class="svc"><div class="svc-top"><strong>Payment / API foundation</strong><span class="dur">7&ndash;14 days</span></div><p>A bounded first release around authentication, orders, Stripe, webhooks and admin operations, including refund and failure paths.</p></div>
+            <p class="svc-note">Each starts with one funded milestone, objective acceptance criteria and a documented handoff.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark section curve-top on-dark" id="approach">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">Approach</p>
+          <h2>Evidence before claims</h2>
+          <p class="sec-sub">A feature is complete only when its behavior can be inspected. Private credentials and personal records stay outside public repositories.</p>
+        </div>
+        <div class="principles">
+          <div class="principle"><span class="no">01</span><strong>Define the boundary</strong><p>State what the system does, what it cannot do and where human approval remains required.</p></div>
+          <div class="principle"><span class="no">02</span><strong>Make failure observable</strong><p>Source health, logs, status transitions and evidence are part of the product, not hidden detail.</p></div>
+          <div class="principle"><span class="no">03</span><strong>Ship reviewable work</strong><p>Deliver source, documentation, automated checks and a working surface whenever the project supports one.</p></div>
+        </div>
+        <div class="stack-row" aria-label="Working stack">
+          <span>Python</span><span>TypeScript</span><span>Node.js</span><span>Go</span><span>Rust</span><span>C++</span><span>Next.js</span><span>PostgreSQL</span><span>Playwright</span><span>Docker</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stone section curve-top" id="contact">
+      <div class="wrap">
+        <div class="contact-card">
+          <div>
+            <p class="sec-kicker">Contact</p>
+            <h2>Bring the business problem.<br>Get a scoped milestone.</h2>
+          </div>
+          <div class="contact-side">
+            <p>Send the current system, the desired outcome, the deadline and a budget range. I reply with scope boundaries, milestones and acceptance criteria.</p>
+            <div class="mail-row"><a class="mail-big" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">chenruozhu0614@gmail.com</a><button type="button" class="copy-btn" aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>Copy</button><span class="copy-pill" role="status" aria-live="polite"></span></div>
+            <div class="contact-actions">
+              <a class="btn btn-lime" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project" style="height:50px">Email a project brief <span class="arr">&rarr;</span></a>
+            </div>
+            <p class="small">Or use the <a href="https://github.com/crz0614/ruozhu-portfolio/issues/new?template=project-inquiry.yml">project inquiry form</a>. Please do not send credentials or production records.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="project-info" aria-label="Project info">
+      <div class="wrap">
+        <div class="pi-card">
+          <div class="pi-label"><span class="pi-dot" aria-hidden="true"></span>PROJECT INFO</div>
+          <strong class="pi-name">Vesper Chen</strong>
+          <p class="pi-role">Developer &amp; Maintainer of this portfolio project.</p>
+          <div class="pi-contact"><a href="mailto:chenruozhu0614@gmail.com">Contact: chenruozhu0614@gmail.com</a></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
   <footer class="site-footer">
-    <div class="wrap">
+    <div class="wrap foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 5.5h10M4 9h7M4 12.5h10" stroke="#C5F06A" stroke-width="1.8" stroke-linecap="round"/><circle cx="13.2" cy="9" r="1.5" fill="#B5C49C"/></svg></span>Vesper Chen</a>
+        <p>Developer tools, payment flows and automation, with source and tests you can inspect.</p>
+        <a class="btn btn-lime" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project" style="height:46px;font-size:15px">Email a project brief <span class="arr">&rarr;</span></a>
+      </div>
+      <div class="foot-col">
+        <h4>Work</h4>
+        <ul>
+          <li><a href="https://crz0614.github.io/proxy-error-explainer/">Proxy Error Explainer</a></li>
+          <li><a href="https://crz0614.github.io/proxyenv-matrix/">ProxyEnv Matrix</a></li>
+          <li><a href="https://crz0614.github.io/socks5-dns-witness/">SOCKS5 DNS Witness</a></li>
+          <li><a href="#work">All selected work</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#demos">Interactive demos</a></li>
+          <li><a href="#practice">Practice</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="https://github.com/crz0614">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:chenruozhu0614@gmail.com">chenruozhu0614@gmail.com</a></li>
+          <li><a href="https://github.com/crz0614/ruozhu-portfolio/issues/new?template=project-inquiry.yml">Project inquiry form</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot-bar">
       <p>© 2026 Vesper Chen Portfolio. Designed &amp; Developed by Vesper Chen. | Email: <a href="mailto:chenruozhu0614@gmail.com">chenruozhu0614@gmail.com</a></p>
+      <a class="top" href="#top">Back to top &uarr;</a>
     </div>
   </footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Scroll reveals */
+  var targets=[].slice.call(document.querySelectorAll('.sec-head,.group,.pcard,.demo,.block,.principle,.strip,.contact-card,.pi-card,.also,.stack-row,.foot-top > *'));
+  targets.forEach(function(el){
+    el.classList.add('rv');
+    var sibs=[].slice.call(el.parentNode.children).filter(function(n){return n.classList&&(n.classList.contains('pcard')||n.classList.contains('demo')||n.classList.contains('principle')||n.classList.contains('block'));});
+    var i=sibs.indexOf(el);
+    if(i>0) el.style.setProperty('--d',Math.min(i,5)*70+'ms');
+  });
+  function showAll(){targets.forEach(function(el){el.classList.add('in','done');});}
+  if(reduce||!('IntersectionObserver' in window)){showAll();}
+  else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+        setTimeout(function(){e.target.classList.add('done');},900);
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+    targets.forEach(function(el){io.observe(el);});
+    /* Safety: anything above the fold or skipped gets shown if it is on screen after load */
+    window.addEventListener('load',function(){
+      setTimeout(function(){
+        targets.forEach(function(el){
+          var r=el.getBoundingClientRect();
+          if(r.top<window.innerHeight&&r.bottom>0) el.classList.add('in');
+        });
+      },1200);
+    });
+  }
+
+  /* Hero panel: auto-cycling active highlight, pauses on hover/focus */
+  var rows=[].slice.call(document.querySelectorAll('.plist a'));
+  var segs=[].slice.call(document.querySelectorAll('.panel-progress i'));
+  if(rows.length){
+    var idx=0,timer=null,paused=false,CYCLE=3200;
+    var panel=document.querySelector('.panel');
+    if(panel) panel.style.setProperty('--cycle',CYCLE+'ms');
+    function paint(n){
+      rows.forEach(function(a,i){a.classList.toggle('is-active',i===n);});
+      segs.forEach(function(s,i){
+        s.classList.remove('now','done');
+        void s.offsetWidth;
+        if(i<n) s.classList.add('done');
+        else if(i===n) s.classList.add(reduce?'done':'now');
+      });
+      idx=n;
+    }
+    function start(){stop();if(reduce) return;timer=setInterval(function(){if(!paused&&!document.hidden) paint((idx+1)%rows.length);},CYCLE);}
+    function stop(){if(timer){clearInterval(timer);timer=null;}}
+    rows.forEach(function(a,i){
+      a.addEventListener('mouseenter',function(){paused=true;paint(i);});
+      a.addEventListener('focus',function(){paused=true;paint(i);});
+    });
+    if(panel){
+      panel.addEventListener('mouseleave',function(){paused=false;});
+      panel.addEventListener('focusout',function(e){if(!panel.contains(e.relatedTarget)) paused=false;});
+    }
+    paint(0);start();
+  }
+
+  /* Work category filters */
+  var tabs=[].slice.call(document.querySelectorAll('.filters [role="tab"]'));
+  if(tabs.length){
+    var status=document.getElementById('filter-status');
+    function apply(tab,focus){
+      var cat=tab.getAttribute('data-filter');
+      tabs.forEach(function(t){var on=t===tab;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;});
+      if(focus) tab.focus();
+      var shown=0,k=0;
+      document.querySelectorAll('#work [data-cat]').forEach(function(el){
+        var match=cat==='all'||el.getAttribute('data-cat')===cat;
+        el.classList.remove('is-filtered');
+        el.classList.toggle('is-hidden',!match);
+        if(match){
+          el.classList.add('in','done');
+          if(!reduce){void el.offsetWidth;el.style.setProperty('--fd',(k*45)+'ms');el.classList.add('is-filtered');k++;}
+          if(el.classList.contains('pcard')) shown++;
+        }
+      });
+      if(status) status.textContent=shown+' project'+(shown===1?'':'s')+' shown';
+    }
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){apply(t,false);});
+      t.addEventListener('keydown',function(e){
+        var n=null;
+        if(e.key==='ArrowRight') n=tabs[(i+1)%tabs.length];
+        if(e.key==='ArrowLeft') n=tabs[(i-1+tabs.length)%tabs.length];
+        if(e.key==='Home') n=tabs[0];
+        if(e.key==='End') n=tabs[tabs.length-1];
+        if(n){e.preventDefault();apply(n,true);}
+      });
+    });
+  }
+
+  /* Copy email */
+  var copyBtn=document.querySelector('.copy-btn');
+  var pill=document.querySelector('.copy-pill');
+  if(copyBtn&&pill){
+    var hideT=null;
+    function fallback(text){
+      var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);return ok;
+    }
+    function done(ok){
+      pill.textContent=ok?'Copied':'Press Ctrl+C to copy';
+      pill.classList.toggle('fail',!ok);
+      pill.classList.remove('show');void pill.offsetWidth;pill.classList.add('show');
+      clearTimeout(hideT);hideT=setTimeout(function(){pill.classList.remove('show');},2200);
+    }
+    copyBtn.addEventListener('click',function(){
+      var email='chenruozhu0614@gmail.com';
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(function(){done(true);},function(){done(fallback(email));});
+      }else done(fallback(email));
+    });
+  }
+
+  /* Mobile menu */
+  var menu=document.querySelector('details.menu');
+  if(menu){
+    var sum=menu.querySelector('summary');
+    function setLabel(){sum.setAttribute('aria-label',menu.open?'Close menu':'Open menu');sum.setAttribute('aria-expanded',menu.open?'true':'false');}
+    sum.setAttribute('aria-expanded','false');
+    menu.addEventListener('toggle',setLabel);
+    menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.open=false;});});
+    document.addEventListener('click',function(e){if(menu.open&&!menu.contains(e.target)) menu.open=false;});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.open){menu.open=false;sum.focus();}});
+    window.addEventListener('resize',function(){if(window.innerWidth>900&&menu.open) menu.open=false;});
+  }
+
+  /* Header shadow + current nav link */
+  var head=document.querySelector('.site-head');
+  var navLinks=[].slice.call(document.querySelectorAll('.nav-links a'));
+  var sections=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function onScroll(){
+    if(head) head.classList.toggle('is-scrolled',window.scrollY>8);
+    var y=window.scrollY+120,cur=-1;
+    sections.forEach(function(s,i){if(s&&s.offsetTop<=y) cur=i;});
+    navLinks.forEach(function(a,i){a.classList.toggle('is-current',i===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
+</script>
 </body>
 </html>
