@@ -107,6 +107,10 @@ class PortfolioShowcaseTests(unittest.TestCase):
 
     def test_homepage_showcases_failpack_and_wt_slot(self):
         projects = [
+            ("ProxyGrid Template", "devtools", [
+                pages("proxygrid-demo"), "https://ruozhu.gumroad.com/l/qznqoo"
+            ]),
+        ] + [
             (title, "proxy", [pages(repo), github(repo)])
             for title, repo in PROXY_TOOLS
         ] + [
@@ -153,6 +157,30 @@ class PortfolioShowcaseTests(unittest.TestCase):
                 matches = [a for a in hero.find_all("a") if a.attrs.get("href") == pages(repo)]
                 self.assertEqual(len(matches), 1)
                 self.assertEqual(matches[0].one("strong").text(), title)
+
+    def test_homepage_features_proxygrid_with_public_purchase_link(self):
+        work = self.home.one("section", id="work")
+        cards = work.find_all("article", cls="pcard")
+        self.assertEqual(
+            [card.one("span", cls="num").text() for card in cards],
+            [f"{i:02d}" for i in range(1, len(cards) + 1)],
+        )
+        cta = self.home.one("div", cls="hero-cta")
+        self.assertIn(f"{len(cards)} projects", " ".join(cta.text().split()))
+
+        card = self.project_card("ProxyGrid Template")
+        self.assertIn("B2B PROXY STOREFRONT & RESELLER DASHBOARD", card.text())
+        links = card.one("div", cls="plinks").find_all("a")
+        self.assertEqual(
+            [(" ".join(link.text().split()), link.attrs.get("href")) for link in links],
+            [
+                ("Live demo →", "https://crz0614.github.io/proxygrid-demo/"),
+                ("Get template ($99) →", "https://ruozhu.gumroad.com/l/qznqoo"),
+            ],
+        )
+        source = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("github.com/crz0614/proxygrid-template", source)
+        self.assertNotIn("crz0614.github.io/proxygrid-template", source)
 
     def test_homepage_links_all_commercial_demos(self):
         expected = {

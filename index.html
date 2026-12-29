@@ -193,6 +193,27 @@
   .plinks .live:hover{background:var(--forest)}
   .plinks .src{border:1px solid rgba(52,78,65,.22);color:var(--green)}
   .plinks .src:hover{border-color:var(--green);background:rgba(52,78,65,.05)}
+  .cards.spotlight-grid{grid-template-columns:minmax(0,1fr)}
+  .pcard.spotlight{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:20px;align-items:start;padding:30px 64px 28px 30px}
+  .pcard.spotlight .icon{grid-column:1;grid-row:1 / span 2;margin:0}
+  .pcard.spotlight .spotlight-copy{grid-column:2;min-width:0}
+  .pcard.spotlight .kind{margin-bottom:6px}
+  .pcard.spotlight h3{font-size:24px;letter-spacing:-.025em}
+  .pcard.spotlight .plinks{grid-column:2;margin-top:0}
+  @media (min-width:1120px){
+    .pcard.spotlight{grid-template-columns:46px minmax(0,1fr) auto;align-items:center;padding:32px 64px 32px 30px;column-gap:20px}
+    .pcard.spotlight .icon{grid-row:1;align-self:start}
+    .pcard.spotlight .plinks{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:stretch;padding:0 0 0 24px;margin-left:8px;border-left:1px solid var(--line);align-self:stretch;justify-content:center}
+  }
+  @media (max-width:640px){
+    .pcard.spotlight{display:flex;padding:22px 20px}
+    .pcard.spotlight .icon{margin-bottom:18px}
+    .pcard.spotlight h3{font-size:21px}
+    .pcard.spotlight .kind{line-height:1.5;letter-spacing:.025em;text-wrap:balance}
+    .pcard.spotlight .plinks{padding-top:22px}
+    .pcard.spotlight .plinks a{flex:1 1 auto;justify-content:center;white-space:nowrap}
+  }
+
   .url{display:block;margin-top:12px;font-family:var(--mono);font-size:11.5px;color:var(--green-soft);text-decoration:none;overflow-wrap:anywhere;line-height:1.5}
   .url:hover{color:var(--forest);text-decoration:underline}
 
@@ -478,7 +499,7 @@
           <h1>Developer tools, payment flows and automation.<span class="accent">Built to be inspected.</span></h1>
           <p class="lead">I build payment flows, CRM and data integrations, operational automation and small developer tools, with real backends, persistent state, tests and explicit failure paths. Every project below links to its source or a live demo.</p>
           <div class="hero-cta">
-            <a class="btn btn-lime" href="#work">See selected work <span class="sep">&middot;</span> 11 projects <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-lime" href="#work">See selected work <span class="sep">&middot;</span> 12 projects <span class="arr" aria-hidden="true">&rarr;</span></a>
             <a class="btn btn-ghost-dark" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a project brief</a>
           </div>
           <p class="hero-note">or open the <a href="failpack-demo/">CI log playground</a> &rarr;</p>
@@ -492,15 +513,16 @@
         <div class="panel-wrap">
           <div class="panel">
             <div class="panel-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>vesper chen &middot; selected work</span></div>
-            <h2>New: proxy diagnostics</h2>
+            <h2>New: proxy templates &amp; diagnostics</h2>
             <div class="panel-flow" aria-hidden="true"></div>
             <ul class="plist">
-              <li><a href="https://crz0614.github.io/proxy-error-explainer/"><span class="n">01</span><span><strong>Proxy Error Explainer</strong><small>Proxy log diagnosis</small></span><span class="tag">Live demo</span></a></li>
-              <li><a href="https://crz0614.github.io/proxyenv-matrix/"><span class="n">02</span><span><strong>ProxyEnv Matrix</strong><small>Proxy environment audit</small></span><span class="tag">Live demo</span></a></li>
-              <li><a href="https://crz0614.github.io/socks5-dns-witness/"><span class="n">03</span><span><strong>SOCKS5 DNS Witness</strong><small>SOCKS5 DNS leak check</small></span><span class="tag">Live demo</span></a></li>
-              <li><a href="#work"><span class="n">04&ndash;11</span><span><strong>Developer tools &amp; backend systems</strong><small>failpack, wt-slot, Payout Reconciler and more</small></span><span class="tag alt">See all</span></a></li>
+              <li><a href="https://crz0614.github.io/proxygrid-demo/"><span class="n">01</span><span><strong>ProxyGrid Template</strong><small>Proxy storefront &amp; reseller dashboard</small></span><span class="tag">Live demo</span></a></li>
+              <li><a href="https://crz0614.github.io/proxy-error-explainer/"><span class="n">02</span><span><strong>Proxy Error Explainer</strong><small>Proxy log diagnosis</small></span><span class="tag">Live demo</span></a></li>
+              <li><a href="https://crz0614.github.io/proxyenv-matrix/"><span class="n">03</span><span><strong>ProxyEnv Matrix</strong><small>Proxy environment audit</small></span><span class="tag">Live demo</span></a></li>
+              <li><a href="https://crz0614.github.io/socks5-dns-witness/"><span class="n">04</span><span><strong>SOCKS5 DNS Witness</strong><small>SOCKS5 DNS leak check</small></span><span class="tag">Live demo</span></a></li>
+              <li><a href="#work"><span class="n">05&ndash;12</span><span><strong>Developer tools &amp; backend systems</strong><small>failpack, wt-slot, Payout Reconciler and more</small></span><span class="tag alt">See all</span></a></li>
             </ul>
-            <div class="panel-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="panel-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           </div>
           <div class="float">
             <div class="bob">
@@ -537,17 +559,31 @@
         </div>
 
         <div class="filters" role="tablist" aria-label="Filter selected work">
-          <button type="button" role="tab" aria-selected="true" data-filter="all">All <span class="c">11</span></button>
+          <button type="button" role="tab" aria-selected="true" data-filter="all">All <span class="c">12</span></button>
           <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="proxy">Proxy diagnostics <span class="c">3</span></button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="devtools">Developer tools <span class="c">4</span></button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="devtools">Developer tools <span class="c">5</span></button>
           <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="backend">Backend &amp; automation <span class="c">4</span></button>
         </div>
         <p class="filter-status" id="filter-status" aria-live="polite"></p>
 
+        <div class="group" data-cat="devtools"><span>Featured template</span></div>
+        <div class="cards spotlight-grid" data-cat="devtools">
+          <article class="pcard feature spotlight" data-cat="devtools" id="proxygrid-template">
+            <span class="num">01</span>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M12.5 13h5M12.5 16.5h3"/></svg></div>
+            <div class="spotlight-copy">
+              <p class="kind">B2B PROXY STOREFRONT &amp; RESELLER DASHBOARD</p>
+              <h3><a href="https://crz0614.github.io/proxygrid-demo/">ProxyGrid Template<span class="go">&nbsp;&rarr;</span></a></h3>
+              <p>Commercial Next.js + TypeScript + Tailwind template suite bundling a B2B proxy storefront, white-label customer dashboard, billing flow and reseller admin behind a replaceable provider adapter.</p>
+            </div>
+            <div class="plinks"><a class="live" href="https://crz0614.github.io/proxygrid-demo/">Live demo <span class="arr">&rarr;</span></a><a class="src" href="https://ruozhu.gumroad.com/l/qznqoo">Get template ($99) <span class="arr">&rarr;</span></a></div>
+          </article>
+        </div>
+
         <div class="group" data-cat="proxy"><span>Proxy diagnostics &middot; new</span></div>
         <div class="cards three" data-cat="proxy">
           <article class="pcard feature" data-cat="proxy">
-            <span class="num">01</span>
+            <span class="num">02</span>
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M7 10l2.5 2L7 14"/><path d="M12 14h5"/></svg></div>
             <p class="kind">Proxy log diagnosis</p>
             <h3><a href="https://crz0614.github.io/proxy-error-explainer/">Proxy Error Explainer<span class="go">&nbsp;&rarr;</span></a></h3>
@@ -556,7 +592,7 @@
           </article>
 
           <article class="pcard feature" data-cat="proxy">
-            <span class="num">02</span>
+            <span class="num">03</span>
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9 9.5v10M12 13h5M12 16h3"/></svg></div>
             <p class="kind">Proxy environment audit</p>
             <h3><a href="https://crz0614.github.io/proxyenv-matrix/">ProxyEnv Matrix<span class="go">&nbsp;&rarr;</span></a></h3>
@@ -565,7 +601,7 @@
           </article>
 
           <article class="pcard feature" data-cat="proxy">
-            <span class="num">03</span>
+            <span class="num">04</span>
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg></div>
             <p class="kind">SOCKS5 DNS leak check</p>
             <h3><a href="https://crz0614.github.io/socks5-dns-witness/">SOCKS5 DNS Witness<span class="go">&nbsp;&rarr;</span></a></h3>
@@ -577,7 +613,7 @@
         <div class="group" data-cat="devtools"><span>Developer tools</span></div>
         <div class="cards four" data-cat="devtools">
           <article class="pcard" data-cat="devtools">
-            <span class="num">04</span>
+            <span class="num">05</span>
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><path d="M8 9h8M8 12h5M8 15h6"/></svg></div>
             <p class="kind">CI log compaction</p>
             <h3><a href="failpack-demo/">failpack<span class="go">&nbsp;&rarr;</span></a></h3>
@@ -586,7 +622,7 @@
           </article>
 
           <article class="pcard" data-cat="devtools">
-            <span class="num">05</span>
+            <span class="num">06</span>
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="6" r="2"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="9" r="2"/><path d="M6.5 8v8M17.5 11c0 3.5-4 3-7.5 5"/></svg></div>
             <p class="kind">Worktree isolation</p>
             <h3><a href="https://github.com/crz0614/wt-slot">wt-slot<span class="go">&nbsp;&rarr;</span></a></h3>
@@ -595,7 +631,7 @@
           </article>
 
           <article class="pcard" data-cat="devtools">
-            <span class="num">06</span>
+            <span class="num">07</span>
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M17 15.5l1.6 1.6 3-3.2"/></svg></div>
             <p class="kind">Payout reconciliation</p>
             <h3><a href="https://crz0614.github.io/payout-reconciler/">Payout Reconciler<span class="go">&nbsp;&rarr;</span></a></h3>
@@ -604,7 +640,7 @@
           </article>
 
           <article class="pcard" data-cat="devtools">
-            <span class="num">07</span>
+            <span class="num">08</span>
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7H5v10h3M16 7h3v10h-3"/><path d="M13.5 5.5l-3 13"/></svg></div>
             <p class="kind">Webhook debugging</p>
             <h3><a href="https://crz0614.github.io/hookdiff/">hookdiff<span class="go">&nbsp;&rarr;</span></a></h3>
@@ -616,7 +652,7 @@
         <div class="group" data-cat="backend"><span>Backend &amp; product systems</span></div>
         <div class="cards four" data-cat="backend">
           <article class="pcard" data-cat="backend">
-            <span class="num">08</span>
+            <span class="num">09</span>
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg></div>
             <p class="kind">Marketplace payments</p>
             <h3><a href="marketloop/">Marketplace Payment Loop<span class="go">&nbsp;&rarr;</span></a></h3>
@@ -625,7 +661,7 @@
           </article>
 
           <article class="pcard" data-cat="backend">
-            <span class="num">09</span>
+            <span class="num">10</span>
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v4H4zM6 10v9h12v-9"/><path d="M10 14h4"/></svg></div>
             <p class="kind">Commerce operations</p>
             <h3><a href="commerce-ops/">Vesper Commerce Ops<span class="go">&nbsp;&rarr;</span></a></h3>
@@ -634,7 +670,7 @@
           </article>
 
           <article class="pcard" data-cat="backend">
-            <span class="num">10</span>
+            <span class="num">11</span>
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8h10M7 16h10"/><path d="M14 5l3 3-3 3M10 13l-3 3 3 3"/></svg></div>
             <p class="kind">WordPress to CRM</p>
             <h3><a href="https://github.com/crz0614/syncbridge">SyncBridge<span class="go">&nbsp;&rarr;</span></a></h3>
@@ -643,7 +679,7 @@
           </article>
 
           <article class="pcard" data-cat="backend">
-            <span class="num">11</span>
+            <span class="num">12</span>
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h3v6H8zM13 9h3v4h-3z"/></svg></div>
             <p class="kind">Opportunity pipeline</p>
             <h3><a href="https://ai-freelance-workbench.vercel.app">AI Freelance Workbench<span class="go">&nbsp;&rarr;</span></a></h3>
