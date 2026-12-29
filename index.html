@@ -701,6 +701,7 @@
   @media (max-width:960px){.suite{grid-template-columns:1fr;gap:32px;padding:36px 32px 34px}}
   @media (max-width:640px){.suite{padding:28px 20px 26px;border-radius:24px}.suite-surfaces{grid-template-columns:1fr}.suite .plinks a{flex:1 1 auto;justify-content:center}.suite-chip{right:4px}.mock-body{grid-template-columns:48px minmax(0,1fr)}.zone-projects{padding-bottom:72px}}
 </style>
+<link rel="stylesheet" href="assets/store.css">
 </head>
 <body id="top">
   <header class="site-head">
@@ -1144,36 +1145,6 @@
     });
   }
 
-  /* Hero panel: auto-cycling active highlight, pauses on hover/focus */
-  var rows=[].slice.call(document.querySelectorAll('.plist a'));
-  var segs=[].slice.call(document.querySelectorAll('.panel-progress i'));
-  if(rows.length){
-    var idx=0,timer=null,paused=false,CYCLE=3200;
-    var panel=document.querySelector('.panel');
-    if(panel) panel.style.setProperty('--cycle',CYCLE+'ms');
-    function paint(n){
-      rows.forEach(function(a,i){a.classList.toggle('is-active',i===n);});
-      segs.forEach(function(s,i){
-        s.classList.remove('now','done');
-        void s.offsetWidth;
-        if(i<n) s.classList.add('done');
-        else if(i===n) s.classList.add(reduce?'done':'now');
-      });
-      idx=n;
-    }
-    function start(){stop();if(reduce) return;timer=setInterval(function(){if(!paused&&!document.hidden) paint((idx+1)%rows.length);},CYCLE);}
-    function stop(){if(timer){clearInterval(timer);timer=null;}}
-    rows.forEach(function(a,i){
-      a.addEventListener('mouseenter',function(){paused=true;paint(i);});
-      a.addEventListener('focus',function(){paused=true;paint(i);});
-    });
-    if(panel){
-      panel.addEventListener('mouseleave',function(){paused=false;});
-      panel.addEventListener('focusout',function(e){if(!panel.contains(e.relatedTarget)) paused=false;});
-    }
-    paint(0);start();
-  }
-
   /* Work category filters */
   var tabs=[].slice.call(document.querySelectorAll('.filters [role="tab"]'));
   if(tabs.length){
@@ -1323,5 +1294,6 @@
 })();
 </script>
 <script src="assets/i18n.js"></script>
+<script src="assets/store.js"></script>
 </body>
 </html>
