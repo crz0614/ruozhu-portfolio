@@ -15,7 +15,7 @@
       price: 'p39',
       status: 'sale',
       startPrice: 39,
-      cover: 'assets/shop/monolith-folio.jpg',
+      cover: 'assets/shop/monolith-folio.jpg?v=20261229b',
       demo: page + 'monolith-folio-demo/',
       buy: 'https://ruozhu.gumroad.com/l/udbqai',
       keywords: 'monolith folio lookbook cinematic portfolio 2.4.1'
@@ -29,7 +29,7 @@
       price: 'p39',
       status: 'sale',
       startPrice: 39,
-      cover: 'assets/shop/gallery.jpg',
+      cover: 'assets/shop/gallery.jpg?v=20261229b',
       demo: '',
       buy: 'https://ruozhu.gumroad.com/l/xapobg',
       keywords: 'gallery atelier wing exhibition spatial wall portfolio 1.1'
@@ -43,7 +43,7 @@
       price: 'p34',
       status: 'sale',
       startPrice: 34,
-      cover: 'assets/shop/editorial.jpg',
+      cover: 'assets/shop/editorial.jpg?v=20261229b',
       demo: '',
       buy: 'https://ruozhu.gumroad.com/l/uwqgr',
       keywords: 'marginalia editorial magazine publishing print issue'
@@ -57,7 +57,7 @@
       price: 'p29',
       status: 'sale',
       startPrice: 29,
-      cover: 'assets/shop/playground.jpg',
+      cover: 'assets/shop/playground.jpg?v=20261229b',
       demo: '',
       buy: 'https://ruozhu.gumroad.com/l/ofrge',
       keywords: 'knot block playground toy table physics interactive product showcase 1.1.2'
@@ -611,13 +611,6 @@
     $('#templates-title').textContent = t.shopTitle;
     const sub = $('#templates .sec-sub');
     sub.replaceChildren();
-    const buy = document.createElement('a');
-    buy.href = checkout;
-    buy.target = '_blank';
-    buy.rel = 'noopener';
-    buy.className = 'buy-direct';
-    buy.textContent = t.buyHero + ' ↗';
-    sub.append(buy);
 
     const prevQuery = ($('#store-search') && $('#store-search').value) || '';
     shop.innerHTML =
