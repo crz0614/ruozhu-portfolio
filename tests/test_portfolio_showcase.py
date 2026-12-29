@@ -319,6 +319,60 @@ class PortfolioShowcaseTests(unittest.TestCase):
         self.assertIn("encodeURIComponent(body)", source)
         self.assertIn("aria-pressed", source)
 
+    def test_homepage_has_six_language_switcher(self):
+        import re
+
+        source = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<html lang="en">', source)
+        self.assertNotRegex(source, r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]", "static index.html must stay English")
+
+        languages = ["en", "ja", "zh-Hant", "zh-Hans", "ko", "es"]
+        switchers = self.home.find_all(cls="lang-switch")
+        self.assertEqual(len(switchers), 2, "expected a desktop and a mobile-drawer language switcher")
+        classes = [sw.attrs.get("class", "").split() for sw in switchers]
+        self.assertEqual(sum("lang-desktop" in c for c in classes), 1)
+        self.assertEqual(sum("lang-mobile" in c for c in classes), 1)
+        header = self.home.one("header", cls="site-head")
+        self.assertEqual(len(header.find_all(cls="lang-desktop")), 1)
+        self.assertEqual(len(header.one("div", cls="menu-panel").find_all(cls="lang-mobile")), 1)
+        for switcher in switchers:
+            button = switcher.one("button", cls="lang-btn")
+            self.assertEqual(button.attrs.get("aria-haspopup"), "listbox")
+            self.assertEqual(button.attrs.get("aria-expanded"), "false")
+            self.assertEqual(button.one("span", cls="lang-code").text(), "EN")
+            options = switcher.one("ul", cls="lang-list")
+            self.assertEqual(options.attrs.get("role"), "listbox")
+            items = options.find_all("li")
+            self.assertEqual([o.attrs.get("data-lang") for o in items], languages)
+            self.assertEqual(
+                [o.attrs.get("data-lang") for o in items if o.attrs.get("aria-selected") == "true"],
+                ["en"],
+            )
+
+        self.assertIn('src="assets/i18n.js"', source)
+        self.assertIn("i18n-pending", source)
+        i18n_path = ROOT / "assets" / "i18n.js"
+        self.assertTrue(i18n_path.is_file(), "assets/i18n.js is missing")
+        script = i18n_path.read_text(encoding="utf-8")
+        for code in languages:
+            self.assertIn(f"code: '{code}'", script, f"missing language {code}")
+        for marker in ("DICT.ja =", "DICT['zh-Hant'] =", "DICT['zh-Hans'] =", "DICT.ko =", "DICT.es ="):
+            self.assertIn(marker, script)
+        for native in ("\\u65e5\\u672c\\u8a9e", "\\u7e41\\u9ad4\\u4e2d\\u6587", "\\u7b80\\u4f53\\u4e2d\\u6587", "\\ud55c\\uad6d\\uc5b4", "Espa\\u00f1ol"):
+            self.assertIn(native, script)
+        self.assertIn("portfolio_lang", script)
+        self.assertIn("localStorage", script)
+        self.assertIn("get('lang')", script)
+        self.assertIn("document.documentElement.lang = lang", script)
+        self.assertIn("document.title = m.title", script)
+        for hook in ("__portfolioServicesRefresh", "__portfolioFilterStatus", "__portfolioMenuLabel"):
+            self.assertIn(hook, source)
+            self.assertIn(hook, script)
+        for block in ("heroNote", "peeDesc", "pemDesc", "sdwDesc", "wtDesc", "hookDesc", "contactSmall", "also", "handover"):
+            self.assertIn(f'data-i18n-html="{block}"', source)
+        # The switcher never rewrites the attribution name.
+        self.assertIsNone(re.search(r'"Vesper Chen"\s*:', script))
+
     def test_homepage_links_are_valid(self):
         elements = self.home.find_all()
         ids = [e.attrs["id"] for e in elements if "id" in e.attrs]

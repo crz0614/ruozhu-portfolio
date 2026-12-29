@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#1F3329">
 <meta name="description" content="Vesper Chen builds developer tools, payment flows, data integrations and operational automation, with source and tests you can inspect.">
 <title>Vesper Chen · Software &amp; AI Engineer</title>
+<script>
+/* i18n bootstrap: resolve language before first paint to avoid a flash of English */
+(function(){var L=['en','ja','zh-Hant','zh-Hans','ko','es'],l='en';try{var q=new URLSearchParams(location.search).get('lang');var s=null;try{s=localStorage.getItem('portfolio_lang');}catch(e){}l=L.indexOf(q)>-1?q:(L.indexOf(s)>-1?s:'en');}catch(e){}document.documentElement.lang=l;if(l!=='en'){document.documentElement.classList.add('i18n-pending');setTimeout(function(){document.documentElement.classList.remove('i18n-pending');},2500);}})();
+</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -573,6 +577,56 @@
     .svc-swap,.svc-check{transition:none!important}
     .svc-preview.is-swapping .svc-swap{opacity:1;translate:0 0}
   }
+
+  /* Language switcher */
+  html.i18n-pending body{visibility:hidden}
+  .lang-switch{position:relative;display:inline-flex}
+  .lang-btn{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 12px 0 13px;border-radius:999px;border:1px solid rgba(243,240,232,.24);background:rgba(243,240,232,.05);color:var(--offwhite);font:600 13px/1 var(--sans);letter-spacing:.06em;cursor:pointer;transition:background .18s,border-color .18s}
+  .lang-btn:hover,.lang-switch.is-open .lang-btn{background:rgba(243,240,232,.1);border-color:rgba(201,246,105,.55)}
+  .lang-btn:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+  .lang-globe{width:16px;height:16px;fill:none;stroke:var(--lime);stroke-width:1.7;stroke-linecap:round}
+  .lang-caret{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.7;transition:transform .18s}
+  .lang-switch.is-open .lang-caret{transform:rotate(180deg)}
+  .lang-pop{position:absolute;right:0;top:calc(100% + 10px);z-index:70;width:232px;padding:8px;border-radius:16px;background:var(--cream);border:1px solid rgba(52,78,65,.1);box-shadow:var(--shadow-float);color:var(--green)}
+  .lang-pop[hidden]{display:none}
+  .lang-pop-title{margin:4px 10px 6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-soft)}
+  .lang-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+  .lang-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px;border-radius:10px;font-size:14.5px;font-weight:500;cursor:pointer;outline:none}
+  .lang-list li:hover,.lang-list li:focus-visible{background:rgba(52,78,65,.08)}
+  .lang-list li:focus-visible{box-shadow:inset 0 0 0 2px var(--green)}
+  .lang-list li[aria-selected="true"]{background:var(--forest);color:var(--offwhite)}
+  .lang-list li[aria-selected="true"]::after{content:"";width:7px;height:7px;border-radius:50%;background:#C9F669;margin-left:auto}
+  .lang-short{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--green-soft)}
+  .lang-list li[aria-selected="true"] .lang-short{color:var(--sage)}
+  .lang-mobile{display:none}
+  @media (max-width:900px){
+    .lang-desktop{display:none}
+    .lang-mobile{display:block;margin-top:6px;padding-top:10px;border-top:1px solid rgba(52,78,65,.1)}
+    .lang-mobile .lang-btn{width:100%;justify-content:flex-start;height:42px;border-radius:10px;border-color:rgba(52,78,65,.18);background:rgba(52,78,65,.04);color:var(--green)}
+    .lang-mobile .lang-btn:hover,.lang-mobile.is-open .lang-btn{background:rgba(52,78,65,.08);border-color:rgba(52,78,65,.35)}
+    .lang-mobile .lang-globe{stroke:var(--green)}
+    .lang-mobile .lang-caret{margin-left:auto}
+    .lang-mobile .lang-pop{position:static;width:auto;margin-top:6px;padding:4px;box-shadow:none;background:rgba(52,78,65,.05)}
+    .menu-panel{width:248px;max-height:calc(100vh - 90px);overflow:auto}
+  }
+
+  /* CJK / Korean typography */
+  html[lang="ja"] body{font-family:"Inter","Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;line-height:1.75}
+  html[lang="zh-Hant"] body{font-family:"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}
+  html[lang="zh-Hans"] body{font-family:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75}
+  html[lang="ko"] body{font-family:"Inter","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.75}
+  html:is([lang="ja"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ko"]) :is(h1,h2,h3,.pi-name){letter-spacing:0}
+  html:is([lang="ja"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ko"]) :is(.eyebrow,.sec-kicker,.group,.kind,.svc-preview-kicker,.svc-preview-row .lbl,.svc-process h3,.svc-picker-label,.float .k){letter-spacing:.06em}
+  html:is([lang="ja"],[lang="zh-Hant"],[lang="zh-Hans"],[lang="ko"]) :is(code,.mono,.num,.no,.lang-short){font-family:var(--mono)}
+
+  /* Keep the header on one line once the language switcher is present */
+  .site-head .brand,.nav-links a,.nav-actions .talk,.nav-btn,.lang-btn{white-space:nowrap}
+  .site-head .brand,.nav-actions{flex-shrink:0}
+  @media (min-width:901px) and (max-width:1320px){
+    .nav-links{gap:22px}
+    .nav-actions{gap:12px}
+    .nav-actions .talk{display:none}
+  }
 </style>
 </head>
 <body id="top">
@@ -591,6 +645,7 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
+        <div class="lang-switch lang-desktop" data-lang-switch><button type="button" class="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language: English"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg><span class="lang-code">EN</span><svg class="lang-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button><div class="lang-pop" hidden><p class="lang-pop-title">Language</p><ul class="lang-list" role="listbox" aria-label="Language"><li role="option" data-lang="en" lang="en" aria-selected="true"><span class="lang-native">English</span><span class="lang-short">EN</span></li><li role="option" data-lang="ja" lang="ja" aria-selected="false"><span class="lang-native">Japanese</span><span class="lang-short">JA</span></li><li role="option" data-lang="zh-Hant" lang="zh-Hant" aria-selected="false"><span class="lang-native">Traditional Chinese</span><span class="lang-short">ZH-TW</span></li><li role="option" data-lang="zh-Hans" lang="zh-Hans" aria-selected="false"><span class="lang-native">Simplified Chinese</span><span class="lang-short">ZH-CN</span></li><li role="option" data-lang="ko" lang="ko" aria-selected="false"><span class="lang-native">Korean</span><span class="lang-short">KO</span></li><li role="option" data-lang="es" lang="es" aria-selected="false"><span class="lang-native">Spanish</span><span class="lang-short">ES</span></li></ul></div></div>
         <a class="talk" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a brief</a>
         <a class="nav-btn" href="https://github.com/crz0614">GitHub</a>
         <details class="menu">
@@ -603,6 +658,7 @@
             <a href="#approach">Approach</a>
             <a href="#contact">Contact</a>
             <a href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a brief</a>
+            <div class="lang-switch lang-mobile" data-lang-switch><button type="button" class="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language: English"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg><span class="lang-code">EN</span><svg class="lang-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button><div class="lang-pop" hidden><p class="lang-pop-title">Language</p><ul class="lang-list" role="listbox" aria-label="Language"><li role="option" data-lang="en" lang="en" aria-selected="true"><span class="lang-native">English</span><span class="lang-short">EN</span></li><li role="option" data-lang="ja" lang="ja" aria-selected="false"><span class="lang-native">Japanese</span><span class="lang-short">JA</span></li><li role="option" data-lang="zh-Hant" lang="zh-Hant" aria-selected="false"><span class="lang-native">Traditional Chinese</span><span class="lang-short">ZH-TW</span></li><li role="option" data-lang="zh-Hans" lang="zh-Hans" aria-selected="false"><span class="lang-native">Simplified Chinese</span><span class="lang-short">ZH-CN</span></li><li role="option" data-lang="ko" lang="ko" aria-selected="false"><span class="lang-native">Korean</span><span class="lang-short">KO</span></li><li role="option" data-lang="es" lang="es" aria-selected="false"><span class="lang-native">Spanish</span><span class="lang-short">ES</span></li></ul></div></div>
           </div>
         </details>
       </div>
@@ -620,7 +676,7 @@
             <a class="btn btn-lime" href="#work">See selected work <span class="sep">&middot;</span> 12 projects <span class="arr" aria-hidden="true">&rarr;</span></a>
             <a class="btn btn-ghost-dark" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a project brief</a>
           </div>
-          <p class="hero-note">Need a custom website, app or backend? <a href="#services">See custom development</a> &rarr; &nbsp;or open the <a href="failpack-demo/">CI log playground</a></p>
+          <p class="hero-note" data-i18n-html="heroNote">Need a custom website, app or backend? <a href="#services">See custom development</a> &rarr; &nbsp;or open the <a href="failpack-demo/">CI log playground</a></p>
           <ul class="chips" aria-label="How I work">
             <li>Independent developer</li>
             <li>Source + tests</li>
@@ -645,7 +701,7 @@
           <div class="float">
             <div class="bob">
             <span class="k">Handover</span>
-            <p><b>Source, tests and notes</b> for every project.</p>
+            <p data-i18n-html="handover"><b>Source, tests and notes</b> for every project.</p>
           </div>
             </div>
         </div>
@@ -705,7 +761,7 @@
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M7 10l2.5 2L7 14"/><path d="M12 14h5"/></svg></div>
             <p class="kind">Proxy log diagnosis</p>
             <h3><a href="https://crz0614.github.io/proxy-error-explainer/">Proxy Error Explainer<span class="go">&nbsp;&rarr;</span></a></h3>
-            <p>Paste <code>curl -v</code> output or a proxy error log and see which of six connection stages failed, why, and what to try next. Passwords and tokens are masked before anything is shown or copied. Runs locally in the browser.</p>
+            <p data-i18n-html="peeDesc">Paste <code>curl -v</code> output or a proxy error log and see which of six connection stages failed, why, and what to try next. Passwords and tokens are masked before anything is shown or copied. Runs locally in the browser.</p>
             <div class="plinks"><a class="live" href="https://crz0614.github.io/proxy-error-explainer/">Live demo <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/proxy-error-explainer">Source</a></div>
           </article>
 
@@ -714,7 +770,7 @@
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9 9.5v10M12 13h5M12 16h3"/></svg></div>
             <p class="kind">Proxy environment audit</p>
             <h3><a href="https://crz0614.github.io/proxyenv-matrix/">ProxyEnv Matrix<span class="go">&nbsp;&rarr;</span></a></h3>
-            <p>Runs the HTTP clients installed on your machine against local test proxies and records which of <code>HTTP_PROXY</code>, <code>HTTPS_PROXY</code>, <code>ALL_PROXY</code> and <code>NO_PROXY</code> each client obeys or silently ignores.</p>
+            <p data-i18n-html="pemDesc">Runs the HTTP clients installed on your machine against local test proxies and records which of <code>HTTP_PROXY</code>, <code>HTTPS_PROXY</code>, <code>ALL_PROXY</code> and <code>NO_PROXY</code> each client obeys or silently ignores.</p>
             <div class="plinks"><a class="live" href="https://crz0614.github.io/proxyenv-matrix/">Live demo <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/proxyenv-matrix">Source</a></div>
           </article>
 
@@ -723,7 +779,7 @@
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg></div>
             <p class="kind">SOCKS5 DNS leak check</p>
             <h3><a href="https://crz0614.github.io/socks5-dns-witness/">SOCKS5 DNS Witness<span class="go">&nbsp;&rarr;</span></a></h3>
-            <p>A local RFC 1928 witness that shows whether a SOCKS5 client resolved a hostname itself or handed it to the proxy, by reading the address type on the wire instead of trusting <code>socks5://</code> vs <code>socks5h://</code>.</p>
+            <p data-i18n-html="sdwDesc">A local RFC 1928 witness that shows whether a SOCKS5 client resolved a hostname itself or handed it to the proxy, by reading the address type on the wire instead of trusting <code>socks5://</code> vs <code>socks5h://</code>.</p>
             <div class="plinks"><a class="live" href="https://crz0614.github.io/socks5-dns-witness/">Live demo <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/socks5-dns-witness">Source</a></div>
           </article>
         </div>
@@ -744,7 +800,7 @@
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="6" r="2"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="9" r="2"/><path d="M6.5 8v8M17.5 11c0 3.5-4 3-7.5 5"/></svg></div>
             <p class="kind">Worktree isolation</p>
             <h3><a href="https://github.com/crz0614/wt-slot">wt-slot<span class="go">&nbsp;&rarr;</span></a></h3>
-            <p>Zero-dependency Node.js CLI that gives each git worktree its own ports, <code>.env.local</code> values and Docker Compose overrides, so parallel coding-agent sessions stop colliding.</p>
+            <p data-i18n-html="wtDesc">Zero-dependency Node.js CLI that gives each git worktree its own ports, <code>.env.local</code> values and Docker Compose overrides, so parallel coding-agent sessions stop colliding.</p>
             <div class="plinks"><a class="src" href="https://github.com/crz0614/wt-slot">Source &amp; tests <span class="arr">&rarr;</span></a></div>
           </article>
 
@@ -762,7 +818,7 @@
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7H5v10h3M16 7h3v10h-3"/><path d="M13.5 5.5l-3 13"/></svg></div>
             <p class="kind">Webhook debugging</p>
             <h3><a href="https://crz0614.github.io/hookdiff/">hookdiff<span class="go">&nbsp;&rarr;</span></a></h3>
-            <p>Zero-dependency webhook sanitizer, structural JSON diff and reproducible <code>curl</code> generator, as a CLI and a local browser lab for Stripe, GitHub and Shopify webhooks.</p>
+            <p data-i18n-html="hookDesc">Zero-dependency webhook sanitizer, structural JSON diff and reproducible <code>curl</code> generator, as a CLI and a local browser lab for Stripe, GitHub and Shopify webhooks.</p>
             <div class="plinks"><a class="live" href="https://crz0614.github.io/hookdiff/">Live lab <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/hookdiff">Source</a></div>
           </article>
         </div>
@@ -806,7 +862,7 @@
           </article>
         </div>
 
-        <p class="also">Also on GitHub: <a href="https://github.com/crz0614/multilingual-support-copilot">Multilingual Support Copilot</a>, <a href="https://github.com/crz0614/remote-gig-desk-vercel">Remote Gig Desk</a>, <a href="https://github.com/crz0614/ruozhu-deploy-doctor">Deploy Doctor</a> and <a href="https://github.com/crz0614/distributed-job-runner">Distributed Job Runner</a>.</p>
+        <p class="also" data-i18n-html="also">Also on GitHub: <a href="https://github.com/crz0614/multilingual-support-copilot">Multilingual Support Copilot</a>, <a href="https://github.com/crz0614/remote-gig-desk-vercel">Remote Gig Desk</a>, <a href="https://github.com/crz0614/ruozhu-deploy-doctor">Deploy Doctor</a> and <a href="https://github.com/crz0614/distributed-job-runner">Distributed Job Runner</a>.</p>
       </div>
     </section>
 
@@ -1013,7 +1069,7 @@
             <div class="contact-actions">
               <a class="btn btn-lime" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project" style="height:50px">Email a project brief <span class="arr">&rarr;</span></a>
             </div>
-            <p class="small">Or use the <a href="https://github.com/crz0614/ruozhu-portfolio/issues/new?template=project-inquiry.yml">project inquiry form</a>. Please do not send credentials or production records.</p>
+            <p class="small" data-i18n-html="contactSmall">Or use the <a href="https://github.com/crz0614/ruozhu-portfolio/issues/new?template=project-inquiry.yml">project inquiry form</a>. Please do not send credentials or production records.</p>
           </div>
         </div>
       </div>
@@ -1157,8 +1213,9 @@
           if(el.classList.contains('pcard')) shown++;
         }
       });
-      if(status) status.textContent=shown+' project'+(shown===1?'':'s')+' shown';
+      if(status){status.setAttribute('data-shown',shown);status.textContent=window.PortfolioI18n?window.PortfolioI18n.projectsShown(shown):shown+' project'+(shown===1?'':'s')+' shown';}
     }
+    window.__portfolioFilterStatus=function(){if(status&&status.hasAttribute('data-shown')&&window.PortfolioI18n){var n=+status.getAttribute('data-shown');status.textContent=window.PortfolioI18n.projectsShown(n);}};
     tabs.forEach(function(t,i){
       t.addEventListener('click',function(){apply(t,false);});
       t.addEventListener('keydown',function(e){
@@ -1183,7 +1240,7 @@
       document.body.removeChild(ta);return ok;
     }
     function done(ok){
-      pill.textContent=ok?'Copied':'Press Ctrl+C to copy';
+      var I=window.PortfolioI18n;pill.textContent=ok?(I?I.t('Copied'):'Copied'):(I?I.t('Press Ctrl+C to copy'):'Press Ctrl+C to copy');
       pill.classList.toggle('fail',!ok);
       pill.classList.remove('show');void pill.offsetWidth;pill.classList.add('show');
       clearTimeout(hideT);hideT=setTimeout(function(){pill.classList.remove('show');},2200);
@@ -1219,7 +1276,8 @@
     var options=[].slice.call(shell.querySelectorAll('[data-track]'));
     var current='websites',swapT=null;
     function href(t){
-      var body=['Hi Vesper,','','Project type: '+t.title,'What I want to build or fix:','Timeline:','Links or current setup:','','Thanks!'].join('\r\n');
+      var m=(window.PortfolioI18n&&window.PortfolioI18n.mail&&window.PortfolioI18n.mail())||null;
+      var body=(m?[m.hi,'',m.type+' '+t.title,m.want,m.timeline,m.links,'',m.thanks]:['Hi Vesper,','','Project type: '+t.title,'What I want to build or fix:','Timeline:','Links or current setup:','','Thanks!']).join('\r\n');
       return 'mailto:chenruozhu0614@gmail.com?subject='+encodeURIComponent(t.subject)+'&body='+encodeURIComponent(body);
     }
     function fill(list,items){
@@ -1227,12 +1285,13 @@
       items.forEach(function(x){var li=document.createElement('li');li.textContent=x;list.appendChild(li);});
     }
     function render(key){
-      var t=tracks[key];
+      var T=(window.PortfolioI18n&&window.PortfolioI18n.tracks&&window.PortfolioI18n.tracks())||tracks;
+      var t=T[key]||tracks[key];
       title.textContent=t.title;
       fill(deliv,t.deliver);
       fill(stack,t.stack);
       ctas.forEach(function(a){a.setAttribute('href',href(t));});
-      if(live) live.textContent=t.title+' selected. Typical deliverables: '+t.deliver.join(', ')+'.';
+      if(live) live.textContent=window.PortfolioI18n?window.PortfolioI18n.liveText(t):t.title+' selected. Typical deliverables: '+t.deliver.join(', ')+'.';
     }
     function select(key){
       if(!tracks[key]||key===current) return;
@@ -1251,6 +1310,7 @@
         });
       }
     });
+    window.__portfolioServicesRefresh=function(){render(current);};
     render(current);
   })();
 
@@ -1258,7 +1318,8 @@
   var menu=document.querySelector('details.menu');
   if(menu){
     var sum=menu.querySelector('summary');
-    function setLabel(){sum.setAttribute('aria-label',menu.open?'Close menu':'Open menu');sum.setAttribute('aria-expanded',menu.open?'true':'false');}
+    function setLabel(){var I=window.PortfolioI18n;sum.setAttribute('aria-label',menu.open?(I?I.t('Close menu'):'Close menu'):(I?I.t('Open menu'):'Open menu'));sum.setAttribute('aria-expanded',menu.open?'true':'false');}
+    window.__portfolioMenuLabel=setLabel;
     sum.setAttribute('aria-expanded','false');
     menu.addEventListener('toggle',setLabel);
     menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.open=false;});});
@@ -1281,5 +1342,6 @@
   onScroll();
 })();
 </script>
+<script src="assets/i18n.js"></script>
 </body>
 </html>
