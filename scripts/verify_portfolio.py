@@ -104,21 +104,16 @@ def main() -> None:
         assert "Vesper Chen" in blocks, f"attribution must name Vesper Chen on {page.relative_to(ROOT)}"
         assert not CJK.search(blocks), f"Chinese characters found in attribution on {page.relative_to(ROOT)}"
         if page == INDEX:
-            assert "failpack-demo/" in source, "homepage must link the failpack playground"
-            assert "ai-quote-portal/" in source, "homepage must link the quote portal demo"
-            assert "ai-support-desk/" in source, "homepage must link the support desk demo"
-            assert "client-portal/" in source, "homepage must link the client portal demo"
-            assert "contract-reviewer/" in source, "homepage must link the contract reviewer demo"
-            assert "lead-crm-desk/" in source, "homepage must link the lead CRM desk demo"
-            assert "booking-checkout/" in source, "homepage must link the booking checkout demo"
-            assert "github.com/crz0614/failpack" in source
-            assert "github.com/crz0614/wt-slot" in source
-            assert "https://crz0614.github.io/payout-reconciler/" in source
-            assert "https://github.com/crz0614/payout-reconciler" in source
-            assert "https://crz0614.github.io/hookdiff/" in source
-            assert "https://github.com/crz0614/hookdiff" in source
-            assert "Payout Reconciler" in source
-            assert "hookdiff" in source
+            for marker in ('id="templates"', 'id="projects"', 'id="proxygrid-template"',
+                           'https://crz0614.github.io/proxygrid-demo/', 'https://ruozhu.gumroad.com/l/qznqoo',
+                           'https://github.com/crz0614/syncbridge', 'https://github.com/crz0614/ruozhu-deploy-doctor',
+                           'https://github.com/crz0614/remote-gig-desk-vercel',
+                           'https://github.com/crz0614?tab=repositories'):
+                assert marker in source, f"homepage is missing two-zone marker: {marker}"
+            for removed in ('class="filters"', 'id="demos"', 'proxy-error-explainer/', 'proxyenv-matrix/',
+                            'socks5-dns-witness/', 'failpack-demo/'):
+                assert removed not in source, f"scattered item returned to the homepage: {removed}"
+            assert "github.com/crz0614/proxygrid-template" not in source, "private template repo must not be linked"
         link_count += len(links)
         for link in links:
             parsed = urlparse(link)
@@ -129,7 +124,9 @@ def main() -> None:
             target = resolve_local(page, link)
             assert target.exists(), f"broken local link on {page.relative_to(ROOT)}: {link}"
 
-    missing = CANONICAL_REPOS - github_repos
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    documented = {repo for repo in CANONICAL_REPOS if f"https://github.com/crz0614/{repo}" in readme}
+    missing = CANONICAL_REPOS - github_repos - documented
     assert not missing, f"missing canonical repository links: {sorted(missing)}"
     print(f"verified {link_count} links and {len(github_repos)} project repositories")
 

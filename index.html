@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1F3329">
-<meta name="description" content="Vesper Chen builds developer tools, payment flows, data integrations and operational automation, with source and tests you can inspect.">
+<meta name="description" content="Vesper Chen builds commercial Next.js template suites and custom full-stack systems, with source and tests you can inspect.">
 <title>Vesper Chen · Software &amp; AI Engineer</title>
 <script>
 /* i18n bootstrap: resolve language before first paint to avoid a flash of English */
@@ -627,6 +627,79 @@
     .nav-actions{gap:12px}
     .nav-actions .talk{display:none}
   }
+
+  /* ===== Two flagship zones ===== */
+  #work{scroll-margin-top:72px}
+  .zone{scroll-margin-top:72px}
+  .zone-projects{padding-top:56px;padding-bottom:96px}
+  .zone-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:40px;align-items:end;margin:0 0 40px;padding-bottom:28px;border-bottom:1px solid rgba(52,78,65,.14)}
+  .zone-kicker{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-soft)}
+  .zone-no{display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 8px;border-radius:8px;background:var(--forest);color:var(--lime);font-size:12px;letter-spacing:.06em}
+  .zone-head h2{margin:0;text-align:left;font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.03em;color:var(--forest)}
+  .zone-head .sec-sub{margin:0 0 4px;text-align:left;max-width:none}
+  @media (max-width:860px){.zone-head{grid-template-columns:1fr;gap:14px;margin-bottom:28px;padding-bottom:22px}}
+
+  .suite{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center;background:var(--forest);color:var(--offwhite);border-radius:30px;padding:48px 48px 44px;background-image:var(--plus-dark);background-size:34px 34px;box-shadow:0 40px 70px -40px rgba(8,20,14,.6)}
+  .suite::after{content:"";position:absolute;left:-160px;bottom:-200px;width:440px;height:440px;border-radius:50%;background:radial-gradient(closest-side,rgba(197,240,106,.14),rgba(197,240,106,0));pointer-events:none}
+  .suite-copy{position:relative;z-index:1;min-width:0}
+  .suite-badge{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:6px 12px;border-radius:999px;background:rgba(197,240,106,.14);border:1px solid rgba(197,240,106,.32);color:var(--lime);font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+  .suite-badge i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(197,240,106,.2)}
+  .suite .kind{color:var(--sage);margin:0 0 10px}
+  .suite h3{margin:0 0 14px;font-size:clamp(28px,3vw,38px);line-height:1.1;letter-spacing:-.03em;font-weight:700;color:var(--offwhite)}
+  .suite h3 a{text-decoration:none}
+  .suite h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+  .suite h3 .go{color:var(--lime);font-weight:400;display:inline-block;transition:transform .25s cubic-bezier(.23,1,.32,1)}
+  .suite:hover h3 .go{transform:translateX(4px)}
+  .suite-copy > p.suite-desc{margin:0;font-size:16px;line-height:1.65;color:rgba(218,215,205,.82);max-width:540px}
+  .suite-surfaces{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;max-width:520px}
+  .suite-surfaces li{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--offwhite)}
+  .suite-surfaces li::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:rgba(197,240,106,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.3 4.7-5' stroke='%23C5F06A' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px 16px no-repeat}
+  .suite .plinks{margin-top:0;padding-top:28px}
+  .suite .plinks .live{background:var(--lime);color:var(--lime-ink)}
+  .suite .plinks .live:hover{background:#d4f78a}
+  .suite .plinks .src{border-color:rgba(243,240,232,.32);color:var(--offwhite)}
+  .suite .plinks .src:hover{border-color:var(--lime);background:rgba(197,240,106,.08)}
+  .suite .plinks a{height:46px;padding:0 20px;border-radius:12px;font-size:15px}
+
+  .suite-visual{position:relative;z-index:1;min-width:0;padding:10px 0 26px}
+  .mock{border-radius:18px;background:var(--cream);color:var(--forest);box-shadow:var(--shadow-float);overflow:hidden;border:1px solid rgba(243,240,232,.18);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .suite:hover .mock{transform:translateY(-4px) rotate(-.4deg)}
+  .mock-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--cream-2);border-bottom:1px solid rgba(52,78,65,.1)}
+  .mock-bar .dots{display:inline-flex;gap:5px}
+  .mock-bar .dots i{width:8px;height:8px;border-radius:50%;background:rgba(52,78,65,.22)}
+  .mock-url{flex:1;font-family:var(--mono);font-size:10.5px;color:var(--green-soft);background:#fff;border-radius:6px;padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mock-body{display:grid;grid-template-columns:64px minmax(0,1fr);min-height:250px}
+  .mock-side{background:var(--forest-deep);padding:14px 10px;display:flex;flex-direction:column;gap:9px}
+  .mock-side b{display:block;width:22px;height:22px;border-radius:7px;background:var(--lime);margin-bottom:8px}
+  .mock-side i{display:block;height:7px;border-radius:4px;background:rgba(243,240,232,.18)}
+  .mock-side i:nth-child(3){background:rgba(197,240,106,.55)}
+  .mock-main{padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px}
+  .mock-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .mock-title b{font-size:13px;letter-spacing:-.01em}
+  .mock-title span{font-family:var(--mono);font-size:9.5px;padding:3px 7px;border-radius:999px;background:rgba(197,240,106,.5);color:var(--forest)}
+  .mock-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .mock-stats div{border-radius:10px;background:#fff;border:1px solid rgba(52,78,65,.08);padding:9px 10px}
+  .mock-stats i{display:block;height:6px;width:60%;border-radius:3px;background:rgba(52,78,65,.18);margin-bottom:7px}
+  .mock-stats b{display:block;height:10px;width:80%;border-radius:3px;background:var(--green)}
+  .mock-rows{display:flex;flex-direction:column;gap:7px}
+  .mock-rows div{display:grid;grid-template-columns:18px minmax(0,1fr) 44px;gap:8px;align-items:center;background:#fff;border:1px solid rgba(52,78,65,.08);border-radius:9px;padding:8px 10px}
+  .mock-rows i{width:18px;height:18px;border-radius:6px;background:rgba(52,78,65,.12)}
+  .mock-rows b{display:block;height:7px;border-radius:4px;background:rgba(52,78,65,.2)}
+  .mock-rows div:nth-child(2) b{width:78%}
+  .mock-rows div:nth-child(3) b{width:64%}
+  .mock-rows em{display:block;height:7px;border-radius:4px;background:rgba(197,240,106,.75)}
+  .suite-chip{position:absolute;right:-6px;bottom:0;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:14px;background:var(--lime);color:var(--lime-ink);box-shadow:0 18px 34px -18px rgba(8,20,14,.7);animation:hbhFloat 6s ease-in-out infinite}
+  .suite-chip small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+  .suite-chip b{font-size:14px;letter-spacing:-.01em}
+  .suite-note{margin:22px 0 0;text-align:center;font-size:14.5px;color:var(--green-soft)}
+
+  .flag-grid .pcard h3{font-size:21px}
+  .flag-grid .pcard .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:0;list-style:none}
+  .flag-grid .pcard .stack li{font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:4px 8px;border-radius:7px;background:rgba(52,78,65,.07);color:var(--green)}
+  .plinks .note-private{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:10px;font-size:13.5px;font-weight:500;border:1px dashed rgba(52,78,65,.28);color:var(--green-soft)}
+  .archive{margin-top:36px;padding-top:26px;border-top:1px solid rgba(52,78,65,.12)}
+  @media (max-width:960px){.suite{grid-template-columns:1fr;gap:32px;padding:36px 32px 34px}}
+  @media (max-width:640px){.suite{padding:28px 20px 26px;border-radius:24px}.suite-surfaces{grid-template-columns:1fr}.suite .plinks a{flex:1 1 auto;justify-content:center}.suite-chip{right:4px}.mock-body{grid-template-columns:48px minmax(0,1fr)}.zone-projects{padding-bottom:72px}}
 </style>
 </head>
 <body id="top">
@@ -637,11 +710,9 @@
         Vesper Chen
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#work">Work</a>
+        <a href="#templates">Templates</a>
+        <a href="#projects">Projects</a>
         <a href="#services">Services</a>
-        <a href="#demos">Demos</a>
-        <a href="#practice">Practice</a>
-        <a href="#approach">Approach</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
@@ -651,11 +722,9 @@
         <details class="menu">
           <summary aria-label="Open menu"><span></span></summary>
           <div class="menu-panel">
-            <a href="#work">Work</a>
+            <a href="#templates">Templates</a>
+            <a href="#projects">Projects</a>
             <a href="#services">Services</a>
-            <a href="#demos">Demos</a>
-            <a href="#practice">Practice</a>
-            <a href="#approach">Approach</a>
             <a href="#contact">Contact</a>
             <a href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a brief</a>
             <div class="lang-switch lang-mobile" data-lang-switch><button type="button" class="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language: English"><svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg><span class="lang-code">EN</span><svg class="lang-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button><div class="lang-pop" hidden><p class="lang-pop-title">Language</p><ul class="lang-list" role="listbox" aria-label="Language"><li role="option" data-lang="en" lang="en" aria-selected="true"><span class="lang-native">English</span><span class="lang-short">EN</span></li><li role="option" data-lang="ja" lang="ja" aria-selected="false"><span class="lang-native">Japanese</span><span class="lang-short">JA</span></li><li role="option" data-lang="zh-Hant" lang="zh-Hant" aria-selected="false"><span class="lang-native">Traditional Chinese</span><span class="lang-short">ZH-TW</span></li><li role="option" data-lang="zh-Hans" lang="zh-Hans" aria-selected="false"><span class="lang-native">Simplified Chinese</span><span class="lang-short">ZH-CN</span></li><li role="option" data-lang="ko" lang="ko" aria-selected="false"><span class="lang-native">Korean</span><span class="lang-short">KO</span></li><li role="option" data-lang="es" lang="es" aria-selected="false"><span class="lang-native">Spanish</span><span class="lang-short">ES</span></li></ul></div></div>
@@ -669,14 +738,14 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">Software &amp; AI Engineer &middot; Available for custom builds</p>
-          <h1>Developer tools, payment flows and automation.<span class="accent">Built to be inspected.</span></h1>
-          <p class="lead">I build payment flows, CRM and data integrations, operational automation and small developer tools, with real backends, persistent state, tests and explicit failure paths. Every project below links to its source or a live demo.</p>
+          <p class="eyebrow">Full-stack engineer &middot; Available for custom builds</p>
+          <h1>Commercial template suites and custom full-stack systems.<span class="accent">Built to be inspected.</span></h1>
+          <p class="lead">I build production-ready Next.js template suites and custom full-stack systems, with real backends, persistent state, tests and explicit failure paths. Every flagship below links to its source, a live demo or a license.</p>
           <div class="hero-cta">
-            <a class="btn btn-lime" href="#work">See selected work <span class="sep">&middot;</span> 12 projects <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-lime" href="#templates">Explore the two zones <span class="arr" aria-hidden="true">&rarr;</span></a>
             <a class="btn btn-ghost-dark" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a project brief</a>
           </div>
-          <p class="hero-note" data-i18n-html="heroNote">Need a custom website, app or backend? <a href="#services">See custom development</a> &rarr; &nbsp;or open the <a href="failpack-demo/">CI log playground</a></p>
+          <p class="hero-note" data-i18n-html="heroNote">Need a custom website, app or backend? <a href="#services">See custom development</a> &rarr;</p>
           <ul class="chips" aria-label="How I work">
             <li>Independent developer</li>
             <li>Source + tests</li>
@@ -687,14 +756,14 @@
         <div class="panel-wrap">
           <div class="panel">
             <div class="panel-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>vesper chen &middot; selected work</span></div>
-            <h2>New: proxy templates &amp; diagnostics</h2>
+            <h2>Two flagship zones</h2>
             <div class="panel-flow" aria-hidden="true"></div>
             <ul class="plist">
-              <li><a href="https://crz0614.github.io/proxygrid-demo/"><span class="n">01</span><span><strong>ProxyGrid Template</strong><small>Proxy storefront &amp; reseller dashboard</small></span><span class="tag">Live demo</span></a></li>
-              <li><a href="https://crz0614.github.io/proxy-error-explainer/"><span class="n">02</span><span><strong>Proxy Error Explainer</strong><small>Proxy log diagnosis</small></span><span class="tag">Live demo</span></a></li>
-              <li><a href="https://crz0614.github.io/proxyenv-matrix/"><span class="n">03</span><span><strong>ProxyEnv Matrix</strong><small>Proxy environment audit</small></span><span class="tag">Live demo</span></a></li>
-              <li><a href="https://crz0614.github.io/socks5-dns-witness/"><span class="n">04</span><span><strong>SOCKS5 DNS Witness</strong><small>SOCKS5 DNS leak check</small></span><span class="tag">Live demo</span></a></li>
-              <li><a href="#work"><span class="n">05&ndash;12</span><span><strong>Developer tools &amp; backend systems</strong><small>failpack, wt-slot, Payout Reconciler and more</small></span><span class="tag alt">See all</span></a></li>
+              <li><a href="#proxygrid-template"><span class="n">01</span><span><strong>ProxyGrid Template</strong><small>Commercial template suite</small></span><span class="tag">Templates</span></a></li>
+              <li><a href="#projects"><span class="n">02</span><span><strong>ProxyFlow</strong><small>HTTP/SOCKS5 proxy orchestration</small></span><span class="tag alt">Projects</span></a></li>
+              <li><a href="https://github.com/crz0614/ruozhu-deploy-doctor"><span class="n">03</span><span><strong>Deploy Doctor</strong><small>Deployment diagnosis &amp; recovery</small></span><span class="tag alt">Projects</span></a></li>
+              <li><a href="https://github.com/crz0614/syncbridge"><span class="n">04</span><span><strong>SyncBridge</strong><small>Webhook &amp; data synchronization</small></span><span class="tag alt">Projects</span></a></li>
+              <li><a href="https://github.com/crz0614/remote-gig-desk-vercel"><span class="n">05</span><span><strong>Remote Gig Desk</strong><small>Remote-work workspace</small></span><span class="tag alt">Projects</span></a></li>
             </ul>
             <div class="panel-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           </div>
@@ -724,146 +793,105 @@
       </div>
     </section>
 
-    <section class="stone section" id="work" style="padding-top:88px">
+    <section class="work-zones" id="work">
+    <section class="stone section zone zone-templates" id="templates" style="padding-top:88px" aria-labelledby="templates-title">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="sec-kicker">Selected work</p>
-          <h2>Tools and systems you can open and check</h2>
-          <p class="sec-sub">No invented clients or vanity metrics. Open the product, read the source and check the engineering decisions.</p>
+        <div class="zone-head">
+          <div>
+            <p class="zone-kicker"><span class="zone-no">01</span> Commercial template suites</p>
+            <h2 id="templates-title">Production-ready suites you can launch and license</h2>
+          </div>
+          <p class="sec-sub">Multi-surface Next.js + Tailwind commercial template suites, shipped with a live demo and a source license.</p>
         </div>
 
-        <div class="filters" role="tablist" aria-label="Filter selected work">
-          <button type="button" role="tab" aria-selected="true" data-filter="all">All <span class="c">12</span></button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="proxy">Proxy diagnostics <span class="c">3</span></button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="devtools">Developer tools <span class="c">5</span></button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="backend">Backend &amp; automation <span class="c">4</span></button>
-        </div>
-        <p class="filter-status" id="filter-status" aria-live="polite"></p>
-
-        <div class="group" data-cat="devtools"><span>Featured template</span></div>
-        <div class="cards spotlight-grid" data-cat="devtools">
-          <article class="pcard feature spotlight" data-cat="devtools" id="proxygrid-template">
-            <span class="num">01</span>
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M12.5 13h5M12.5 16.5h3"/></svg></div>
-            <div class="spotlight-copy">
-              <p class="kind">B2B PROXY STOREFRONT &amp; RESELLER DASHBOARD</p>
-              <h3><a href="https://crz0614.github.io/proxygrid-demo/">ProxyGrid Template<span class="go">&nbsp;&rarr;</span></a></h3>
-              <p>Commercial Next.js + TypeScript + Tailwind template suite bundling a B2B proxy storefront, white-label customer dashboard, billing flow and reseller admin behind a replaceable provider adapter.</p>
-            </div>
+        <article class="suite" id="proxygrid-template">
+          <div class="suite-copy">
+            <p class="suite-badge"><i aria-hidden="true"></i>Flagship suite</p>
+            <p class="kind">B2B PROXY STOREFRONT &amp; RESELLER DASHBOARD</p>
+            <h3><a href="https://crz0614.github.io/proxygrid-demo/">ProxyGrid Template<span class="go">&nbsp;&rarr;</span></a></h3>
+            <p class="suite-desc">Commercial Next.js + TypeScript + Tailwind template suite bundling a B2B proxy storefront, white-label customer dashboard, billing flow and reseller admin behind a replaceable provider adapter.</p>
+            <ul class="suite-surfaces" aria-label="Included surfaces">
+              <li>B2B proxy storefront</li>
+              <li>White-label customer dashboard</li>
+              <li>Billing flow</li>
+              <li>Reseller admin</li>
+            </ul>
             <div class="plinks"><a class="live" href="https://crz0614.github.io/proxygrid-demo/">Live demo <span class="arr">&rarr;</span></a><a class="src" href="https://ruozhu.gumroad.com/l/qznqoo">Get template ($99) <span class="arr">&rarr;</span></a></div>
-          </article>
+          </div>
+          <div class="suite-visual" aria-hidden="true">
+            <div class="mock">
+              <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="mock-url">crz0614.github.io/proxygrid-demo</span></div>
+              <div class="mock-body">
+                <div class="mock-side"><b></b><i></i><i></i><i></i><i></i></div>
+                <div class="mock-main">
+                  <div class="mock-title"><b>Reseller admin</b><span>Next.js</span></div>
+                  <div class="mock-stats"><div><i></i><b></b></div><div><i></i><b></b></div><div><i></i><b></b></div></div>
+                  <div class="mock-rows"><div><i></i><b></b><em></em></div><div><i></i><b></b><em></em></div><div><i></i><b></b><em></em></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="suite-chip"><small>Next.js + Tailwind</small><b>Storefront &middot; Dashboard &middot; Admin</b></div>
+          </div>
+        </article>
+        <p class="suite-note">ProxyGrid Template is the suite available today. This zone grows as new licensed suites are released.</p>
+      </div>
+    </section>
+
+    <section class="stone section zone zone-projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="zone-head">
+          <div>
+            <p class="zone-kicker"><span class="zone-no">02</span> Custom full-stack projects</p>
+            <h2 id="projects-title">Full-stack systems built end to end</h2>
+          </div>
+          <p class="sec-sub">Four flagship engineering builds across proxy infrastructure, deployment recovery, data sync and remote-work workflows. No invented clients or vanity metrics.</p>
         </div>
 
-        <div class="group" data-cat="proxy"><span>Proxy diagnostics &middot; new</span></div>
-        <div class="cards three" data-cat="proxy">
-          <article class="pcard feature" data-cat="proxy">
+        <div class="cards four flag-grid">
+          <article class="pcard flagship" data-project="proxyflow">
+            <span class="num">01</span>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 12h4M11 12l6-5M11 12l6 5"/></svg></div>
+            <p class="kind">Proxy traffic orchestration</p>
+            <h3>ProxyFlow</h3>
+            <p>Distributes and manages HTTP and SOCKS5 proxy traffic with Python asyncio, Squid and Linux networking, operated through a bilingual admin dashboard.</p>
+            <ul class="stack" aria-label="Stack"><li>Python asyncio</li><li>Squid</li><li>Linux networking</li></ul>
+            <div class="plinks"><span class="note-private">Source not published</span><a class="src" href="mailto:chenruozhu0614@gmail.com?subject=ProxyFlow%20project">Ask about this build <span class="arr">&rarr;</span></a></div>
+          </article>
+
+          <article class="pcard flagship" data-project="deploy-doctor">
             <span class="num">02</span>
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M7 10l2.5 2L7 14"/><path d="M12 14h5"/></svg></div>
-            <p class="kind">Proxy log diagnosis</p>
-            <h3><a href="https://crz0614.github.io/proxy-error-explainer/">Proxy Error Explainer<span class="go">&nbsp;&rarr;</span></a></h3>
-            <p data-i18n-html="peeDesc">Paste <code>curl -v</code> output or a proxy error log and see which of six connection stages failed, why, and what to try next. Passwords and tokens are masked before anything is shown or copied. Runs locally in the browser.</p>
-            <div class="plinks"><a class="live" href="https://crz0614.github.io/proxy-error-explainer/">Live demo <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/proxy-error-explainer">Source</a></div>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12h2l1-2 1.5 4 1-2H16"/></svg></div>
+            <p class="kind">Deployment diagnosis &amp; recovery</p>
+            <h3><a href="https://github.com/crz0614/ruozhu-deploy-doctor">Deploy Doctor<span class="go">&nbsp;&rarr;</span></a></h3>
+            <p>Diagnoses software deployment failures and supports recovery, with a PostgreSQL queue, recoverable worker leases, disposable network-disabled Docker workspaces and approval-gated fixes.</p>
+            <ul class="stack" aria-label="Stack"><li>PostgreSQL</li><li>Docker</li><li>Prometheus</li></ul>
+            <div class="plinks"><a class="src" href="https://github.com/crz0614/ruozhu-deploy-doctor">Source &amp; docs <span class="arr">&rarr;</span></a></div>
           </article>
 
-          <article class="pcard feature" data-cat="proxy">
+          <article class="pcard flagship" data-project="syncbridge">
             <span class="num">03</span>
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9 9.5v10M12 13h5M12 16h3"/></svg></div>
-            <p class="kind">Proxy environment audit</p>
-            <h3><a href="https://crz0614.github.io/proxyenv-matrix/">ProxyEnv Matrix<span class="go">&nbsp;&rarr;</span></a></h3>
-            <p data-i18n-html="pemDesc">Runs the HTTP clients installed on your machine against local test proxies and records which of <code>HTTP_PROXY</code>, <code>HTTPS_PROXY</code>, <code>ALL_PROXY</code> and <code>NO_PROXY</code> each client obeys or silently ignores.</p>
-            <div class="plinks"><a class="live" href="https://crz0614.github.io/proxyenv-matrix/">Live demo <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/proxyenv-matrix">Source</a></div>
-          </article>
-
-          <article class="pcard feature" data-cat="proxy">
-            <span class="num">04</span>
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg></div>
-            <p class="kind">SOCKS5 DNS leak check</p>
-            <h3><a href="https://crz0614.github.io/socks5-dns-witness/">SOCKS5 DNS Witness<span class="go">&nbsp;&rarr;</span></a></h3>
-            <p data-i18n-html="sdwDesc">A local RFC 1928 witness that shows whether a SOCKS5 client resolved a hostname itself or handed it to the proxy, by reading the address type on the wire instead of trusting <code>socks5://</code> vs <code>socks5h://</code>.</p>
-            <div class="plinks"><a class="live" href="https://crz0614.github.io/socks5-dns-witness/">Live demo <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/socks5-dns-witness">Source</a></div>
-          </article>
-        </div>
-
-        <div class="group" data-cat="devtools"><span>Developer tools</span></div>
-        <div class="cards four" data-cat="devtools">
-          <article class="pcard" data-cat="devtools">
-            <span class="num">05</span>
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><path d="M8 9h8M8 12h5M8 15h6"/></svg></div>
-            <p class="kind">CI log compaction</p>
-            <h3><a href="failpack-demo/">failpack<span class="go">&nbsp;&rarr;</span></a></h3>
-            <p>Zero-dependency Node.js CLI that compresses noisy CI logs into compact, secret-redacted debug packets for Claude Code and Cursor. Keeps the failing step and primary error.</p>
-            <div class="plinks"><a class="live" href="failpack-demo/">Playground <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/failpack">Source &amp; tests</a></div>
-          </article>
-
-          <article class="pcard" data-cat="devtools">
-            <span class="num">06</span>
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="6" r="2"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="9" r="2"/><path d="M6.5 8v8M17.5 11c0 3.5-4 3-7.5 5"/></svg></div>
-            <p class="kind">Worktree isolation</p>
-            <h3><a href="https://github.com/crz0614/wt-slot">wt-slot<span class="go">&nbsp;&rarr;</span></a></h3>
-            <p data-i18n-html="wtDesc">Zero-dependency Node.js CLI that gives each git worktree its own ports, <code>.env.local</code> values and Docker Compose overrides, so parallel coding-agent sessions stop colliding.</p>
-            <div class="plinks"><a class="src" href="https://github.com/crz0614/wt-slot">Source &amp; tests <span class="arr">&rarr;</span></a></div>
-          </article>
-
-          <article class="pcard" data-cat="devtools">
-            <span class="num">07</span>
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M17 15.5l1.6 1.6 3-3.2"/></svg></div>
-            <p class="kind">Payout reconciliation</p>
-            <h3><a href="https://crz0614.github.io/payout-reconciler/">Payout Reconciler<span class="go">&nbsp;&rarr;</span></a></h3>
-            <p>Local browser tool that reconciles Stripe, PayPal and Wise payout CSVs against invoices, flags duplicates, unmatched payouts and fee or FX gaps, and exports audit reports. Files never leave the browser.</p>
-            <div class="plinks"><a class="live" href="https://crz0614.github.io/payout-reconciler/">Live tool <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/payout-reconciler">Source</a></div>
-          </article>
-
-          <article class="pcard" data-cat="devtools">
-            <span class="num">08</span>
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7H5v10h3M16 7h3v10h-3"/><path d="M13.5 5.5l-3 13"/></svg></div>
-            <p class="kind">Webhook debugging</p>
-            <h3><a href="https://crz0614.github.io/hookdiff/">hookdiff<span class="go">&nbsp;&rarr;</span></a></h3>
-            <p data-i18n-html="hookDesc">Zero-dependency webhook sanitizer, structural JSON diff and reproducible <code>curl</code> generator, as a CLI and a local browser lab for Stripe, GitHub and Shopify webhooks.</p>
-            <div class="plinks"><a class="live" href="https://crz0614.github.io/hookdiff/">Live lab <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/hookdiff">Source</a></div>
-          </article>
-        </div>
-
-        <div class="group" data-cat="backend"><span>Backend &amp; product systems</span></div>
-        <div class="cards four" data-cat="backend">
-          <article class="pcard" data-cat="backend">
-            <span class="num">09</span>
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg></div>
-            <p class="kind">Marketplace payments</p>
-            <h3><a href="marketloop/">Marketplace Payment Loop<span class="go">&nbsp;&rarr;</span></a></h3>
-            <p>Service publishing, discovery and search on Supabase Edge with persistent PostgreSQL, row-level security and server-managed sessions.<span class="state">Payments stay disabled pending refund work and real Stripe tests.</span></p>
-            <div class="plinks"><a class="live" href="marketloop/">Live service <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/marketplace-payment-loop">Source &amp; runbook</a></div>
-          </article>
-
-          <article class="pcard" data-cat="backend">
-            <span class="num">10</span>
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v4H4zM6 10v9h12v-9"/><path d="M10 14h4"/></svg></div>
-            <p class="kind">Commerce operations</p>
-            <h3><a href="commerce-ops/">Vesper Commerce Ops<span class="go">&nbsp;&rarr;</span></a></h3>
-            <p>Normalizes official order and inventory exports from seven commerce channels into one auditable workspace, with canonical order states, low-stock alerts and a reconciliation queue.<span class="state">Direct channel APIs stay disabled until real merchant authorization.</span></p>
-            <div class="plinks"><a class="live" href="commerce-ops/">Live console <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/marketplace-payment-loop">Source</a></div>
-          </article>
-
-          <article class="pcard" data-cat="backend">
-            <span class="num">11</span>
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8h10M7 16h10"/><path d="M14 5l3 3-3 3M10 13l-3 3 3 3"/></svg></div>
-            <p class="kind">WordPress to CRM</p>
+            <p class="kind">Webhook &amp; data synchronization</p>
             <h3><a href="https://github.com/crz0614/syncbridge">SyncBridge<span class="go">&nbsp;&rarr;</span></a></h3>
             <p>Turns WordPress leads and CSV records into CRM-ready data without duplicate contacts or silent failures, with HMAC verification, idempotency and bounded retries.<span class="state">External WordPress-to-CRM acceptance still needs staging credentials.</span></p>
+            <ul class="stack" aria-label="Stack"><li>Python</li><li>PostgreSQL</li><li>Docker</li></ul>
             <div class="plinks"><a class="src" href="https://github.com/crz0614/syncbridge">Source &amp; setup <span class="arr">&rarr;</span></a></div>
           </article>
 
-          <article class="pcard" data-cat="backend">
-            <span class="num">12</span>
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h3v6H8zM13 9h3v4h-3z"/></svg></div>
-            <p class="kind">Opportunity pipeline</p>
-            <h3><a href="https://ai-freelance-workbench.vercel.app">AI Freelance Workbench<span class="go">&nbsp;&rarr;</span></a></h3>
-            <p>Converts scattered public opportunities into a durable, auditable application pipeline with server persistence, stage transitions and bounded audit history.</p>
-            <div class="plinks"><a class="live" href="https://ai-freelance-workbench.vercel.app">Live preview <span class="arr">&rarr;</span></a><a class="src" href="https://github.com/crz0614/ai-freelance-workbench">Source &amp; tests</a></div>
+          <article class="pcard flagship" data-project="remote-gig-desk">
+            <span class="num">04</span>
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 13h6M7 16h4M16 13h2v3h-2z"/></svg></div>
+            <p class="kind">Remote-work workspace</p>
+            <h3><a href="https://github.com/crz0614/remote-gig-desk-vercel">Remote Gig Desk<span class="go">&nbsp;&rarr;</span></a></h3>
+            <p>Remote opportunity and application workbench that collects remote jobs and paid projects from multiple sources, drafts application materials grounded in verified profile facts, and tracks submissions with persistent PostgreSQL state and human-confirmation pauses.</p>
+            <ul class="stack" aria-label="Stack"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Playwright</li></ul>
+            <div class="plinks"><a class="src" href="https://github.com/crz0614/remote-gig-desk-vercel">Source &amp; docs <span class="arr">&rarr;</span></a></div>
           </article>
         </div>
 
-        <p class="also" data-i18n-html="also">Also on GitHub: <a href="https://github.com/crz0614/multilingual-support-copilot">Multilingual Support Copilot</a>, <a href="https://github.com/crz0614/remote-gig-desk-vercel">Remote Gig Desk</a>, <a href="https://github.com/crz0614/ruozhu-deploy-doctor">Deploy Doctor</a> and <a href="https://github.com/crz0614/distributed-job-runner">Distributed Job Runner</a>.</p>
+        <p class="also archive" data-i18n-html="archive">Looking for smaller CLI and networking utilities? <a href="https://github.com/crz0614?tab=repositories">Browse all open-source tools on GitHub &rarr;</a></p>
       </div>
+    </section>
     </section>
 
     <section class="stone section services" id="services" aria-labelledby="services-title">
@@ -964,54 +992,6 @@
       </div>
     </section>
 
-    <section class="dark section curve-top on-dark" id="demos">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="sec-kicker">Interactive demos</p>
-          <h2>Business workflows you can try before a call</h2>
-          <p class="sec-sub">Six client-side demos for founders, operators and service businesses. Sample data stays in the browser and is labeled as demo data.</p>
-        </div>
-        <div class="cards three">
-          <a class="demo" href="ai-quote-portal/">
-            <div class="top"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 14h4"/></svg></div><span class="num">01</span></div>
-            <h3>AI Quote &amp; Scope Intake Portal</h3>
-            <p>Pick a project type, describe the outcome and toggle integrations to get a scope breakdown, milestone timeline and labeled estimate range.</p>
-            <span class="open">Open demo <span class="arr">&rarr;</span></span>
-          </a>
-          <a class="demo" href="ai-support-desk/">
-            <div class="top"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14v9H9l-4 3z"/></svg></div><span class="num">02</span></div>
-            <h3>E-commerce AI Support &amp; Order Ops Desk</h3>
-            <p>Sample multilingual tickets with intent triage, reply drafts and a refund or exchange audit trail.</p>
-            <span class="open">Open demo <span class="arr">&rarr;</span></span>
-          </a>
-          <a class="demo" href="client-portal/">
-            <div class="top"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16M8 13h5"/></svg></div><span class="num">03</span></div>
-            <h3>Client Delivery &amp; Milestone Portal</h3>
-            <p>A sample agency workspace with phase toggles, deliverable sign-off, a change-request log and an invoice schedule preview.</p>
-            <span class="open">Open demo <span class="arr">&rarr;</span></span>
-          </a>
-          <a class="demo" href="contract-reviewer/">
-            <div class="top"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7z"/><path d="M10 13l2 2 3.5-4"/></svg></div><span class="num">04</span></div>
-            <h3>AI Contract &amp; PDF Risk Reviewer</h3>
-            <p>Highlights risky terms in sample agreements, extracts dates and amounts, and drafts side-by-side redlines.</p>
-            <span class="open">Open demo <span class="arr">&rarr;</span></span>
-          </a>
-          <a class="demo" href="lead-crm-desk/">
-            <div class="top"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M4 19c.6-3 2.6-4.5 5-4.5S13.4 16 14 19"/><path d="M16 8h4M16 12h4"/></svg></div><span class="num">05</span></div>
-            <h3>AI Lead Scoring &amp; Outreach CRM Desk</h3>
-            <p>Filter fictional sample leads by industry, budget signal and fit score, then generate a three-step outreach sequence.</p>
-            <span class="open">Open demo <span class="arr">&rarr;</span></span>
-          </a>
-          <a class="demo" href="booking-checkout/">
-            <div class="top"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></div><span class="num">06</span></div>
-            <h3>Booking Calendar &amp; Checkout Flow</h3>
-            <p>A mobile-first sample flow: service, calendar slot, add-ons, simulated checkout with no card fields, and a receipt.</p>
-            <span class="open">Open demo <span class="arr">&rarr;</span></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <section class="stone section curve-top" id="practice">
       <div class="wrap">
         <div class="sec-head">
@@ -1091,23 +1071,21 @@
     <div class="wrap foot-top">
       <div class="foot-brand">
         <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 5.5h10M4 9h7M4 12.5h10" stroke="#C5F06A" stroke-width="1.8" stroke-linecap="round"/><circle cx="13.2" cy="9" r="1.5" fill="#B5C49C"/></svg></span>Vesper Chen</a>
-        <p>Developer tools, payment flows and automation, with source and tests you can inspect.</p>
+        <p>Commercial template suites and custom full-stack systems, built to be inspected.</p>
         <a class="btn btn-lime" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project" style="height:46px;font-size:15px">Email a project brief <span class="arr">&rarr;</span></a>
       </div>
       <div class="foot-col">
         <h4>Work</h4>
         <ul>
-          <li><a href="https://crz0614.github.io/proxy-error-explainer/">Proxy Error Explainer</a></li>
-          <li><a href="https://crz0614.github.io/proxyenv-matrix/">ProxyEnv Matrix</a></li>
-          <li><a href="https://crz0614.github.io/socks5-dns-witness/">SOCKS5 DNS Witness</a></li>
-          <li><a href="#work">All selected work</a></li>
+          <li><a href="#templates">Commercial template suites</a></li>
+          <li><a href="#projects">Custom full-stack projects</a></li>
+          <li><a href="https://github.com/crz0614?tab=repositories">Open-source tools on GitHub</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4>Explore</h4>
         <ul>
           <li><a href="#services">Custom development</a></li>
-          <li><a href="#demos">Interactive demos</a></li>
           <li><a href="#practice">Practice</a></li>
           <li><a href="#approach">Approach</a></li>
           <li><a href="https://github.com/crz0614">GitHub</a></li>
@@ -1134,7 +1112,7 @@
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Scroll reveals */
-  var targets=[].slice.call(document.querySelectorAll('.sec-head,.group,.pcard,.demo,.svc-shell,.block,.principle,.strip,.contact-card,.pi-card,.also,.stack-row,.foot-top > *'));
+  var targets=[].slice.call(document.querySelectorAll('.sec-head,.zone-head,.suite,.group,.pcard,.demo,.svc-shell,.block,.principle,.strip,.contact-card,.pi-card,.also,.stack-row,.foot-top > *'));
   targets.forEach(function(el){
     el.classList.add('rv');
     var sibs=[].slice.call(el.parentNode.children).filter(function(n){return n.classList&&(n.classList.contains('pcard')||n.classList.contains('demo')||n.classList.contains('principle')||n.classList.contains('block'));});

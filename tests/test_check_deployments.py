@@ -190,31 +190,18 @@ class DeploymentHealthTests(unittest.TestCase):
         self.assertIn("method:'POST'", console)
         doc = HomepageParser().root
         work = doc.one("section", id="work")
-        expected = {
-            "commerce-ops/": ("Vesper Commerce Ops", {
-                "commerce-ops/", "https://github.com/crz0614/marketplace-payment-loop"
-            }),
-            "marketloop/": ("Marketplace Payment Loop", {
-                "marketloop/", "https://github.com/crz0614/marketplace-payment-loop"
-            }),
-            "https://github.com/crz0614/syncbridge": ("SyncBridge", {
-                "https://github.com/crz0614/syncbridge"
-            }),
-        }
-        cards = [
-            card for card in work.find_all("article", cls="pcard")
-            if card.attrs.get("data-cat") == "backend"
-        ]
-        by_primary = {card.one("h3").one("a").attrs.get("href"): card for card in cards}
-        for primary, (title, links) in expected.items():
-            with self.subTest(project=title):
-                self.assertIn(primary, by_primary)
-                card = by_primary[primary]
-                heading = card.one("h3").one("a")
-                name = "".join(child for child in heading.children if isinstance(child, str)).strip()
-                self.assertEqual(name, title)
-                self.assertTrue(links.issubset(set(card.one("div", cls="plinks").links())))
-                self.assertTrue(card.one("span", cls="state").text())
+        projects = doc.one("section", id="projects")
+        cards = projects.find_all("article", cls="pcard")
+        sync = [c for c in cards if c.attrs.get("data-project") == "syncbridge"]
+        self.assertEqual(len(sync), 1)
+        self.assertEqual(sync[0].one("h3").one("a").attrs.get("href"), "https://github.com/crz0614/syncbridge")
+        self.assertIn("https://github.com/crz0614/syncbridge", sync[0].one("div", cls="plinks").links())
+        self.assertTrue(sync[0].one("span", cls="state").text())
+        # Commerce Ops and Marketplace Payment Loop moved off the homepage with the other
+        # secondary builds; their published pages must still exist.
+        homepage = (root / "index.html").read_text(encoding="utf-8")
+        for local in ("commerce-ops/", "marketloop/"):
+            self.assertNotIn(f'href="{local}"', homepage)
         for local in ("commerce-ops", "marketloop"):
             self.assertTrue((root / local / "index.html").is_file())
 

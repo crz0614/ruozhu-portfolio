@@ -92,83 +92,102 @@ class PortfolioShowcaseTests(unittest.TestCase):
     def setUp(self):
         self.home = HomepageParser().root
 
-    def project_card(self, title):
-        cards = []
-        for card in self.home.one("section", id="work").find_all("article", cls="pcard"):
-            heading = card.one("h3")
-            link = heading.one("a")
-            name = "".join(
-                child for child in link.children if isinstance(child, str)
-            ).strip()
-            if name == title:
-                cards.append(card)
-        self.assertEqual(len(cards), 1, f"Expected one project card for {title}")
-        return cards[0]
+    def card_title(self, card):
+        heading = card.one("h3")
+        links = heading.find_all("a")
+        source = links[0] if links else heading
+        return "".join(
+            child for child in source.children if isinstance(child, str)
+        ).strip()
 
-    def test_homepage_showcases_failpack_and_wt_slot(self):
-        projects = [
-            ("ProxyGrid Template", "devtools", [
-                pages("proxygrid-demo"), "https://ruozhu.gumroad.com/l/qznqoo"
-            ]),
-        ] + [
-            (title, "proxy", [pages(repo), github(repo)])
-            for title, repo in PROXY_TOOLS
-        ] + [
-            ("failpack", "devtools", ["failpack-demo/", github("failpack")]),
-            ("wt-slot", "devtools", [github("wt-slot")]),
-            ("Payout Reconciler", "devtools", [pages("payout-reconciler"), github("payout-reconciler")]),
-            ("hookdiff", "devtools", [pages("hookdiff"), github("hookdiff")]),
-            ("Marketplace Payment Loop", "backend", ["marketloop/", github("marketplace-payment-loop")]),
-            ("Vesper Commerce Ops", "backend", ["commerce-ops/", github("marketplace-payment-loop")]),
-            ("SyncBridge", "backend", [github("syncbridge")]),
-            ("AI Freelance Workbench", "backend", [
-                "https://ai-freelance-workbench.vercel.app", github("ai-freelance-workbench")
-            ]),
-        ]
+    def test_homepage_has_two_flagship_zones(self):
         work = self.home.one("section", id="work")
-        cards = work.find_all("article", cls="pcard")
-        self.assertEqual(len(cards), len(projects))
+        zones = [c for c in work.children if isinstance(c, Element) and c.tag == "section"]
+        self.assertEqual([z.attrs.get("id") for z in zones], ["templates", "projects"])
 
-        for index, (title, category, links) in enumerate(projects):
+        # Zone 1: one real flagship commercial template suite, no fabricated products.
+        templates = self.home.one("section", id="templates")
+        self.assertIn("Commercial template suites", templates.text())
+        self.assertIn("Multi-surface Next.js + Tailwind commercial template suites", templates.text())
+        suites = templates.find_all("article", cls="suite")
+        self.assertEqual(len(suites), 1)
+        self.assertEqual(self.card_title(suites[0]), "ProxyGrid Template")
+        self.assertEqual(templates.find_all("article", cls="pcard"), [])
+
+        # Zone 2: exactly the four flagship custom full-stack projects, in order.
+        projects = self.home.one("section", id="projects")
+        self.assertIn("Custom full-stack projects", projects.text())
+        cards = projects.find_all("article", cls="pcard")
+        self.assertEqual(
+            [self.card_title(c) for c in cards],
+            ["ProxyFlow", "Deploy Doctor", "SyncBridge", "Remote Gig Desk"],
+        )
+        self.assertEqual(
+            [c.one("span", cls="num").text() for c in cards],
+            ["01", "02", "03", "04"],
+        )
+        expected_links = {
+            "Deploy Doctor": github("ruozhu-deploy-doctor"),
+            "SyncBridge": github("syncbridge"),
+            "Remote Gig Desk": github("remote-gig-desk-vercel"),
+        }
+        for card in cards:
+            title = self.card_title(card)
             with self.subTest(project=title):
-                card = self.project_card(title)
-                self.assertIs(cards[index], card)
-                self.assertEqual(card.attrs.get("data-cat"), category)
-                self.assertEqual(card.one("h3").one("a").attrs.get("href"), links[0])
-                self.assertTrue(
-                    set(links).issubset(set(card.one("div", cls="plinks").links())),
-                    f"{title} is missing demo or source links",
-                )
                 self.assertTrue(any(p.text() for p in card.find_all("p")))
+                if title in expected_links:
+                    self.assertEqual(card.one("h3").one("a").attrs.get("href"), expected_links[title])
+                    self.assertIn(expected_links[title], card.one("div", cls="plinks").links())
+        proxyflow = cards[0]
+        self.assertIn("HTTP and SOCKS5", proxyflow.text())
+        self.assertIn("bilingual admin dashboard", proxyflow.text())
+        self.assertFalse(
+            any((l or "").startswith("http") for l in proxyflow.links()),
+            "ProxyFlow has no verified public URL; do not invent one",
+        )
 
-        self.assertIn("secret-redacted", self.project_card("failpack").text())
-        self.assertIn("worktree", self.project_card("wt-slot").text())
+        # No category filter bar and no scattered small-utility cards anywhere on the homepage.
+        self.assertEqual(self.home.find_all("div", cls="filters"), [])
+        self.assertEqual(self.home.find_all(id="filter-status"), [])
+        self.assertEqual(self.home.find_all("section", id="demos"), [])
+        source = (ROOT / "index.html").read_text(encoding="utf-8")
+        for utility in (
+            "Proxy Error Explainer", "ProxyEnv Matrix", "SOCKS5 DNS Witness", "failpack",
+            "wt-slot", "Payout Reconciler", "hookdiff", "Marketplace Payment Loop",
+            "Vesper Commerce Ops", "AI Freelance Workbench", "proxy-error-explainer",
+            "proxyenv-matrix", "socks5-dns-witness", "12 projects",
+        ):
+            self.assertNotIn(utility, source, f"{utility} should be off the homepage")
+        for card in self.home.find_all("article", cls="pcard"):
+            self.assertIn("flagship", (card.attrs.get("class") or "").split())
 
-        counts = Counter(category for _, category, _ in projects)
-        filters = {b.attrs.get("data-filter"): b for b in work.one("div", cls="filters").find_all("button")}
-        self.assertEqual(set(filters), {"all", "proxy", "devtools", "backend"})
-        for category, button in filters.items():
-            expected = len(projects) if category == "all" else counts[category]
-            self.assertEqual(button.one("span", cls="c").text(), str(expected))
+        # One subtle archive line under Zone 2 links to all repositories.
+        archive = projects.find_all("p", cls="archive")
+        self.assertEqual(len(archive), 1)
+        self.assertEqual(archive[0].attrs.get("data-i18n-html"), "archive")
+        self.assertEqual(archive[0].links(), ["https://github.com/crz0614?tab=repositories"])
 
-        hero = self.home.one("ul", cls="plist")
-        for title, repo in PROXY_TOOLS:
-            with self.subTest(hero=title):
-                matches = [a for a in hero.find_all("a") if a.attrs.get("href") == pages(repo)]
-                self.assertEqual(len(matches), 1)
-                self.assertEqual(matches[0].one("strong").text(), title)
+    def test_navigation_and_hero_reflect_two_zones(self):
+        expected = ["#templates", "#projects", "#services", "#contact"]
+        nav = self.home.one("nav", cls="nav-links")
+        self.assertEqual([a.attrs.get("href") for a in nav.find_all("a")], expected)
+        self.assertEqual([a.text() for a in nav.find_all("a")], ["Templates", "Projects", "Services", "Contact"])
+        menu = self.home.one("div", cls="menu-panel")
+        self.assertEqual([a.attrs.get("href") for a in menu.find_all("a")][:4], expected)
+
+        panel = self.home.one("ul", cls="plist")
+        rows = panel.find_all("a")
+        self.assertEqual(
+            [r.one("strong").text() for r in rows],
+            ["ProxyGrid Template", "ProxyFlow", "Deploy Doctor", "SyncBridge", "Remote Gig Desk"],
+        )
+        self.assertEqual(len(self.home.one("div", cls="panel-progress").find_all("i")), len(rows))
+        self.assertIn("#templates", self.home.one("div", cls="hero-cta").links())
 
     def test_homepage_features_proxygrid_with_public_purchase_link(self):
-        work = self.home.one("section", id="work")
-        cards = work.find_all("article", cls="pcard")
-        self.assertEqual(
-            [card.one("span", cls="num").text() for card in cards],
-            [f"{i:02d}" for i in range(1, len(cards) + 1)],
-        )
-        cta = self.home.one("div", cls="hero-cta")
-        self.assertIn(f"{len(cards)} projects", " ".join(cta.text().split()))
-
-        card = self.project_card("ProxyGrid Template")
+        templates = self.home.one("section", id="templates")
+        card = templates.one("article", cls="suite")
+        self.assertEqual(card.attrs.get("id"), "proxygrid-template")
         self.assertIn("B2B PROXY STOREFRONT & RESELLER DASHBOARD", card.text())
         links = card.one("div", cls="plinks").find_all("a")
         self.assertEqual(
@@ -182,19 +201,12 @@ class PortfolioShowcaseTests(unittest.TestCase):
         self.assertNotIn("github.com/crz0614/proxygrid-template", source)
         self.assertNotIn("crz0614.github.io/proxygrid-template", source)
 
-    def test_homepage_links_all_commercial_demos(self):
-        expected = {
-            "ai-quote-portal/": "AI Quote & Scope Intake Portal",
-            "ai-support-desk/": "E-commerce AI Support & Order Ops Desk",
-            "client-portal/": "Client Delivery & Milestone Portal",
-            "contract-reviewer/": "AI Contract & PDF Risk Reviewer",
-            "lead-crm-desk/": "AI Lead Scoring & Outreach CRM Desk",
-            "booking-checkout/": "Booking Calendar & Checkout Flow",
-        }
-        demos = self.home.one("section", id="demos")
-        cards = demos.find_all("a", cls="demo")
-        actual = [(card.attrs.get("href"), card.one("h3").text()) for card in cards]
-        self.assertEqual(actual, list(expected.items()))
+    def test_commercial_demo_pages_remain_published(self):
+        for demo in (
+            "ai-quote-portal", "ai-support-desk", "client-portal",
+            "contract-reviewer", "lead-crm-desk", "booking-checkout", "failpack-demo",
+        ):
+            self.assertTrue((ROOT / demo / "index.html").is_file(), demo)
 
     def test_homepage_has_vesper_chen_attribution_and_footer(self):
         email = "chenruozhu0614@gmail.com"
@@ -218,8 +230,10 @@ class PortfolioShowcaseTests(unittest.TestCase):
             f"© 2026 Vesper Chen Portfolio. Designed & Developed by Vesper Chen. | Email: {email}",
         )
         self.assertIn(f"mailto:{email}", bar.links())
+        for href in ("#templates", "#projects", "https://github.com/crz0614?tab=repositories"):
+            self.assertIn(href, footer.links())
         for _, repo in PROXY_TOOLS:
-            self.assertIn(pages(repo), footer.links())
+            self.assertNotIn(pages(repo), footer.links())
 
         for block in (info, footer):
             self.assertNotRegex(block.text(), r"[\u3400-\u9fff]")
@@ -260,6 +274,7 @@ class PortfolioShowcaseTests(unittest.TestCase):
         ids = [c.attrs.get("id") for c in main.children
                if isinstance(c, Element) and c.tag == "section"]
         self.assertEqual(ids[ids.index("work") + 1], "services")
+        self.assertNotIn("demos", ids)
         nav = self.home.one("nav", cls="nav-links")
         self.assertIn("#services", nav.links())
         menu = self.home.one("details", cls="menu")
@@ -368,8 +383,14 @@ class PortfolioShowcaseTests(unittest.TestCase):
         for hook in ("__portfolioServicesRefresh", "__portfolioFilterStatus", "__portfolioMenuLabel"):
             self.assertIn(hook, source)
             self.assertIn(hook, script)
-        for block in ("heroNote", "peeDesc", "pemDesc", "sdwDesc", "wtDesc", "hookDesc", "contactSmall", "also", "handover"):
+        for block in ("heroNote", "contactSmall", "archive", "handover"):
             self.assertIn(f'data-i18n-html="{block}"', source)
+        for phrase in (
+            "Commercial template suites", "Custom full-stack projects", "ProxyGrid Template is the suite available today.",
+            "Templates", "Projects", "Source not published",
+        ):
+            self.assertGreaterEqual(script.count(f'"{phrase}'), 5, f"{phrase} is not translated in all five languages")
+        self.assertEqual(script.count("archive:"), 5)
         # The switcher never rewrites the attribution name.
         self.assertIsNone(re.search(r'"Vesper Chen"\s*:', script))
 
