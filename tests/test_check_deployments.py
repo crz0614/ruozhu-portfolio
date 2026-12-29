@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts.check_deployments import check
+from tests.test_portfolio_showcase import HomepageParser
 
 
 class DeploymentHealthTests(unittest.TestCase):
@@ -144,7 +145,6 @@ class DeploymentHealthTests(unittest.TestCase):
     def test_commerce_console_exposes_bilingual_filtered_csv_export(self):
         root = Path(__file__).parents[1]
         console = (root / "commerce-ops" / "index.html").read_text(encoding="utf-8")
-        homepage = (root / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="exportOrders"', console)
         self.assertIn("export:'导出 CSV'", console)
         self.assertIn("export:'Export CSV'", console)
@@ -188,14 +188,45 @@ class DeploymentHealthTests(unittest.TestCase):
         self.assertIn('class="exceptionNote" maxlength="500"', console)
         self.assertIn('class="saveException"', console)
         self.assertIn("method:'POST'", console)
-        self.assertIn("marketplace-payment-loop/pull/34", homepage)
-        self.assertIn("marketplace-payment-loop/pull/37", homepage)
-        self.assertIn("syncbridge/pull/10", homepage)
-        self.assertIn("syncbridge/actions/runs/33541380494", homepage)
-        self.assertIn("syncbridge/pull/11", homepage)
-        self.assertIn("syncbridge/pull/12", homepage)
-        self.assertIn("syncbridge/actions/runs/33547111760", homepage)
-        self.assertIn("syncbridge/actions/runs/33554481384", homepage)
+        doc = HomepageParser().root
+        work = doc.one("section", id="work")
+        expected = {
+            "commerce-ops/": ("Vesper Commerce Ops", {
+                "commerce-ops/", "https://github.com/crz0614/marketplace-payment-loop"
+            }),
+            "marketloop/": ("Marketplace Payment Loop", {
+                "marketloop/", "https://github.com/crz0614/marketplace-payment-loop"
+            }),
+            "https://github.com/crz0614/syncbridge": ("SyncBridge", {
+                "https://github.com/crz0614/syncbridge"
+            }),
+        }
+        cards = [
+            card for card in work.find_all("article", cls="pcard")
+            if card.attrs.get("data-cat") == "backend"
+        ]
+        by_primary = {card.one("h3").one("a").attrs.get("href"): card for card in cards}
+        for primary, (title, links) in expected.items():
+            with self.subTest(project=title):
+                self.assertIn(primary, by_primary)
+                card = by_primary[primary]
+                heading = card.one("h3").one("a")
+                name = "".join(child for child in heading.children if isinstance(child, str)).strip()
+                self.assertEqual(name, title)
+                self.assertTrue(links.issubset(set(card.one("div", cls="plinks").links())))
+                self.assertTrue(card.one("span", cls="state").text())
+        for local in ("commerce-ops", "marketloop"):
+            self.assertTrue((root / local / "index.html").is_file())
+
+        # Evidence removed from the redesigned homepage remains documented in the README.
+        readme = (root / "README.md").read_text(encoding="utf-8")
+        for evidence in (
+            "https://github.com/crz0614/marketplace-payment-loop/pull/34",
+            "https://github.com/crz0614/marketplace-payment-loop/pull/37",
+            "https://github.com/crz0614/syncbridge/pull/10",
+            "https://github.com/crz0614/syncbridge/actions/runs/33541380494",
+        ):
+            self.assertIn(evidence, readme)
 
 
 if __name__ == "__main__":

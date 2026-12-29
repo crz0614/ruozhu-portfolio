@@ -1,53 +1,260 @@
 import subprocess
 import unittest
+from collections import Counter
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class Element:
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input",
+            "link", "meta", "param", "source", "track", "wbr"}
+
+    def __init__(self, tag="", attrs=None):
+        self.tag = tag
+        self.attrs = dict(attrs or [])
+        self.children = []
+
+    def find_all(self, tag=None, cls=None, id=None, **attrs):
+        found = []
+        for child in self.children:
+            if isinstance(child, Element):
+                if ((tag is None or child.tag == tag)
+                        and (cls is None or cls in (child.attrs.get("class") or "").split())
+                        and (id is None or child.attrs.get("id") == id)
+                        and all(child.attrs.get(k.replace("_", "-")) == v for k, v in attrs.items())):
+                    found.append(child)
+                found.extend(child.find_all(tag, cls, id, **attrs))
+        return found
+
+    def one(self, tag=None, cls=None, id=None):
+        found = self.find_all(tag, cls, id)
+        if len(found) != 1:
+            raise AssertionError(
+                f"Expected one element tag={tag!r}, class={cls!r}, id={id!r}; found {len(found)}"
+            )
+        return found[0]
+
+    def text(self):
+        parts = [c.text() if isinstance(c, Element) else c for c in self.children]
+        return " ".join("".join(parts).split())
+
+    def links(self):
+        links = [self.attrs.get("href")] if self.tag == "a" else []
+        return links + [a.attrs.get("href") for a in self.find_all("a")]
+
+
+class HomepageParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.root = Element()
+        self.stack = [self.root]
+        self.feed((ROOT / "index.html").read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attrs):
+        element = Element(tag, attrs)
+        self.stack[-1].children.append(element)
+        if tag not in Element.VOID:
+            self.stack.append(element)
+
+    def handle_startendtag(self, tag, attrs):
+        self.stack[-1].children.append(Element(tag, attrs))
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, 0, -1):
+            if self.stack[i].tag == tag:
+                del self.stack[i:]
+                break
+
+    def handle_data(self, data):
+        self.stack[-1].children.append(data)
+
+
+PROXY_TOOLS = [
+    ("Proxy Error Explainer", "proxy-error-explainer"),
+    ("ProxyEnv Matrix", "proxyenv-matrix"),
+    ("SOCKS5 DNS Witness", "socks5-dns-witness"),
+]
+
+
+def github(repo):
+    return f"https://github.com/crz0614/{repo}"
+
+
+def pages(repo):
+    return f"https://crz0614.github.io/{repo}/"
+
+
 class PortfolioShowcaseTests(unittest.TestCase):
+    def setUp(self):
+        self.home = HomepageParser().root
+
+    def project_card(self, title):
+        cards = []
+        for card in self.home.one("section", id="work").find_all("article", cls="pcard"):
+            heading = card.one("h3")
+            link = heading.one("a")
+            name = "".join(
+                child for child in link.children if isinstance(child, str)
+            ).strip()
+            if name == title:
+                cards.append(card)
+        self.assertEqual(len(cards), 1, f"Expected one project card for {title}")
+        return cards[0]
+
     def test_homepage_showcases_failpack_and_wt_slot(self):
-        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('id="tools"', homepage)
-        self.assertIn("https://github.com/crz0614/failpack", homepage)
-        self.assertIn("https://github.com/crz0614/wt-slot", homepage)
-        self.assertIn('href="failpack-demo/"', homepage)
-        self.assertIn("1,318 → 69 lines", homepage)
-        self.assertIn("~98.4% saved", homepage)
-        self.assertIn("429 → 41 lines", homepage)
-        self.assertIn("~93.5% saved", homepage)
-        self.assertIn("384 → 60 lines", homepage)
-        self.assertIn("~93.7% saved", homepage)
-        self.assertIn("23/23", homepage)
-        self.assertIn("27/27", homepage)
-        self.assertIn("ghp_", homepage)
-        self.assertIn("River studio", homepage)
-        self.assertIn("chenruozhu0614@gmail.com", homepage)
-        self.assertIn('id="commercial"', homepage)
-        self.assertIn('href="ai-quote-portal/"', homepage)
-        self.assertIn('href="ai-support-desk/"', homepage)
-        self.assertIn('href="client-portal/"', homepage)
-        self.assertIn('href="contract-reviewer/"', homepage)
-        self.assertIn('href="lead-crm-desk/"', homepage)
-        self.assertIn('href="booking-checkout/"', homepage)
-        self.assertIn("AI Quote & Scope Intake Portal", homepage)
-        self.assertIn("E-commerce AI Support & Order Ops Desk", homepage)
-        self.assertIn("Client Delivery & Milestone Portal", homepage)
-        self.assertIn("AI Contract & PDF Risk Reviewer", homepage)
-        self.assertIn("AI Lead Scoring & Outreach CRM Desk", homepage)
-        self.assertIn("Booking Calendar & Checkout Conversion Flow", homepage)
-        self.assertIn("mailto:chenruozhu0614@gmail.com?subject=Contract%20reviewer%20build", homepage)
-        self.assertIn("mailto:chenruozhu0614@gmail.com?subject=Lead%20CRM%20desk%20build", homepage)
-        self.assertIn("mailto:chenruozhu0614@gmail.com?subject=Booking%20checkout%20build", homepage)
-        self.assertIn("https://crz0614.github.io/payout-reconciler/", homepage)
-        self.assertIn("https://github.com/crz0614/payout-reconciler", homepage)
-        self.assertIn("https://crz0614.github.io/hookdiff/", homepage)
-        self.assertIn("https://github.com/crz0614/hookdiff", homepage)
-        self.assertIn("Payout Reconciler", homepage)
-        self.assertIn("hookdiff", homepage)
-        self.assertIn("PROJECT INFO", homepage)
-        self.assertIn("Designed &amp; Developed by Vesper Chen.", homepage)
+        projects = [
+            (title, "proxy", [pages(repo), github(repo)])
+            for title, repo in PROXY_TOOLS
+        ] + [
+            ("failpack", "devtools", ["failpack-demo/", github("failpack")]),
+            ("wt-slot", "devtools", [github("wt-slot")]),
+            ("Payout Reconciler", "devtools", [pages("payout-reconciler"), github("payout-reconciler")]),
+            ("hookdiff", "devtools", [pages("hookdiff"), github("hookdiff")]),
+            ("Marketplace Payment Loop", "backend", ["marketloop/", github("marketplace-payment-loop")]),
+            ("Vesper Commerce Ops", "backend", ["commerce-ops/", github("marketplace-payment-loop")]),
+            ("SyncBridge", "backend", [github("syncbridge")]),
+            ("AI Freelance Workbench", "backend", [
+                "https://ai-freelance-workbench.vercel.app", github("ai-freelance-workbench")
+            ]),
+        ]
+        work = self.home.one("section", id="work")
+        cards = work.find_all("article", cls="pcard")
+        self.assertEqual(len(cards), len(projects))
+
+        for index, (title, category, links) in enumerate(projects):
+            with self.subTest(project=title):
+                card = self.project_card(title)
+                self.assertIs(cards[index], card)
+                self.assertEqual(card.attrs.get("data-cat"), category)
+                self.assertEqual(card.one("h3").one("a").attrs.get("href"), links[0])
+                self.assertTrue(
+                    set(links).issubset(set(card.one("div", cls="plinks").links())),
+                    f"{title} is missing demo or source links",
+                )
+                self.assertTrue(any(p.text() for p in card.find_all("p")))
+
+        self.assertIn("secret-redacted", self.project_card("failpack").text())
+        self.assertIn("worktree", self.project_card("wt-slot").text())
+
+        counts = Counter(category for _, category, _ in projects)
+        filters = {b.attrs.get("data-filter"): b for b in work.one("div", cls="filters").find_all("button")}
+        self.assertEqual(set(filters), {"all", "proxy", "devtools", "backend"})
+        for category, button in filters.items():
+            expected = len(projects) if category == "all" else counts[category]
+            self.assertEqual(button.one("span", cls="c").text(), str(expected))
+
+        hero = self.home.one("ul", cls="plist")
+        for title, repo in PROXY_TOOLS:
+            with self.subTest(hero=title):
+                matches = [a for a in hero.find_all("a") if a.attrs.get("href") == pages(repo)]
+                self.assertEqual(len(matches), 1)
+                self.assertEqual(matches[0].one("strong").text(), title)
+
+    def test_homepage_links_all_commercial_demos(self):
+        expected = {
+            "ai-quote-portal/": "AI Quote & Scope Intake Portal",
+            "ai-support-desk/": "E-commerce AI Support & Order Ops Desk",
+            "client-portal/": "Client Delivery & Milestone Portal",
+            "contract-reviewer/": "AI Contract & PDF Risk Reviewer",
+            "lead-crm-desk/": "AI Lead Scoring & Outreach CRM Desk",
+            "booking-checkout/": "Booking Calendar & Checkout Flow",
+        }
+        demos = self.home.one("section", id="demos")
+        cards = demos.find_all("a", cls="demo")
+        actual = [(card.attrs.get("href"), card.one("h3").text()) for card in cards]
+        self.assertEqual(actual, list(expected.items()))
+
+    def test_homepage_has_vesper_chen_attribution_and_footer(self):
+        email = "chenruozhu0614@gmail.com"
+        info = self.home.one("aside", cls="project-info")
+        label = info.one("div", cls="pi-label")
+        self.assertEqual(label.text(), "PROJECT INFO")
+        label.one("span", cls="pi-dot")
+        self.assertEqual(info.one("strong", cls="pi-name").text(), "Vesper Chen")
+        self.assertEqual(
+            info.one("p", cls="pi-role").text(),
+            "Developer & Maintainer of this portfolio project.",
+        )
+        contact = info.one("div", cls="pi-contact").one("a")
+        self.assertEqual(contact.text(), f"Contact: {email}")
+        self.assertEqual(contact.attrs.get("href"), f"mailto:{email}")
+
+        footer = self.home.one("footer", cls="site-footer")
+        bar = footer.one("div", cls="foot-bar")
+        self.assertEqual(
+            bar.one("p").text(),
+            f"© 2026 Vesper Chen Portfolio. Designed & Developed by Vesper Chen. | Email: {email}",
+        )
+        self.assertIn(f"mailto:{email}", bar.links())
+        for _, repo in PROXY_TOOLS:
+            self.assertIn(pages(repo), footer.links())
+
+        for block in (info, footer):
+            self.assertNotRegex(block.text(), r"[\u3400-\u9fff]")
+
+        contact_section = self.home.one("section", id="contact")
+        self.assertTrue(any(
+            (link or "").split("?", 1)[0] == f"mailto:{email}"
+            for link in contact_section.links()
+        ))
+
+    def test_homepage_links_are_valid(self):
+        elements = self.home.find_all()
+        ids = [e.attrs["id"] for e in elements if "id" in e.attrs]
+        duplicates = [value for value, count in Counter(ids).items() if count > 1]
+        self.assertEqual(duplicates, [])
+
+        links = self.home.find_all("a")
+        self.assertTrue(links)
+        resources = links + self.home.find_all("link")
+        resources += [e for e in self.home.find_all("img") + self.home.find_all("script") if "src" in e.attrs]
+        for element in resources:
+            attr = "src" if element.tag in {"img", "script"} else "href"
+            link = element.attrs.get(attr)
+            with self.subTest(link=link):
+                self.assertTrue(link and link.strip(), "Empty link or resource")
+                self.assertEqual(link, link.strip())
+                parsed = urlsplit(link)
+                if element.tag == "a":
+                    self.assertTrue(element.text() or element.attrs.get("aria-label"), "Link has no accessible name")
+                if parsed.scheme == "https":
+                    self.assertTrue(parsed.hostname)
+                    if parsed.hostname == "github.com":
+                        parts = parsed.path.strip("/").split("/")
+                        self.assertEqual(parts[0], "crz0614")
+                    elif parsed.hostname == "crz0614.github.io":
+                        self.assertTrue(parsed.path.strip("/"))
+                elif parsed.scheme == "mailto":
+                    self.assertEqual(parsed.path, "chenruozhu0614@gmail.com")
+                else:
+                    self.assertFalse(parsed.scheme or parsed.netloc, f"Unexpected link: {link}")
+                    path = unquote(parsed.path)
+                    if path:
+                        self.assertFalse(path.startswith("/"), "Local links must work under the portfolio subpath")
+                        target = (ROOT / path).resolve()
+                        self.assertTrue(target.is_relative_to(ROOT))
+                        if target.is_dir():
+                            target = target / "index.html"
+                        self.assertTrue(target.is_file(), f"Missing local target: {link}")
+                    else:
+                        self.assertTrue(parsed.fragment, "Empty anchor")
+                        self.assertIn(unquote(parsed.fragment), ids)
+
+    def test_homepage_inquiry_links_use_existing_issue_template(self):
+        inquiry = [
+            a.attrs["href"] for a in self.home.find_all("a")
+            if "/ruozhu-portfolio/issues/new" in (a.attrs.get("href") or "")
+        ]
+        self.assertTrue(inquiry)
+        for link in inquiry:
+            parsed = urlsplit(link)
+            self.assertTrue(parsed.query.startswith("template="))
+            template = parsed.query.split("=", 1)[1]
+            self.assertTrue((ROOT / ".github" / "ISSUE_TEMPLATE" / template).is_file())
 
     def test_playground_is_client_side_and_exposes_required_controls(self):
         page = (ROOT / "failpack-demo" / "index.html").read_text(encoding="utf-8")
