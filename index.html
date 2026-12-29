@@ -457,6 +457,57 @@
     .js .rv{opacity:1;translate:0 0}
     .panel-flow{background:rgba(52,78,65,.12)}
   }
+
+  /* Custom development services */
+  .services{padding-top:8px;padding-bottom:120px;scroll-margin-top:72px}
+  .svc-shell{position:relative;overflow:hidden;background:var(--forest);color:var(--offwhite);border-radius:32px;padding:56px 56px 48px;background-image:var(--plus-dark);background-size:34px 34px;box-shadow:0 40px 70px -40px rgba(8,20,14,.6)}
+  .svc-shell::after{content:"";position:absolute;right:-140px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(197,240,106,.16),rgba(197,240,106,0));pointer-events:none}
+  .svc-top{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:end;padding-bottom:40px;border-bottom:1px solid rgba(243,240,232,.12)}
+  .svc-top .sec-kicker{color:var(--sage)}
+  .svc-top .sec-kicker::before{background:var(--lime)}
+  .svc-top h2{margin:0;font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.035em;font-weight:700;color:var(--offwhite)}
+  .svc-top h2 .accent{display:block;color:var(--lime)}
+  .svc-top .svc-lead{margin:18px 0 0;max-width:600px;font-size:16.5px;line-height:1.65;color:rgba(218,215,205,.82)}
+  .svc-actions{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+  .svc-actions .btn{height:54px}
+  .svc-mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14.5px;color:rgba(218,215,205,.78)}
+  .svc-mail a{color:var(--offwhite);font-weight:500;text-underline-offset:3px;overflow-wrap:anywhere}
+  .svc-shell .copy-btn{border-color:rgba(243,240,232,.28);color:var(--offwhite)}
+  .svc-shell .copy-btn:hover{background:rgba(243,240,232,.08);border-color:rgba(243,240,232,.55)}
+  .svc-shell .copy-btn:focus-visible{outline-color:var(--lime)}
+  .svc-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+  .svc-item{position:relative;background:var(--card-dark);border:1px solid rgba(243,240,232,.08);border-radius:20px;padding:24px 22px 22px;transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .22s,background-color .22s}
+  .svc-item:hover{transform:translateY(-4px);border-color:rgba(197,240,106,.35);background:var(--card-dark-2)}
+  .svc-item .svc-ico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(197,240,106,.12);color:var(--lime);margin-bottom:18px;transition:transform .3s cubic-bezier(.23,1,.32,1)}
+  .svc-item:hover .svc-ico{transform:translateY(-2px) rotate(-3deg)}
+  .svc-ico svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .svc-item .no{position:absolute;top:26px;right:22px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--sage)}
+  .svc-item h3{margin:0 0 8px;font-size:17.5px;font-weight:600;letter-spacing:-.015em;line-height:1.3;color:var(--offwhite)}
+  .svc-item p{margin:0;font-size:14.5px;line-height:1.6;color:rgba(218,215,205,.78)}
+  .svc-any{position:relative;z-index:1;margin:22px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:15px;color:rgba(218,215,205,.82)}
+  .svc-any strong{color:var(--offwhite);font-weight:600}
+  .svc-any .pill{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;background:var(--lime);color:var(--lime-ink);font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+  .svc-process{position:relative;z-index:1;margin-top:36px;padding-top:32px;border-top:1px solid rgba(243,240,232,.12)}
+  .svc-process h3{margin:0 0 18px;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+  .svc-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:step}
+  .svc-step{position:relative;padding:20px 20px 20px 22px;border-radius:18px;border:1px dashed rgba(243,240,232,.18);background:rgba(243,240,232,.03)}
+  .svc-step .no{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--lime)}
+  .svc-step strong{display:block;margin:10px 0 6px;font-size:16.5px;font-weight:600;color:var(--offwhite);letter-spacing:-.01em}
+  .svc-step p{margin:0;font-size:14px;line-height:1.6;color:rgba(218,215,205,.76)}
+  .svc-step:not(:last-child)::after{content:"";position:absolute;right:-12px;top:30px;width:10px;height:10px;border-top:1.5px solid var(--sage);border-right:1.5px solid var(--sage);transform:rotate(45deg);z-index:2}
+  @media (max-width:900px){
+    .svc-shell{padding:40px 28px 34px;border-radius:26px}
+    .svc-top{grid-template-columns:1fr;gap:28px;align-items:start}
+    .svc-grid,.svc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .svc-step:not(:last-child)::after{display:none}
+    .services{padding-bottom:96px}
+  }
+  @media (max-width:640px){
+    .svc-shell{padding:32px 20px 28px;border-radius:22px}
+    .svc-grid,.svc-steps{grid-template-columns:1fr}
+    .svc-actions .btn{width:100%}
+    .svc-actions{align-items:stretch}
+  }
 </style>
 </head>
 <body id="top">
@@ -468,6 +519,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#work">Work</a>
+        <a href="#services">Services</a>
         <a href="#demos">Demos</a>
         <a href="#practice">Practice</a>
         <a href="#approach">Approach</a>
@@ -480,6 +532,7 @@
           <summary aria-label="Open menu"><span></span></summary>
           <div class="menu-panel">
             <a href="#work">Work</a>
+            <a href="#services">Services</a>
             <a href="#demos">Demos</a>
             <a href="#practice">Practice</a>
             <a href="#approach">Approach</a>
@@ -495,14 +548,14 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">Software &amp; AI Engineer &middot; Remote</p>
+          <p class="eyebrow">Software &amp; AI Engineer &middot; Available for custom builds</p>
           <h1>Developer tools, payment flows and automation.<span class="accent">Built to be inspected.</span></h1>
           <p class="lead">I build payment flows, CRM and data integrations, operational automation and small developer tools, with real backends, persistent state, tests and explicit failure paths. Every project below links to its source or a live demo.</p>
           <div class="hero-cta">
             <a class="btn btn-lime" href="#work">See selected work <span class="sep">&middot;</span> 12 projects <span class="arr" aria-hidden="true">&rarr;</span></a>
             <a class="btn btn-ghost-dark" href="mailto:chenruozhu0614@gmail.com?subject=Scoped%20engineering%20project">Email a project brief</a>
           </div>
-          <p class="hero-note">or open the <a href="failpack-demo/">CI log playground</a> &rarr;</p>
+          <p class="hero-note">Need a custom website, app or backend? <a href="#services">See custom development</a> &rarr; &nbsp;or open the <a href="failpack-demo/">CI log playground</a></p>
           <ul class="chips" aria-label="How I work">
             <li>Independent developer</li>
             <li>Source + tests</li>
@@ -692,6 +745,73 @@
       </div>
     </section>
 
+    <section class="stone section services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="svc-shell">
+          <div class="svc-top">
+            <div>
+              <p class="sec-kicker">Custom development &middot; Freelance services</p>
+              <h2 id="services-title">Need something built?<span class="accent">If it involves code, let&rsquo;s talk.</span></h2>
+              <p class="svc-lead">I take on custom software projects for founders, teams and independent businesses: from a new website or app to backend systems, integrations and fixes on an existing codebase. Tell me what you want to build or improve, and I will reply with a clear view of scope and next steps.</p>
+            </div>
+            <div class="svc-actions">
+              <a class="btn btn-lime" href="mailto:chenruozhu0614@gmail.com?subject=Custom%20Development%20Inquiry">Discuss your project <span class="arr" aria-hidden="true">&rarr;</span></a>
+              <div class="svc-mail"><a href="mailto:chenruozhu0614@gmail.com?subject=Custom%20Development%20Inquiry">chenruozhu0614@gmail.com</a><button type="button" class="copy-btn" aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>Copy</button><span class="copy-pill" role="status" aria-live="polite"></span></div>
+            </div>
+          </div>
+
+          <div class="svc-grid">
+            <article class="svc-item">
+              <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
+              <span class="no">01</span>
+              <h3>Custom websites &amp; storefronts</h3>
+              <p>Marketing sites, landing pages, product and proxy storefronts, and portfolio or business sites that load fast and are easy to maintain.</p>
+            </article>
+            <article class="svc-item">
+              <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M3 17h13"/><rect x="17" y="8" width="4" height="12" rx="1"/></svg></span>
+              <span class="no">02</span>
+              <h3>Web &amp; mobile apps</h3>
+              <p>Full-stack web apps, dashboards, client portals and mobile-friendly app experiences built with React, Next.js and TypeScript.</p>
+            </article>
+            <article class="svc-item">
+              <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span>
+              <span class="no">03</span>
+              <h3>Backend, APIs &amp; databases</h3>
+              <p>REST APIs, authentication, background jobs and data models on Node.js, PostgreSQL and Supabase, with explicit error and failure handling.</p>
+            </article>
+            <article class="svc-item">
+              <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7V4M15 7V4M7 7h10v4a5 5 0 0 1-10 0z"/><path d="M12 16v4"/></svg></span>
+              <span class="no">04</span>
+              <h3>Integrations &amp; payments</h3>
+              <p>Third-party API integrations, webhooks, payment and checkout flows, CRM and data sync between the tools your business already uses.</p>
+            </article>
+            <article class="svc-item">
+              <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
+              <span class="no">05</span>
+              <h3>Proxy &amp; network tooling</h3>
+              <p>Proxy management dashboards, HTTP and SOCKS5 tooling, diagnostics and internal admin panels for network-heavy products.</p>
+            </article>
+            <article class="svc-item">
+              <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.3-.6-.6-2.3z"/></svg></span>
+              <span class="no">06</span>
+              <h3>Automation, fixes &amp; deployment</h3>
+              <p>Automation scripts, workflow tooling, bug fixes, performance work, CI setup and deployments for projects that are already running.</p>
+            </article>
+          </div>
+          <p class="svc-any"><span class="pill">Any coding work</span><span><strong>Something not listed?</strong> If your project involves writing, shipping or fixing production code, feel free to reach out and describe it.</span></p>
+
+          <div class="svc-process">
+            <h3>How a project starts</h3>
+            <ol class="svc-steps">
+              <li class="svc-step"><span class="no">Step 01</span><strong>Clarify scope first</strong><p>We talk through the goal, current setup, constraints and timeline before any estimate.</p></li>
+              <li class="svc-step"><span class="no">Step 02</span><strong>Written scope &amp; acceptance criteria</strong><p>Deliverables, milestones and how each one is checked are agreed in writing before work begins.</p></li>
+              <li class="svc-step"><span class="no">Step 03</span><strong>Milestone delivery &amp; clean handoff</strong><p>Work proceeds milestone by milestone through escrow or agreed funding, ending with source, docs and a documented handoff.</p></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="dark section curve-top on-dark" id="demos">
       <div class="wrap">
         <div class="sec-head">
@@ -834,6 +954,7 @@
       <div class="foot-col">
         <h4>Explore</h4>
         <ul>
+          <li><a href="#services">Custom development</a></li>
           <li><a href="#demos">Interactive demos</a></li>
           <li><a href="#practice">Practice</a></li>
           <li><a href="#approach">Approach</a></li>
@@ -861,7 +982,7 @@
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Scroll reveals */
-  var targets=[].slice.call(document.querySelectorAll('.sec-head,.group,.pcard,.demo,.block,.principle,.strip,.contact-card,.pi-card,.also,.stack-row,.foot-top > *'));
+  var targets=[].slice.call(document.querySelectorAll('.sec-head,.group,.pcard,.demo,.svc-shell,.block,.principle,.strip,.contact-card,.pi-card,.also,.stack-row,.foot-top > *'));
   targets.forEach(function(el){
     el.classList.add('rv');
     var sibs=[].slice.call(el.parentNode.children).filter(function(n){return n.classList&&(n.classList.contains('pcard')||n.classList.contains('demo')||n.classList.contains('principle')||n.classList.contains('block'));});
@@ -956,8 +1077,8 @@
   }
 
   /* Copy email */
-  var copyBtn=document.querySelector('.copy-btn');
-  var pill=document.querySelector('.copy-pill');
+  [].slice.call(document.querySelectorAll('.copy-btn')).forEach(function(copyBtn){
+  var pill=copyBtn.parentNode.querySelector('.copy-pill');
   if(copyBtn&&pill){
     var hideT=null;
     function fallback(text){
@@ -978,6 +1099,7 @@
       }else done(fallback(email));
     });
   }
+  });
 
   /* Mobile menu */
   var menu=document.querySelector('details.menu');

@@ -230,6 +230,43 @@ class PortfolioShowcaseTests(unittest.TestCase):
             for link in contact_section.links()
         ))
 
+    def test_homepage_offers_custom_development_services(self):
+        email = "chenruozhu0614@gmail.com"
+        services = self.home.one("section", id="services")
+        text = services.text()
+        for phrase in (
+            "Custom development",
+            "Custom websites & storefronts",
+            "Web & mobile apps",
+            "Backend, APIs & databases",
+            "Integrations & payments",
+            "Proxy & network tooling",
+            "Automation, fixes & deployment",
+            "Any coding work",
+            "Clarify scope first",
+            "Written scope & acceptance criteria",
+            "Milestone delivery & clean handoff",
+        ):
+            self.assertIn(phrase, text)
+        self.assertEqual(len(services.find_all("article", cls="svc-item")), 6)
+        self.assertEqual(len(services.find_all("li", cls="svc-step")), 3)
+        inquiry = f"mailto:{email}?subject=Custom%20Development%20Inquiry"
+        self.assertIn(inquiry, services.links())
+        self.assertEqual(len(services.find_all("button", cls="copy-btn")), 1)
+        self.assertNotRegex(text, r"[\u3400-\u9fff]")
+
+        # Placed directly after Selected Work, and reachable from header, mobile menu and footer.
+        main = self.home.one("main")
+        ids = [c.attrs.get("id") for c in main.children
+               if isinstance(c, Element) and c.tag == "section"]
+        self.assertEqual(ids[ids.index("work") + 1], "services")
+        nav = self.home.one("nav", cls="nav-links")
+        self.assertIn("#services", nav.links())
+        menu = self.home.one("details", cls="menu")
+        self.assertIn("#services", menu.links())
+        self.assertIn("#services", self.home.one("footer", cls="site-footer").links())
+        self.assertIn("#services", self.home.one("p", cls="hero-note").links())
+
     def test_homepage_links_are_valid(self):
         elements = self.home.find_all()
         ids = [e.attrs["id"] for e in elements if "id" in e.attrs]
