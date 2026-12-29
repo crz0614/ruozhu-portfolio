@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07130f">
+  <meta name="description" content="Interactive AI contract and PDF risk reviewer demo for B2B, legal and operations buyers.">
+  <title>AI Contract & PDF Risk Reviewer · River studio</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://crz0614.github.io/ruozhu-portfolio/contract-reviewer/">
+  <link rel="stylesheet" href="../assets/commercial-demo.css">
+  <link rel="stylesheet" href="../assets/project-info.css">
+  <style>
+    #contractText{min-height:280px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="../">Vesper Chen</a>
+    <nav class="nav-links" aria-label="Contract reviewer navigation">
+      <a href="../#commercial">Commercial demos</a>
+      <a href="../ai-quote-portal/">Quote portal</a>
+      <a href="../ai-support-desk/">Support desk</a>
+      <a href="../client-portal/">Client portal</a>
+      <a href="../lead-crm-desk/">Lead CRM desk</a>
+      <a href="../booking-checkout/">Booking checkout</a>
+      <a href="mailto:chenruozhu0614@gmail.com?subject=Contract%20reviewer%20build">Email River studio ↗</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Interactive commercial demo</div>
+      <h1>Review a sample contract before it is signed.</h1>
+      <p class="lead">Pick a sample SaaS MSA, freelance agreement or vendor NDA, or paste your own clause text. Risky terms are highlighted in this browser, with extracted dates, amounts and parties.</p>
+      <p class="note">面向法务、运营与采购的合同风险演示：可切换样例合同或粘贴条款，自动标出高风险段落并生成对照修改建议。</p>
+      <p class="banner">Interactive demo data only. Sample contracts are fictional, this is not legal advice, and pasted text stays on this page.</p>
+    </section>
+    <section class="layout wide">
+      <article class="panel">
+        <h2>Sample contracts or pasted text</h2>
+        <p class="muted">Sample SaaS Master Services Agreement · Sample Freelance Development Agreement · Sample Vendor Non-Disclosure Agreement</p>
+        <div class="choices" id="sampleChoices" role="group" aria-label="Sample contracts"></div>
+        <label class="field" for="contractText" style="margin-top:14px">Contract or clause text
+          <textarea id="contractText" spellcheck="false"></textarea>
+        </label>
+        <div class="actions" style="margin-top:12px">
+          <button type="button" class="primary" id="runReview">Review contract</button>
+          <button type="button" class="secondary" id="usePaste">Review pasted text</button>
+        </div>
+        <h2 style="margin-top:18px">Highlighted clauses</h2>
+        <div class="contract-body" id="highlighted" tabindex="0"></div>
+      </article>
+      <article class="panel">
+        <h2>Extracted terms</h2>
+        <div class="stats">
+          <div class="stat"><span>Risk flags</span><b id="riskCount">—</b></div>
+          <div class="stat"><span>Parties found</span><b id="partyCount">—</b></div>
+          <div class="stat"><span>Review status</span><b>Demo</b></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Field</th><th>Extracted sample values</th></tr></thead>
+            <tbody id="factBody"></tbody>
+          </table>
+        </div>
+        <h2 style="margin-top:18px">Side-by-side redlines</h2>
+        <div class="list" id="redlineList"></div>
+        <h2 style="margin-top:18px">Markdown review memo</h2>
+        <pre id="memo" tabindex="0"></pre>
+        <div class="actions" style="margin-top:12px">
+          <button type="button" class="primary" id="copyMemo">Copy review memo</button>
+          <button type="button" class="secondary" id="exportMemo">Export Markdown memo</button>
+          <a class="button secondary" id="emailCta" href="mailto:chenruozhu0614@gmail.com">Email this review ↗</a>
+        </div>
+        <p id="status" role="status">Choose a sample contract to start the demo review.</p>
+      </article>
+    </section>
+    <section class="contact">
+      <div>
+        <div class="kicker">River studio</div>
+        <h2>Need a real contract-review workflow?</h2>
+      </div>
+      <div>
+        <p>River studio can scope a review desk with extraction, redlines and a human approval gate. Do not send privileged client files.</p>
+        <div class="actions">
+          <a class="button" href="mailto:chenruozhu0614@gmail.com?subject=Contract%20reviewer%20build">Email chenruozhu0614@gmail.com ↗</a>
+          <a class="button secondary" href="../">Back to portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <aside class="project-info" aria-label="Project info">
+    <div class="pi-card">
+      <div class="pi-label"><span class="pi-dot" aria-hidden="true"></span>PROJECT INFO</div>
+      <strong class="pi-name">Vesper Chen</strong>
+      <p class="pi-role">Developer &amp; Maintainer of this project.</p>
+      <div class="pi-contact"><svg class="pi-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 7 9-7"></path></svg><a href="mailto:chenruozhu0614@gmail.com">Contact: chenruozhu0614@gmail.com</a></div>
+    </div>
+  </aside>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 AI Contract &amp; PDF Risk Reviewer. Designed &amp; Developed by Vesper Chen. | Email: <a href="mailto:chenruozhu0614@gmail.com">chenruozhu0614@gmail.com</a></p>
+    </div>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

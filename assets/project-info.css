@@ -1,0 +1,27 @@
+.project-info{width:min(1180px,calc(100% - 36px));margin:28px auto 18px;display:flex;justify-content:flex-end}
+.project-info .pi-card{width:min(340px,100%);display:flex;flex-direction:column;gap:6px;background:linear-gradient(160deg,#11251d,#0b1914);border:1px solid #244237;border-radius:16px;padding:16px 18px;box-shadow:0 18px 40px #0005;color:#f2f7f4}
+.pi-label{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#a7bbb1}
+.pi-dot{width:8px;height:8px;border-radius:50%;background:#62e6ae;box-shadow:0 0 12px #62e6ae,0 0 0 3px #62e6ae33;flex:none}
+.pi-name{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.pi-role{margin:0;color:#a7bbb1;font-size:13.5px;line-height:1.45}
+.pi-contact{display:flex;align-items:center;gap:8px;margin-top:6px;padding-top:10px;border-top:1px solid #244237;font-size:13px;font-weight:700}
+.pi-contact a{color:#baf7da;text-decoration:none;overflow-wrap:anywhere}
+.pi-contact a:hover{text-decoration:underline}
+.pi-mail{width:15px;height:15px;flex:none;color:#62e6ae}
+.site-footer{border-top:1px solid #ffffff15;padding:20px 0 32px;color:#a7bbb1;font-size:13px}
+.site-footer .wrap,.site-footer-inner{width:min(1180px,calc(100% - 36px));margin:auto}
+.site-footer p{margin:0;line-height:1.55}
+.site-footer a{color:#baf7da;text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+.project-info.light .pi-card{background:#fff;border-color:#d7ded8;box-shadow:0 12px 28px #173b2a12;color:#18221b}
+.project-info.light .pi-label,.project-info.light .pi-role{color:#536057}
+.project-info.light .pi-dot{background:#1f8a4c;box-shadow:0 0 10px #1f8a4c88,0 0 0 3px #1f8a4c22}
+.project-info.light .pi-contact{border-top-color:#d7ded8}
+.project-info.light .pi-contact a,.site-footer.light a{color:#173f2a}
+.project-info.light .pi-mail{color:#1f8a4c}
+.site-footer.light{border-top-color:#d7ded8;color:#536057;background:transparent}
+@media(max-width:620px){
+  .project-info,.site-footer .wrap,.site-footer-inner{width:min(100% - 24px,1180px)}
+  .project-info{justify-content:stretch}
+  .project-info .pi-card{width:100%}
+}

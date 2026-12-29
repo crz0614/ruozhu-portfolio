@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07130f">
+  <meta name="description" content="Interactive e-commerce AI support and order operations desk demo.">
+  <title>E-commerce AI Support & Order Ops Desk · River studio</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://crz0614.github.io/ruozhu-portfolio/ai-support-desk/">
+  <link rel="stylesheet" href="../assets/commercial-demo.css">
+  <link rel="stylesheet" href="../assets/project-info.css">
+  <style>
+    #ticketList .item{width:100%;text-align:left;justify-content:stretch;align-items:stretch;flex-direction:column;min-height:auto;padding:12px}
+    #ticketList .item[aria-pressed="true"]{border-color:var(--mint);background:#143026}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="../">Vesper Chen</a>
+    <nav class="nav-links" aria-label="Support desk navigation">
+      <a href="../#commercial">Commercial demos</a>
+      <a href="../ai-quote-portal/">Quote portal</a>
+      <a href="../client-portal/">Client portal</a>
+      <a href="../contract-reviewer/">Contract reviewer</a>
+      <a href="../lead-crm-desk/">Lead CRM desk</a>
+      <a href="../booking-checkout/">Booking checkout</a>
+      <a href="mailto:chenruozhu0614@gmail.com?subject=Support%20desk%20build">Email River studio ↗</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Interactive commercial demo</div>
+      <h1>Triage store tickets and draft the next reply.</h1>
+      <p class="lead">This desk uses sample multilingual tickets for damaged items, shipping delays, refunds and VIP exchanges. Intent, priority and reply drafts are computed in the browser.</p>
+      <p class="banner">Interactive demo data only. Sample shoppers, orders and audit events are fictional and are not real merchant records.</p>
+    </section>
+    <section class="layout">
+      <article class="panel">
+        <h2>Sample ticket queue</h2>
+        <p class="muted">Sample tickets: Damaged item on arrival, 物流延误, Solicitud de reembolso, VIP exchange request.</p>
+        <div class="list" id="ticketList"></div>
+      </article>
+      <article class="panel">
+        <h2 id="ticketSubject">Ticket</h2>
+        <p class="muted" id="ticketMeta"></p>
+        <p id="ticketBody"></p>
+        <div class="stats">
+          <div class="stat"><span>Intent</span><b id="intent">—</b></div>
+          <div class="stat"><span>Priority</span><b id="priority">—</b></div>
+          <div class="stat"><span>Queue</span><b id="queue">—</b></div>
+        </div>
+        <h2>Reply draft</h2>
+        <pre id="replyDraft" tabindex="0"></pre>
+        <div class="toolbar" style="margin-top:12px">
+          <button type="button" class="primary" id="draftReply">Generate reply draft</button>
+          <button type="button" class="secondary" id="copyReply">Copy draft</button>
+        </div>
+        <div class="stack" style="margin-top:14px">
+          <label class="check"><input id="refundToggle" type="checkbox"> Mark refund for review</label>
+          <label class="check"><input id="exchangeToggle" type="checkbox"> Place exchange on hold</label>
+        </div>
+        <h2 style="margin-top:18px">Refund / exchange audit trail</h2>
+        <div class="list" id="auditList"></div>
+        <p id="status" role="status">Select a sample ticket to inspect triage.</p>
+      </article>
+    </section>
+    <section class="contact">
+      <div>
+        <div class="kicker">River studio</div>
+        <h2>Need a real support or order-ops desk?</h2>
+      </div>
+      <div>
+        <p>River studio can scope a store workflow with clear review gates. Do not send customer records or credentials.</p>
+        <div class="actions">
+          <a class="button" href="mailto:chenruozhu0614@gmail.com?subject=Support%20desk%20build">Email chenruozhu0614@gmail.com ↗</a>
+          <a class="button secondary" href="../">Back to portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <aside class="project-info" aria-label="Project info">
+    <div class="pi-card">
+      <div class="pi-label"><span class="pi-dot" aria-hidden="true"></span>PROJECT INFO</div>
+      <strong class="pi-name">Vesper Chen</strong>
+      <p class="pi-role">Developer &amp; Maintainer of this project.</p>
+      <div class="pi-contact"><svg class="pi-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 7 9-7"></path></svg><a href="mailto:chenruozhu0614@gmail.com">Contact: chenruozhu0614@gmail.com</a></div>
+    </div>
+  </aside>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 E-commerce AI Support &amp; Order Ops Desk. Designed &amp; Developed by Vesper Chen. | Email: <a href="mailto:chenruozhu0614@gmail.com">chenruozhu0614@gmail.com</a></p>
+    </div>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07130f">
+  <meta name="description" content="Interactive AI lead scoring and outreach CRM desk demo for SaaS founders, agencies and growth teams.">
+  <title>AI Lead Scoring & Outreach CRM Desk · River studio</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://crz0614.github.io/ruozhu-portfolio/lead-crm-desk/">
+  <link rel="stylesheet" href="../assets/commercial-demo.css">
+  <link rel="stylesheet" href="../assets/project-info.css">
+  <style>
+    #leadBody tr{cursor:pointer}
+    #leadBody tr[aria-selected="true"]{background:#143026}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="../">Vesper Chen</a>
+    <nav class="nav-links" aria-label="Lead CRM navigation">
+      <a href="../#commercial">Commercial demos</a>
+      <a href="../ai-quote-portal/">Quote portal</a>
+      <a href="../ai-support-desk/">Support desk</a>
+      <a href="../client-portal/">Client portal</a>
+      <a href="../contract-reviewer/">Contract reviewer</a>
+      <a href="../booking-checkout/">Booking checkout</a>
+      <a href="mailto:chenruozhu0614@gmail.com?subject=Lead%20CRM%20desk%20build">Email River studio ↗</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Interactive commercial demo</div>
+      <h1>Score sample B2B leads and draft the outreach.</h1>
+      <p class="lead">Filter a fictional lead table by industry, budget signal and fit score. Open a lead to inspect sample stack and hiring signals, then generate a 3-step cold email sequence.</p>
+      <p class="note">面向创始人、代理商与增长团队的线索评分演示：可筛选样例线索，查看匹配分拆解，并生成可复制的三步外联草稿。</p>
+      <p class="banner">Interactive demo data only. Sample companies, contacts and scores are fictional and are not real prospect records.</p>
+    </section>
+    <section class="panel">
+      <h2>Sample lead table</h2>
+      <div class="toolbar">
+        <label class="field" for="query" style="flex:1">Search sample leads
+          <input id="query" placeholder="Search company, stack or industry">
+        </label>
+        <label class="field" for="industry">Industry
+          <select id="industry"><option value="all">All industries</option></select>
+        </label>
+        <label class="field" for="budget">Budget signal
+          <select id="budget">
+            <option value="all">All budget signals</option>
+            <option value="under-5k">Under USD 5k</option>
+            <option value="5-15k">USD 5–15k</option>
+            <option value="15-40k">USD 15–40k</option>
+            <option value="40k+">USD 40k+</option>
+          </select>
+        </label>
+        <label class="field" for="minScore">Minimum fit score
+          <input id="minScore" type="number" min="0" max="100" value="0">
+        </label>
+      </div>
+      <div class="table-wrap" style="margin-top:14px">
+        <table>
+          <thead><tr><th>Sample company</th><th>Industry</th><th>Budget signal</th><th>Fit score</th></tr></thead>
+          <tbody id="leadBody"></tbody>
+        </table>
+      </div>
+      <div class="actions" style="margin-top:12px">
+        <button type="button" class="secondary" id="exportLeads">Export filtered leads CSV</button>
+      </div>
+      <p id="status" role="status">Select a sample lead to open the profile drawer.</p>
+    </section>
+    <div class="drawer" id="drawer" hidden>
+      <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+        <div class="toolbar">
+          <h2 id="drawerTitle">Sample lead</h2>
+          <button type="button" class="secondary" id="closeDrawer">Close</button>
+        </div>
+        <p class="muted" id="drawerMeta"></p>
+        <div class="stats">
+          <div class="stat"><span>Fit score</span><b id="fitScore">—</b></div>
+          <div class="stat"><span>Industry</span><b id="leadIndustry">—</b></div>
+          <div class="stat"><span>Budget</span><b id="leadBudget">—</b></div>
+        </div>
+        <h2>Score breakdown</h2>
+        <div class="list" id="scoreList"></div>
+        <h2 style="margin-top:18px">Detected tech stack</h2>
+        <div class="chips" id="stackList"></div>
+        <h2 style="margin-top:18px">Hiring and product signals</h2>
+        <div class="list" id="signalList"></div>
+        <h2 style="margin-top:18px">3-step sample sequence</h2>
+        <div class="choices" role="group" aria-label="Email tone">
+          <button type="button" class="choice" data-tone="direct" aria-pressed="true">Direct</button>
+          <button type="button" class="choice" data-tone="warm" aria-pressed="false">Warm</button>
+          <button type="button" class="choice" data-tone="concise" aria-pressed="false">Concise</button>
+        </div>
+        <div class="choices" role="group" aria-label="Email angle" style="margin-top:10px">
+          <button type="button" class="choice" data-angle="workflow" aria-pressed="true">Workflow</button>
+          <button type="button" class="choice" data-angle="revenue" aria-pressed="false">Revenue</button>
+          <button type="button" class="choice" data-angle="ops" aria-pressed="false">Ops</button>
+        </div>
+        <div class="list" id="sequenceList" style="margin-top:12px"></div>
+        <div class="actions" style="margin-top:12px">
+          <button type="button" class="primary" id="copySequence">Copy sequence</button>
+          <button type="button" class="secondary" id="exportSequence">Export sequence CSV</button>
+        </div>
+      </aside>
+    </div>
+    <section class="contact">
+      <div>
+        <div class="kicker">River studio</div>
+        <h2>Need a real lead-scoring desk?</h2>
+      </div>
+      <div>
+        <p>River studio can scope a CRM workflow with enrichment, scoring and reviewed outreach. Do not send private prospect lists.</p>
+        <div class="actions">
+          <a class="button" href="mailto:chenruozhu0614@gmail.com?subject=Lead%20CRM%20desk%20build">Email chenruozhu0614@gmail.com ↗</a>
+          <a class="button secondary" href="../">Back to portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <aside class="project-info" aria-label="Project info">
+    <div class="pi-card">
+      <div class="pi-label"><span class="pi-dot" aria-hidden="true"></span>PROJECT INFO</div>
+      <strong class="pi-name">Vesper Chen</strong>
+      <p class="pi-role">Developer &amp; Maintainer of this project.</p>
+      <div class="pi-contact"><svg class="pi-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 7 9-7"></path></svg><a href="mailto:chenruozhu0614@gmail.com">Contact: chenruozhu0614@gmail.com</a></div>
+    </div>
+  </aside>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 AI Lead Scoring &amp; Outreach CRM Desk. Designed &amp; Developed by Vesper Chen. | Email: <a href="mailto:chenruozhu0614@gmail.com">chenruozhu0614@gmail.com</a></p>
+    </div>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

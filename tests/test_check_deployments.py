@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts.check_deployments import check
+from tests.test_portfolio_showcase import HomepageParser
 
 
 class DeploymentHealthTests(unittest.TestCase):
@@ -144,7 +145,6 @@ class DeploymentHealthTests(unittest.TestCase):
     def test_commerce_console_exposes_bilingual_filtered_csv_export(self):
         root = Path(__file__).parents[1]
         console = (root / "commerce-ops" / "index.html").read_text(encoding="utf-8")
-        homepage = (root / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="exportOrders"', console)
         self.assertIn("export:'导出 CSV'", console)
         self.assertIn("export:'Export CSV'", console)
@@ -188,14 +188,32 @@ class DeploymentHealthTests(unittest.TestCase):
         self.assertIn('class="exceptionNote" maxlength="500"', console)
         self.assertIn('class="saveException"', console)
         self.assertIn("method:'POST'", console)
-        self.assertIn("marketplace-payment-loop/pull/34", homepage)
-        self.assertIn("marketplace-payment-loop/pull/37", homepage)
-        self.assertIn("syncbridge/pull/10", homepage)
-        self.assertIn("syncbridge/actions/runs/33541380494", homepage)
-        self.assertIn("syncbridge/pull/11", homepage)
-        self.assertIn("syncbridge/pull/12", homepage)
-        self.assertIn("syncbridge/actions/runs/33547111760", homepage)
-        self.assertIn("syncbridge/actions/runs/33554481384", homepage)
+        doc = HomepageParser().root
+        work = doc.one("section", id="work")
+        projects = doc.one("section", id="projects")
+        cards = projects.find_all("article", cls="pcard")
+        sync = [c for c in cards if c.attrs.get("data-project") == "syncbridge"]
+        self.assertEqual(len(sync), 1)
+        self.assertEqual(sync[0].one("h3").one("a").attrs.get("href"), "https://github.com/crz0614/syncbridge")
+        self.assertIn("https://github.com/crz0614/syncbridge", sync[0].one("div", cls="plinks").links())
+        self.assertTrue(sync[0].one("span", cls="state").text())
+        # Commerce Ops and Marketplace Payment Loop moved off the homepage with the other
+        # secondary builds; their published pages must still exist.
+        homepage = (root / "index.html").read_text(encoding="utf-8")
+        for local in ("commerce-ops/", "marketloop/"):
+            self.assertNotIn(f'href="{local}"', homepage)
+        for local in ("commerce-ops", "marketloop"):
+            self.assertTrue((root / local / "index.html").is_file())
+
+        # Evidence removed from the redesigned homepage remains documented in the README.
+        readme = (root / "README.md").read_text(encoding="utf-8")
+        for evidence in (
+            "https://github.com/crz0614/marketplace-payment-loop/pull/34",
+            "https://github.com/crz0614/marketplace-payment-loop/pull/37",
+            "https://github.com/crz0614/syncbridge/pull/10",
+            "https://github.com/crz0614/syncbridge/actions/runs/33541380494",
+        ):
+            self.assertIn(evidence, readme)
 
 
 if __name__ == "__main__":
