@@ -2,7 +2,6 @@
   const $ = s => document.querySelector(s);
   const page = 'https://crz0614.github.io/';
   const github = 'https://github.com/crz0614/';
-  const checkout = $('#proxygrid-template .src').href;
   const mail = $('.talk').href.split('?')[0];
 
   const products = [
@@ -100,19 +99,6 @@
       demo: page + 'stowgrid-demo/',
       buy: null,
       keywords: 'stowgrid self storage operations suite'
-    },
-    {
-      id: 'proxygrid',
-      name: 'ProxyGrid',
-      ver: '',
-      cat: 'commerce',
-      style: 'proxy',
-      price: 'proxy',
-      status: 'sale',
-      cover: 'assets/shop/proxygrid.jpg',
-      demo: page + 'proxygrid-demo/',
-      buy: checkout,
-      keywords: 'proxygrid proxy storefront reseller admin gumroad nextjs'
     }
   ];
 
@@ -122,10 +108,9 @@
       h1b: '& custom builds.',
       lead: 'Explore live demos, compare styles, license ready-made templates, or inquire about custom builds.',
       browse: 'Browse templates',
-      buyHero: 'Buy ProxyGrid · $99+',
       shopTitle: 'Template shop',
       filters: {
-        all: 'All (8)',
+        all: 'All (7)',
         buy: 'For sale',
         portfolio: 'Personal Portfolio',
         editorial: 'Editorial & Publishing',
@@ -146,13 +131,11 @@
         velour: 'Shopify OS 2.0 storefront',
         fulfill: '3PL fulfillment operations',
         stow: 'Self-storage booking suite',
-        proxy: 'Proxy storefront & reseller admin'
       },
       prices: {
         p39: '$39 Personal (1 site) · $79 Studio (client/commercial)',
         p34: '$34 Personal (1 site) · $69 Studio (client/commercial)',
         p29: '$29 Personal (1 site) · $59 Studio (client/commercial)',
-        proxy: 'Standard $99 (1 site) · Extended $149 (multi-site/client)',
         ask: 'Pricing on inquiry · Direct license available on release'
       },
       statuses: {
@@ -179,10 +162,9 @@
       h1b: '与定制开发',
       lead: '按风格挑选整站模板，透明展示价格与授权范围；已上架款可直接购买，其余支持询价或定制。',
       browse: '浏览模板',
-      buyHero: '购买 ProxyGrid · $99 起',
       shopTitle: '模板商店',
       filters: {
-        all: '全部 (8)',
+        all: '全部 (7)',
         buy: '可直接购买',
         portfolio: '个人作品集',
         editorial: '编辑出版',
@@ -203,13 +185,11 @@
         velour: 'Shopify 精品独立站',
         fulfill: '3PL 物流履约套件',
         stow: '自助仓储预约套件',
-        proxy: '代理服务商城与分销后台'
       },
       prices: {
         p39: '$39 个人单站 · $79 工作室/客户商用',
         p34: '$34 个人单站 · $69 工作室/客户商用',
         p29: '$29 个人单站 · $59 工作室/客户商用',
-        proxy: '标准授权 $99（单站）· 扩展授权 $149（多站/客户商用）',
         ask: '授权价格询价确认 · 上架前开放预约'
       },
       statuses: {
@@ -236,10 +216,9 @@
       h1b: '與客製開發',
       lead: '依風格挑選整站範本，清楚標示售價與授權範圍；已上架款可直接購買，其餘支援詢價或客製。',
       browse: '瀏覽範本',
-      buyHero: '購買 ProxyGrid · $99 起',
       shopTitle: '範本商店',
       filters: {
-        all: '全部 (8)',
+        all: '全部 (7)',
         buy: '可直接購買',
         portfolio: '個人作品集',
         editorial: '編輯出版',
@@ -260,13 +239,11 @@
         velour: 'Shopify 精品獨立站',
         fulfill: '3PL 物流履約套件',
         stow: '自助倉儲預約套件',
-        proxy: '代理服務商城與分銷後台'
       },
       prices: {
         p39: '$39 個人單站 · $79 工作室/客戶商用',
         p34: '$34 個人單站 · $69 工作室/客戶商用',
         p29: '$29 個人單站 · $59 工作室/客戶商用',
-        proxy: '標準授權 $99（單站）· 擴展授權 $149（多站/客戶商用）',
         ask: '授權價格詢價確認 · 上架前開放預約'
       },
       statuses: {
@@ -293,10 +270,9 @@
       h1b: 'と受託開発',
       lead: 'スタイル別に選べるWebテンプレート。価格とライセンス範囲を明示し、公開中商品はすぐ購入できます。',
       browse: 'テンプレートを見る',
-      buyHero: 'ProxyGrid を購入 · $99〜',
       shopTitle: 'テンプレートストア',
       filters: {
-        all: 'すべて (8)',
+        all: 'すべて (7)',
         buy: '販売中',
         portfolio: '個人ポートフォリオ',
         editorial: '編集・出版',
@@ -317,13 +293,11 @@
         velour: 'Shopify OS 2.0 ストア',
         fulfill: '3PL 物流オペレーション',
         stow: 'トランクルーム予約管理',
-        proxy: 'プロキシ販売・管理スイート'
       },
       prices: {
         p39: '$39 個人(1サイト) · $79 スタジオ(商用/受託)',
         p34: '$34 個人(1サイト) · $69 スタジオ(商用/受託)',
         p29: '$29 個人(1サイト) · $59 スタジオ(商用/受託)',
-        proxy: '標準 $99 (1サイト) · 拡張 $149 (複数サイト/受託)',
         ask: '価格はお問い合わせ · リリース予約受付中'
       },
       statuses: {
@@ -350,10 +324,9 @@
       h1b: '맞춤 개발',
       lead: '스타일별 웹사이트 템플릿과 명확한 라이선스 범위를 확인하고, 출시 상품은 바로 구매하거나 문의하세요.',
       browse: '템플릿 보기',
-      buyHero: 'ProxyGrid 구매 · $99부터',
       shopTitle: '템플릿 스토어',
       filters: {
-        all: '전체 (8)',
+        all: '전체 (7)',
         buy: '판매 중',
         portfolio: '개인 포트폴리오',
         editorial: '편집·출판',
@@ -374,13 +347,11 @@
         velour: 'Shopify OS 2.0 스토어',
         fulfill: '3PL 물류 풀필먼트',
         stow: '셀프 스토리지 예약',
-        proxy: '프록시 스토어 및 리셀러 관리'
       },
       prices: {
         p39: '$39 개인(1사이트) · $79 스튜디오(클라이언트/상업)',
         p34: '$34 개인(1사이트) · $69 스튜디오(클라이언트/상업)',
         p29: '$29 개인(1사이트) · $59 스튜디오(클라이언트/상업)',
-        proxy: '일반 $99 (1사이트) · 확장 $149 (다중 사이트/상업)',
         ask: '가격 별도 문의 · 출시 전 예약 가능'
       },
       statuses: {
@@ -407,10 +378,9 @@
       h1b: 'y desarrollo a medida',
       lead: 'Explora estilos, precios claros y alcance de licencia. Compra las disponibles o consulta por las próximas.',
       browse: 'Ver plantillas',
-      buyHero: 'Comprar ProxyGrid · desde $99',
       shopTitle: 'Tienda de plantillas',
       filters: {
-        all: 'Todo (8)',
+        all: 'Todo (7)',
         buy: 'En venta',
         portfolio: 'Portfolio personal',
         editorial: 'Editorial y publicación',
@@ -431,13 +401,11 @@
         velour: 'Tienda Shopify OS 2.0',
         fulfill: 'Operaciones logísticas 3PL',
         stow: 'Suite de autoalmacenamiento',
-        proxy: 'Tienda de proxies y panel revendedor'
       },
       prices: {
         p39: '$39 Personal (1 sitio) · $79 Estudio (clientes/comercial)',
         p34: '$34 Personal (1 sitio) · $69 Estudio (clientes/comercial)',
         p29: '$29 Personal (1 sitio) · $59 Estudio (clientes/comercial)',
-        proxy: 'Estándar $99 (1 sitio) · Extendida $149 (multisitio/clientes)',
         ask: 'Precio bajo consulta · Reserva disponible'
       },
       statuses: {
@@ -480,7 +448,7 @@
   const tools = document.createElement('div');
   $('.archive').before(tools);
   const shop = document.createElement('div');
-  $('#proxygrid-template').before(shop);
+  $('#templates .wrap').append(shop);
   const gallery = document.createElement('dialog');
   document.body.append(gallery);
   gallery.className = 'store-zoom';
@@ -525,7 +493,7 @@
       action.removeAttribute('target');
       action.removeAttribute('rel');
     }
-    action.textContent = (p.buy && !p.startPrice ? t.buyHero : ctaText + ' · ' + p.name) + ' ↗';
+    action.textContent = ctaText + ' · ' + p.name + ' ↗';
     const box = $('#featured');
     const idx = String(active + 1).padStart(2, '0');
     const tot = String(products.length).padStart(2, '0');

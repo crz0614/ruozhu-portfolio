@@ -1,3 +1,4 @@
+import re
 import subprocess
 import unittest
 from collections import Counter
@@ -105,13 +106,12 @@ class PortfolioShowcaseTests(unittest.TestCase):
         zones = [c for c in work.children if isinstance(c, Element) and c.tag == "section"]
         self.assertEqual([z.attrs.get("id") for z in zones], ["templates", "projects"])
 
-        # Zone 1: one real flagship commercial template suite, no fabricated products.
+        # Zone 1: the commercial catalog is mounted here by assets/store.js.
         templates = self.home.one("section", id="templates")
         self.assertIn("Commercial template suites", templates.text())
         self.assertIn("Multi-surface Next.js + Tailwind commercial template suites", templates.text())
-        suites = templates.find_all("article", cls="suite")
-        self.assertEqual(len(suites), 1)
-        self.assertEqual(self.card_title(suites[0]), "ProxyGrid Template")
+        self.assertEqual(templates.find_all("article", cls="suite"), [])
+        templates.one("div", cls="wrap")
         self.assertEqual(templates.find_all("article", cls="pcard"), [])
 
         # Zone 2: exactly the four flagship custom full-stack projects, in order.
@@ -179,27 +179,24 @@ class PortfolioShowcaseTests(unittest.TestCase):
         rows = panel.find_all("a")
         self.assertEqual(
             [r.one("strong").text() for r in rows],
-            ["ProxyGrid Template", "ProxyFlow", "Deploy Doctor", "SyncBridge", "Remote Gig Desk"],
+            ["ProxyFlow", "Deploy Doctor", "SyncBridge", "Remote Gig Desk"],
         )
         self.assertEqual(len(self.home.one("div", cls="panel-progress").find_all("i")), len(rows))
         self.assertIn("#templates", self.home.one("div", cls="hero-cta").links())
 
-    def test_homepage_features_proxygrid_with_public_purchase_link(self):
-        templates = self.home.one("section", id="templates")
-        card = templates.one("article", cls="suite")
-        self.assertEqual(card.attrs.get("id"), "proxygrid-template")
-        self.assertIn("B2B PROXY STOREFRONT & RESELLER DASHBOARD", card.text())
-        links = card.one("div", cls="plinks").find_all("a")
+    def test_homepage_does_not_sell_withdrawn_template(self):
+        for filename in ("index.html", "assets/store.js", "assets/i18n.js"):
+            source = (ROOT / filename).read_text(encoding="utf-8").lower()
+            with self.subTest(filename=filename):
+                self.assertNotIn("proxygrid", source)
+                self.assertNotIn("qznqoo", source)
+        store = (ROOT / "assets/store.js").read_text(encoding="utf-8")
+        catalog = store.split("const products = [", 1)[1].split("const copy =", 1)[0]
         self.assertEqual(
-            [(" ".join(link.text().split()), link.attrs.get("href")) for link in links],
-            [
-                ("Live demo →", "https://crz0614.github.io/proxygrid-demo/"),
-                ("Get template ($99) →", "https://ruozhu.gumroad.com/l/qznqoo"),
-            ],
+            re.findall(r"\bid: '([^']+)'", catalog),
+            ["monolith-folio", "gallery", "editorial", "playground", "velour-theme", "fulfillgrid", "stowgrid"],
         )
-        source = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertNotIn("github.com/crz0614/proxygrid-template", source)
-        self.assertNotIn("crz0614.github.io/proxygrid-template", source)
+        self.assertEqual(re.findall(r"status: '([^']+)'", catalog), ["sale"] * 4 + ["soon"] * 3)
 
     def test_commercial_demo_pages_remain_published(self):
         for demo in (
@@ -386,7 +383,7 @@ class PortfolioShowcaseTests(unittest.TestCase):
         for block in ("heroNote", "contactSmall", "archive", "handover"):
             self.assertIn(f'data-i18n-html="{block}"', source)
         for phrase in (
-            "Commercial template suites", "Custom full-stack projects", "ProxyGrid Template is the suite available today.",
+            "Commercial template suites", "Custom full-stack projects",
             "Templates", "Projects", "Source not published",
         ):
             self.assertGreaterEqual(script.count(f'"{phrase}'), 5, f"{phrase} is not translated in all five languages")

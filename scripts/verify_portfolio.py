@@ -104,9 +104,7 @@ def main() -> None:
         assert "Vesper Chen" in blocks, f"attribution must name Vesper Chen on {page.relative_to(ROOT)}"
         assert not CJK.search(blocks), f"Chinese characters found in attribution on {page.relative_to(ROOT)}"
         if page == INDEX:
-            for marker in ('id="templates"', 'id="projects"', 'id="proxygrid-template"',
-                           'https://crz0614.github.io/proxygrid-demo/', 'https://ruozhu.gumroad.com/l/qznqoo',
-                           'https://github.com/crz0614/syncbridge', 'https://github.com/crz0614/ruozhu-deploy-doctor',
+            for marker in ('id="templates"', 'id="projects"', 'https://github.com/crz0614/syncbridge', 'https://github.com/crz0614/ruozhu-deploy-doctor',
                            'https://github.com/crz0614/remote-gig-desk-vercel',
                            'https://github.com/crz0614?tab=repositories'):
                 assert marker in source, f"homepage is missing two-zone marker: {marker}"
@@ -114,6 +112,10 @@ def main() -> None:
                             'socks5-dns-witness/', 'failpack-demo/'):
                 assert removed not in source, f"scattered item returned to the homepage: {removed}"
             assert "github.com/crz0614/proxygrid-template" not in source, "private template repo must not be linked"
+            for filename in ('index.html', 'assets/store.js', 'assets/i18n.js'):
+                content = (ROOT / filename).read_text(encoding='utf-8').lower()
+                for withdrawn in ('proxygrid', 'qznqoo'):
+                    assert withdrawn not in content, f'withdrawn template remains in {filename}'
         link_count += len(links)
         for link in links:
             parsed = urlparse(link)
