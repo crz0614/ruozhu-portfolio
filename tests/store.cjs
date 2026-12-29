@@ -193,6 +193,118 @@ function startLocalServer(rootDir) {
     await ctxRM.close();
     console.log('Reduced-motion manual play OK');
 
+    // 4. Mobile first-screen above-the-fold checks (390x860 and 320x640, all 6 languages)
+    const box = (p, sel) => p.evaluate((s) => {
+      const e = document.querySelector(s);
+      if (!e) return null;
+      const b = e.getBoundingClientRect();
+      const cs = getComputedStyle(e);
+      return { top: b.top, bottom: b.bottom, left: b.left, right: b.right, visible: cs.display !== 'none' && cs.visibility !== 'hidden' && b.width > 0 && b.height > 0 };
+    }, sel);
+    const headlineLines = (p) => p.evaluate(() => {
+      const span = document.querySelector('.sc-title-mob');
+      const tn = span.firstChild;
+      const lines = {};
+      for (let i = 0; i < tn.textContent.length; i++) {
+        const rg = document.createRange();
+        rg.setStart(tn, i);
+        rg.setEnd(tn, i + 1);
+        const rc = rg.getBoundingClientRect();
+        if (!rc.width) continue;
+        const k = Math.round(rc.top);
+        lines[k] = (lines[k] || '') + tn.textContent[i];
+      }
+      return Object.values(lines).map(x => x.trim()).filter(Boolean);
+    });
+    for (const [width, height] of [[390, 860], [320, 640]]) {
+      const p = await b.newPage({ viewport: { width, height }, hasTouch: true });
+      const errors = [];
+      p.on('pageerror', e => errors.push('pageerror: ' + e.message));
+      p.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+      await p.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+      await p.waitForSelector('#showcase-video');
+      for (const lang of langs) {
+        await p.evaluate((l) => window.PortfolioI18n.setLang(l), lang);
+        await p.waitForTimeout(180);
+        await p.evaluate(() => window.scrollTo(0, 0));
+        const tag = `${width}x${height} ${lang}`;
+
+        // Compact 2x2 selector: 4 tabs, two columns, two rows, no version numbers, no purpose text
+        const tabs = await p.evaluate(() => [...document.querySelectorAll('.sc-tab')].map(t => {
+          const b = t.getBoundingClientRect();
+          const n = t.querySelector('.sc-tab-name');
+          const ver = t.querySelector('.sc-ver');
+          const purpose = t.querySelector('.sc-tab-purpose');
+          return { top: Math.round(b.top), left: Math.round(b.left), text: t.innerText, clipped: n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 1, verVisible: !!ver && ver.getBoundingClientRect().height > 0, purposeVisible: !!purpose && purpose.getBoundingClientRect().height > 0 };
+        }));
+        assert.equal(tabs.length, 4, tag + ' 4 selector tabs');
+        assert.equal(new Set(tabs.map(t => t.left)).size, 2, tag + ' selector has 2 columns');
+        assert.equal(new Set(tabs.map(t => t.top)).size, 2, tag + ' selector has 2 rows');
+        for (const t of tabs) {
+          assert(!/v\d+\.\d+/.test(t.text), tag + ' no version number in mobile selector: ' + t.text);
+          assert(!t.verVisible && !t.purposeVisible, tag + ' selector hides version/purpose');
+          assert(!t.clipped, tag + ' selector name not clipped: ' + t.text);
+          assert(/\$\d+/.test(t.text), tag + ' selector shows starting price: ' + t.text);
+        }
+
+        // Concise mobile headline on a single line (no orphan character)
+        const lines = await headlineLines(p);
+        assert.equal(lines.length, 1, tag + ' mobile headline is one line: ' + JSON.stringify(lines));
+        assert.equal(await p.locator('.sc-title-desk').isVisible(), false, tag + ' desktop headline hidden on mobile');
+
+        // Technical boilerplate and secondary nav are out of the first screen
+        for (const sel of ['.sc-sub', '.sc-head .eyebrow', '.sc-caption']) {
+          const e = await box(p, sel);
+          assert(!e || !e.visible, tag + ' ' + sel + ' hidden on mobile first screen');
+        }
+        const links = await box(p, '.sc-head-links');
+        const specs = await box(p, '.sc-specs');
+        assert(links.top >= specs.top, tag + ' secondary nav moved below specs');
+
+        const video = await box(p, '#showcase-video');
+        const buy = await box(p, '#showcase-buy');
+        const title = await box(p, '#showcase-title');
+        const price = await box(p, '.sc-active-price');
+        const selector = await box(p, '.sc-selector');
+        const header = await box(p, '.site-head');
+        assert(video.top >= header.bottom, tag + ' video not under sticky header');
+        if (width === 390) {
+          assert(video.top < 420, tag + ' video starts well above 420px, got ' + video.top);
+          assert(video.bottom <= height, tag + ' video fully above fold, bottom ' + video.bottom);
+          assert(buy.bottom <= height, tag + ' buy button fully above fold, bottom ' + buy.bottom);
+          assert(title.bottom <= height && title.visible, tag + ' active template name above fold');
+          assert(price.visible && price.bottom <= height, tag + ' active starting price above fold');
+          assert(selector.bottom <= height, tag + ' 2x2 selector above fold');
+        } else {
+          assert(video.top < 320, tag + ' video starts above 320px, got ' + video.top);
+          assert(Math.min(video.bottom, height) - video.top >= video.bottom - video.top - 1, tag + ' full video frame visible above 640px');
+        }
+        const ov = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        assert(ov <= 0, tag + ' horizontal overflow ' + ov);
+        console.log(`Mobile fold ${tag}: video ${Math.round(video.top)}-${Math.round(video.bottom)}, name ${Math.round(title.top)}-${Math.round(title.bottom)}, buy ${Math.round(buy.top)}-${Math.round(buy.bottom)}, headline "${lines[0]}"`);
+      }
+
+      // Deep links on mobile select the template and show its recording without header overlap
+      for (const [id, info] of Object.entries(sales)) {
+        await p.goto(`${baseUrl}?template=${id}#showcase`, { waitUntil: 'domcontentloaded' });
+        await p.waitForSelector('#showcase-video');
+        await p.waitForTimeout(300);
+        assert.equal(await p.locator(`[data-template-tab="${id}"]`).getAttribute('aria-pressed'), 'true', 'mobile deep link selects ' + id);
+        assert.equal(await p.locator('#showcase-buy').getAttribute('href'), info.url, 'mobile deep link buy href ' + id);
+        const src = await p.locator('#showcase-video source').getAttribute('src');
+        assert(src.includes(`assets/previews/${id}.mp4`), 'mobile deep link video ' + id);
+        const video = await box(p, '#showcase-video');
+        const header = await box(p, '.site-head');
+        const h1 = await box(p, '.sc-head h1');
+        assert(h1.top >= header.bottom - 1, `${width} deep link ${id} heading not hidden under header`);
+        assert(video.top >= header.bottom && video.top < height, `${width} deep link ${id} video visible without header overlap`);
+      }
+      assert.deepEqual(errors, [], '0 console/page errors in mobile fold check at ' + width);
+      await p.close();
+    }
+    console.log('Mobile first-screen fold + deep links OK at 390x860 and 320x640 across 6 languages');
+
+
   } finally {
     await b.close();
     if (srv) srv.server.close();

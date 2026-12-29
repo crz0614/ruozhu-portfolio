@@ -116,6 +116,7 @@
     en: {
       eyebrow: 'Vesper Chen · Ready-to-Buy Web Templates',
       title: '4 Web Templates with Real Motion Demos',
+      titleMobile: '4 Templates · Real Demos',
       sub: 'Pick any template to watch a real browser interaction recording, inspect deliverables & license tiers, or buy directly on Gumroad.',
       jumpProjects: 'Bio & Engineering Projects ↓',
       jumpInquiry: 'Custom Inquiry Cases ↓',
@@ -202,6 +203,7 @@
     'zh-Hans': {
       eyebrow: 'Vesper Chen · 4 款在售网站模板',
       title: '4 款可购买网站模板 · 真实动态演示',
+      titleMobile: '网站模板实录演示',
       sub: '点击任意模板即可查看真实浏览器操作录屏、交付清单与双档授权价，并直接前往 Gumroad 购买。',
       jumpProjects: '个人介绍与工程作品 ↓',
       jumpInquiry: '询价定制案例 ↓',
@@ -288,6 +290,7 @@
     'zh-Hant': {
       eyebrow: 'Vesper Chen · 4 款在售網站模板',
       title: '4 款可購買網站模板 · 真實動態演示',
+      titleMobile: '網站模板實錄演示',
       sub: '點擊任意模板即可觀看真實瀏覽器操作錄影、交付清單與雙檔授權價，並直接前往 Gumroad 購買。',
       jumpProjects: '個人介紹與工程作品 ↓',
       jumpInquiry: '詢價客製案例 ↓',
@@ -374,6 +377,7 @@
     ja: {
       eyebrow: 'Vesper Chen · 販売中テンプレート 4 選',
       title: '実機録画デモ付き Web テンプレート 4 選',
+      titleMobile: 'テンプレート実録デモ',
       sub: '各テンプレートを選択すると、ブラウザ操作の実機録画・納品物・2 段階ライセンス価格を確認し、Gumroad から即購入できます。',
       jumpProjects: 'プロフィール・開発実績 ↓',
       jumpInquiry: 'カスタム相談事例 ↓',
@@ -460,6 +464,7 @@
     ko: {
       eyebrow: 'Vesper Chen · 바로 구매 가능한 웹 템플릿 4종',
       title: '실제 조작 녹화 데모가 포함된 웹 템플릿 4종',
+      titleMobile: '템플릿 실제 녹화 데모',
       sub: '템플릿을 선택하면 실제 브라우저 조작 영상, 제공 파일, 2가지 라이선스 가격을 바로 확인하고 Gumroad에서 구매할 수 있습니다.',
       jumpProjects: '소개 및 엔지니어링 프로젝트 ↓',
       jumpInquiry: '맞춤 문의 사례 ↓',
@@ -546,6 +551,7 @@
     es: {
       eyebrow: 'Vesper Chen · 4 Plantillas Web Listas para Comprar',
       title: '4 Plantillas Web con Demos Reales en Movimiento',
+      titleMobile: 'Plantillas con demos reales',
       sub: 'Elige una plantilla para ver su grabación real en navegador, revisar entregables y licencias, o comprar directamente en Gumroad.',
       jumpProjects: 'Bio y Proyectos de Ingeniería ↓',
       jumpInquiry: 'Casos a Medida ↓',
@@ -848,7 +854,7 @@
       '<div class="sc-head">' +
         '<div class="sc-head-copy">' +
           '<p class="eyebrow">' + t.eyebrow + '</p>' +
-          '<h1>' + t.title + '</h1>' +
+          '<h1><span class="sc-title-desk">' + t.title + '</span><span class="sc-title-mob">' + (t.titleMobile || t.title) + '</span></h1>' +
           '<p class="sc-sub">' + t.sub + '</p>' +
         '</div>' +
         '<div class="sc-head-links">' +
@@ -864,7 +870,7 @@
               '<span class="sc-tab-num">' + p.num + '</span>' +
               '<span class="sc-tab-price">' + t.priceFrom(p.startPrice) + '</span>' +
             '</span>' +
-            '<span class="sc-tab-name">' + fullName(p) + '</span>' +
+            '<span class="sc-tab-name">' + p.name + (p.version ? ' <span class="sc-ver">' + p.version + '</span>' : '') + '</span>' +
             '<span class="sc-tab-purpose">' + t.items[p.id].short + '</span>' +
           '</button>';
         }).join('') +
@@ -895,7 +901,7 @@
           '<div class="sc-panel-head">' +
             '<div>' +
               '<p class="sc-panel-cat">' + t.cats[item.cat] + '</p>' +
-              '<h2 id="showcase-title">' + fullName(item) + '</h2>' +
+              '<h2 id="showcase-title"><span class="sc-active-name">' + fullName(item) + '</span> <span class="sc-active-price">' + t.priceFrom(item.startPrice) + '</span></h2>' +
             '</div>' +
           '</div>' +
           '<div class="sc-actions">' +
